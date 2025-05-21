@@ -6,13 +6,10 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ../backend:/app
-      - /app/node_modules
     ports:
       - "5000:5000"
-    environment:
-      - MONGO_URL=mongodb://mongo:27017/devdb
-    depends_on:
-      - mongo
+    env_file:
+      - .env
 
   frontend:
     build:
@@ -24,8 +21,3 @@ services:
       - "3000:3000"
     environment:
       - REACT_APP_API_URL=http://localhost:5000
-
-  mongo:
-    image: mongo
-    ports:
-      - "27017:27017"
