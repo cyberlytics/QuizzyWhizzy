@@ -5,7 +5,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 RUN npm install --save-dev nodemon
+RUN npm install mongoose
 
 COPY . .
 
-CMD ["npx", "nodemon", "index.js"]
+CMD ["npx", "nodemon", "src/server.js"]
