@@ -11,10 +11,25 @@ exports.createSession = async (playerName) => {
     
     const session = new Session({
         code: sessionId,
-        players: [{ playerId, name: playerName}]
+        players: [{ playerId, playerName}]
     })
 
     await session.save();
 
-    return { sessionId, playerId, name: playerName };
+    return { sessionId, playerId, playerName };
+}
+
+exports.joinSession = async (sessionId, playerName) => {
+    const session = await Session.findOne({code: sessionId});
+
+    if (!session) {
+        throw new Error('Session not found')
+    }
+
+    const playerId = uuidv4();
+    session.players.push({playerId, playerName});
+
+    await session.save()
+
+    return { sessionId, playerId, playerName };
 }
