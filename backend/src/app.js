@@ -1,5 +1,8 @@
 const express=require('express');
 const mongoose = require('mongoose');
+
+const sessionRoutes = require('./routes/sessionRoutes');
+
 const connection_string = process.env.DATABASE_CONNECTION_STRING;
 
 mongoose.connect(connection_string, {
@@ -11,18 +14,8 @@ mongoose.connect(connection_string, {
 
 const app=express();
 
-const port=5000;
+app.use(express.json());
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
-
-app.get("/session", (request, response) => {
-  const status = {
-    "Status": "Running"
-  };
-
-  response.send(status);
-});
+app.use('/session', sessionRoutes);
 
 module.exports = app;
