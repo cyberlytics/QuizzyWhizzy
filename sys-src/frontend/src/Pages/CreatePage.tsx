@@ -49,6 +49,7 @@ export default function CreateGame() {
             <div className="buttons">
               <Button
               type="submit"
+              size="lg"
               className="btn btn-primary w-100 fw-semibold my-2"
               style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
             >
@@ -56,6 +57,7 @@ export default function CreateGame() {
             </Button>
             <Button
               variant="secondary"
+              size="lg"
               style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
               className="w-100 mt-2 fw-semibold d-block w-100 my-2"
               onClick={() => navigate("/")}

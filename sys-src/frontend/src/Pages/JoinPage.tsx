@@ -15,13 +15,13 @@ export default function JoinGame() {
       nickname: "",
     },
     validationSchema: Yup.object({
-      gameCode: Yup.string()
-        .required("Please enter a game code."),
-      nickname: Yup.string()
-        .required("Please enter a nickname."),
+      gameCode: Yup.string().required("Please enter a game code."),
+      nickname: Yup.string().required("Please enter a nickname."),
     }),
     onSubmit: (values) => {
-      alert(`Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`);
+      alert(
+        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
+      );
       // TODO: Actual join logic here
     },
   });
@@ -38,8 +38,10 @@ export default function JoinGame() {
                 type="text"
                 id="gameCode"
                 name="gameCode"
-                inputMode="numeric"         // Zeigt auf Smartphones die Zahlentastatur
-                pattern="\d*"               // HTML5 Musterprüfung für Zahlen
+                size="lg"
+                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+                inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
+                pattern="\d*" // HTML5 Musterprüfung für Zahlen
                 value={formik.values.gameCode}
                 onChange={(e) => {
                   // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
@@ -55,11 +57,15 @@ export default function JoinGame() {
                 {formik.errors.gameCode}
               </Form.Control.Feedback>
 
-              <Form.Label htmlFor="nickname" className="mt-3">Nickname</Form.Label>
+              <Form.Label htmlFor="nickname" className="mt-3">
+                Nickname
+              </Form.Label>
               <Form.Control
                 type="text"
                 id="nickname"
                 name="nickname"
+                size="lg"
+                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 value={formik.values.nickname}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -71,14 +77,21 @@ export default function JoinGame() {
               </Form.Control.Feedback>
             </div>
 
-            <Button type="submit" className="btn btn-primary w-100">
+            <Button
+              type="submit"
+              className="btn btn-primary w-100 fw-semibold"
+              size="lg"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+            >
               Join
             </Button>
 
             <Button
               variant="secondary"
-              className="w-100 mt-2"
+              className="w-100 mt-2 fw-semibold"
               onClick={() => navigate("/")}
+              size="lg"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
             >
               Zurück zur Hauptseite
             </Button>
