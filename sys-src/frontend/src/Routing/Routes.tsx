@@ -14,9 +14,6 @@ export const router = createBrowserRouter([
             {path: "join", element: <JoinPage />},
             {path: "create", element: <CreatePage />},
             {path: "lobby", element: <LobbyPage />}
-
         ]
     }
-
-
 ])
