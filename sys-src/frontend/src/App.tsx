@@ -8,15 +8,15 @@ function App() {
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper mb-5 text-center">
-          <h1>🎉Willkommen bei</h1>
-          <h1 className="mb-4">QuizzyWhizzy!</h1>
-          <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
-          <Button variant="primary" size="lg" className="d-block w-100 my-2">
-            Spiel starten
-          </Button>
-          <Button variant="secondary" size="lg" className="d-block w-100 my-2">
-            Spiel beitreten
-          </Button>
+          <div className="header">
+            <h1>🎉Willkommen bei</h1>
+            <h1 className="mb-4">QuizzyWhizzy!</h1>
+            <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
+          </div>
+          <div className="buttons">
+            <Button variant="primary" size="lg" className="d-block w-100 my-2">Spiel starten</Button>
+            <Button variant="secondary" size="lg" className="d-block w-100 my-2">Spiel beitreten</Button>
+          </div>
         </div>
       </header>
     </div>
