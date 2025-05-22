@@ -14,8 +14,22 @@ function App() {
             <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
           </div>
           <div className="buttons">
-            <Button variant="primary" style={{paddingTop: "1.2rem", paddingBottom: "1.2rem"}} size="lg" className="d-block w-100 my-3">Spiel starten</Button>
-            <Button variant="secondary" style={{paddingTop: "1.2rem", paddingBottom: "1.2rem"}} size="lg" className="d-block w-100 my-2">Spiel beitreten</Button>
+            <Button
+              variant="primary"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+              size="lg"
+              className="fw-semibold d-block w-100 my-3"
+            >
+              Spiel starten
+            </Button>
+            <Button
+              variant="secondary"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+              size="lg"
+              className="fw-semibold d-block w-100 my-2"
+            >
+              Spiel beitreten
+            </Button>
           </div>
         </div>
       </header>
