@@ -1,17 +1,23 @@
 import React from "react";
-import logo from "./logo.svg";
 import "./App.css";
+import "./mixins.scss";
 import { Button, Container } from "react-bootstrap";
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <Container className="mt-5 text-center">
-          <h1>Willkommen bei QuizzyWhizzy 🎉</h1>
-          <Button variant="primary">Session starten</Button>
-        </Container>
+        <div className="app-wrapper mb-5 text-center">
+          <h1>🎉Willkommen bei</h1>
+          <h1 className="mb-4">QuizzyWhizzy!</h1>
+          <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
+          <Button variant="primary" size="lg" className="d-block w-100 my-2">
+            Spiel starten
+          </Button>
+          <Button variant="secondary" size="lg" className="d-block w-100 my-2">
+            Spiel beitreten
+          </Button>
+        </div>
       </header>
     </div>
   );
