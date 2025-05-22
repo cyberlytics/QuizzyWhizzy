@@ -14,12 +14,10 @@ export default function CreateGame() {
       nickname: "",
     },
     validationSchema: Yup.object({
-      nickname: Yup.string()
-        .required("Please enter a nickname."),
+      nickname: Yup.string().required("Please enter a nickname."),
     }),
     onSubmit: (values) => {
       alert(`Creating game with nickname: ${values.nickname}`);
-      // TODO: Actual create logic here
     },
   });
 
@@ -30,12 +28,15 @@ export default function CreateGame() {
           <h2 className="text-center mb-4">Create Game</h2>
           <Form onSubmit={formik.handleSubmit}>
             <div className="mb-3">
-              <Form.Label htmlFor="nickname" className="mt-3">Nickname</Form.Label>
+              <Form.Label htmlFor="nickname" className="mt-3">
+                Nickname
+              </Form.Label>
               <Form.Control
                 type="text"
                 id="nickname"
                 name="nickname"
                 value={formik.values.nickname}
+                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 isInvalid={!!formik.errors.nickname && formik.touched.nickname}
@@ -45,17 +46,25 @@ export default function CreateGame() {
                 {formik.errors.nickname}
               </Form.Control.Feedback>
             </div>
-
-            <Button type="submit" className="btn btn-primary w-100">
+            <div className="buttons">
+              <Button
+              type="submit"
+              className="btn btn-primary w-100 fw-semibold my-2"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+            >
               Create Game
             </Button>
             <Button
               variant="secondary"
-              className="w-100 mt-2"
+              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
+              className="w-100 mt-2 fw-semibold d-block w-100 my-2"
               onClick={() => navigate("/")}
             >
               Zurück zur Hauptseite
             </Button>
+            </div>
+
+            
           </Form>
         </div>
       </header>
