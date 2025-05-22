@@ -1,26 +1,14 @@
-import React from "react";
-import "./App.css";
-import "./mixins.scss";
-import { Button, Container } from "react-bootstrap";
+import { useState } from 'react'
+import './App.css'
+import { Outlet } from 'react-router-dom'
 
 function App() {
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
-          <div className="header">
-            <h1>🎉Willkommen bei</h1>
-            <h1 className="mb-4">QuizzyWhizzy!</h1>
-            <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
-          </div>
-          <div className="buttons">
-            <Button variant="primary" size="lg" className="d-block w-100 my-2">Spiel starten</Button>
-            <Button variant="secondary" size="lg" className="d-block w-100 my-2">Spiel beitreten</Button>
-          </div>
-        </div>
-      </header>
+    <div>
+      <Outlet />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
