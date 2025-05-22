@@ -1,0 +1,61 @@
+import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useNavigate } from "react-router-dom";
+
+export default function CreateGame() {
+  const navigate = useNavigate();
+  const formik = useFormik({
+    initialValues: {
+      nickname: "",
+    },
+    validationSchema: Yup.object({
+      nickname: Yup.string()
+        .required("Please enter a nickname."),
+    }),
+    onSubmit: (values) => {
+      alert(`Creating game with nickname: ${values.nickname}`);
+      // TODO: Actual create logic here
+    },
+  });
+
+  return (
+    <div className="container d-flex justify-content-center align-items-center vh-100">
+      <div className="card shadow p-4 w-100" style={{ maxWidth: "400px" }}>
+        <h2 className="text-center mb-4">Create Game</h2>
+        <Form onSubmit={formik.handleSubmit}>
+          <div className="mb-3">
+            <Form.Label htmlFor="nickname" className="mt-3">Nickname</Form.Label>
+            <Form.Control
+              type="text"
+              id="nickname"
+              name="nickname"
+              value={formik.values.nickname}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              isInvalid={!!formik.errors.nickname && formik.touched.nickname}
+              placeholder="Enter Nickname"
+            />
+            <Form.Control.Feedback type="invalid">
+              {formik.errors.nickname}
+            </Form.Control.Feedback>
+          </div>
+
+          <Button type="submit" className="btn btn-primary w-100">
+            Create Game
+          </Button>
+          <Button
+            variant="secondary"
+            className="w-100 mt-2"
+            onClick={() => navigate("/")}
+          >
+            Zurück zur Hauptseite
+          </Button>
+        </Form>
+      </div>
+    </div>
+  );
+}
