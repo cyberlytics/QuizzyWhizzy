@@ -70,15 +70,28 @@
   background-color: #1c1920 !important;
   color: white !important;
   border: 1px solid white !important;
+  font-size: 20px;
+  font-weight: 600;
 }
 .nickname-input::placeholder {
   color: #ccc !important;
+  font-size: 20px;
+  font-weight: 600;
 }
 .nickname-input:focus {
   background-color: #1c1920 !important;
   color: white !important;
-  border-color: white !important;
-  box-shadow: none !important; /* optional: kein blauer Glow */
+  border-color: white !important; 
+  font-size: 20px !important;
+  font-weight: 600;
+  -webkit-text-fill-color: white !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
+.nickname-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #1c1920 inset !important;
+  -webkit-text-fill-color: white !important;
+  caret-color: white;
+}
+
 
 

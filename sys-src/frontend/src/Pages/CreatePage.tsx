@@ -13,9 +13,6 @@ export default function CreateGame() {
     initialValues: {
       nickname: "",
     },
-    validationSchema: Yup.object({
-      nickname: Yup.string().required("Please enter a nickname."),
-    }),
     onSubmit: (values) => {
       alert(`Creating game with nickname: ${values.nickname}`);
     },
@@ -54,9 +51,8 @@ export default function CreateGame() {
                   style={{
                     paddingTop: "1.2rem",
                     paddingBottom: "1.2rem",
-                    backgroundColor: "#1c1920",
-                    border: "10px solid #ffffff",
-                    color: "#ffffff"
+                    fontSize: "20px",
+                    fontWeight: "600",
                   }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -65,9 +61,6 @@ export default function CreateGame() {
                   }
                   placeholder="Dein Nickname"
                 />
-                <Form.Control.Feedback type="invalid">
-                  {formik.errors.nickname}
-                </Form.Control.Feedback>
               </div>
               <div className="buttons">
                 <Button
@@ -78,6 +71,7 @@ export default function CreateGame() {
                     paddingTop: "1.2rem",
                     paddingBottom: "1.2rem",
                   }}
+                  disabled={!formik.values.nickname.trim()}
                 >
                   <i className="bi bi-plus me-2"></i>
                   Spiel erstellen
