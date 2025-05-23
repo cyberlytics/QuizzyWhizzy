@@ -74,8 +74,8 @@ export default function LobbyPage() {
                 fontSize: "20px",
                 fontWeight: "600",
               }}
-              onClick={() => {}}
-            >
+              onClick={() => navigate("/question")}
+            ><i className="bi bi-caret-right-square me-2"></i>
               Spiel starten
             </Button>
           </div>

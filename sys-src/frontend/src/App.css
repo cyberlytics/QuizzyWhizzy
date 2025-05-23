@@ -124,15 +124,35 @@
 .scrollable-listgroup::-webkit-scrollbar {
   width: 8px;
 }
-
 .scrollable-listgroup::-webkit-scrollbar-thumb {
   background-color: #5c17db; 
   border-radius: 10px;
 }
-
 .scrollable-listgroup::-webkit-scrollbar-track {
   background-color: #956be3;
 }
+.custom-grid-row {
+  border: 2px solid #5c17db;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #5c17db55;
+  overflow: hidden;
+}
+.custom-grid-cell {
+  display: flex;
+  align-items: center;
+  min-height: 100px;
+  padding: 1rem;
+  padding-top: 1.7rem;
+  background-color: #1c1920;
+  color: white;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.custom-grid-left{
+  background-color: #5c17db;
+  font-weight: 500;
+}
+
 
 
 

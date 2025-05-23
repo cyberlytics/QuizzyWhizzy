@@ -4,6 +4,7 @@ import HomePage from "../Pages/HomePage";
 import JoinPage from "../Pages/JoinPage";
 import CreatePage from "../Pages/CreatePage";
 import LobbyPage from "../Pages/LobbyPage";
+import QuestionPage from "../Pages/QuestionPage";
 
 export const router = createBrowserRouter([
     {
@@ -13,7 +14,8 @@ export const router = createBrowserRouter([
             {path: "", element: <HomePage />},
             {path: "join", element: <JoinPage />},
             {path: "create", element: <CreatePage />},
-            {path: "lobby", element: <LobbyPage />}
+            {path: "lobby", element: <LobbyPage />},
+            {path: "question", element: <QuestionPage />}
         ]
     }
 ])
