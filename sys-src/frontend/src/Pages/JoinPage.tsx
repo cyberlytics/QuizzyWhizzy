@@ -14,15 +14,10 @@ export default function JoinGame() {
       gameCode: "",
       nickname: "",
     },
-    validationSchema: Yup.object({
-      gameCode: Yup.string().required("Please enter a game code."),
-      nickname: Yup.string().required("Please enter a nickname."),
-    }),
     onSubmit: (values) => {
       alert(
         `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
       );
-      // TODO: Actual join logic here
     },
   });
 
@@ -30,72 +25,103 @@ export default function JoinGame() {
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper mb-5 text-center">
-          <h2 className="text-center mb-4">Join Game</h2>
-          <Form onSubmit={formik.handleSubmit}>
-            <div className="mb-3">
-              <Form.Label htmlFor="gameCode">Game Code</Form.Label>
-              <Form.Control
-                type="text"
-                id="gameCode"
-                name="gameCode"
-                size="lg"
-                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-                inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
-                pattern="\d*" // HTML5 Musterprüfung für Zahlen
-                value={formik.values.gameCode}
-                onChange={(e) => {
-                  // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
-                  if (/^\d*$/.test(e.target.value)) {
-                    formik.setFieldValue("gameCode", e.target.value);
-                  }
-                }}
-                onBlur={formik.handleBlur}
-                isInvalid={!!formik.errors.gameCode && formik.touched.gameCode}
-                placeholder="Enter Game Code"
-              />
-              <Form.Control.Feedback type="invalid">
-                {formik.errors.gameCode}
-              </Form.Control.Feedback>
-
-              <Form.Label htmlFor="nickname" className="mt-3">
-                Nickname
-              </Form.Label>
-              <Form.Control
-                type="text"
-                id="nickname"
-                name="nickname"
-                size="lg"
-                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-                value={formik.values.nickname}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                isInvalid={!!formik.errors.nickname && formik.touched.nickname}
-                placeholder="Enter Nickname"
-              />
-              <Form.Control.Feedback type="invalid">
-                {formik.errors.nickname}
-              </Form.Control.Feedback>
-            </div>
-
+          <div className="app-wrapper-header">
             <Button
-              type="submit"
-              className="btn btn-primary w-100 fw-semibold"
+              className="rounded-circle d-flex align-items-center justify-content-center"
+              style={{
+                width: "60px",
+                height: "60px",
+                WebkitTextStroke: "1px white",
+                fontSize: "2rem",
+              }}
+              variant="primary"
               size="lg"
-              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-            >
-              Join
-            </Button>
-
-            <Button
-              variant="secondary"
-              className="w-100 mt-2 fw-semibold"
               onClick={() => navigate("/")}
-              size="lg"
-              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
             >
-              Zurück zur Hauptseite
+              <i className="bi bi-chevron-left"></i>
             </Button>
-          </Form>
+          </div>
+          <div className="app-wrapper-center">
+            <h2 className="text-center mb-3">Spiel beitreten</h2>
+            <Form onSubmit={formik.handleSubmit}>
+              <div className="mb-0">
+                <Form.Label htmlFor="gameCode"></Form.Label>
+                <Form.Control
+                  className="nickname-input"
+                  type="text"
+                  id="gameCode"
+                  name="gameCode"
+                  size="lg"
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
+                  pattern="\d*" // HTML5 Musterprüfung für Zahlen
+                  value={formik.values.gameCode}
+                  onChange={(e) => {
+                    // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
+                    if (/^\d*$/.test(e.target.value)) {
+                      formik.setFieldValue("gameCode", e.target.value);
+                    }
+                  }}
+                  onBlur={formik.handleBlur}
+                  isInvalid={
+                    !!formik.errors.gameCode && formik.touched.gameCode
+                  }
+                  placeholder="Enter Game Code"
+                />
+                <Form.Control.Feedback type="invalid">
+                  {formik.errors.gameCode}
+                </Form.Control.Feedback>
+              </div>
+
+              <div className="mb-4">
+                <Form.Label htmlFor="nickname"></Form.Label>
+                <Form.Control
+                  className="nickname-input"
+                  type="text"
+                  id="nickname"
+                  name="nickname"
+                  size="lg"
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  value={formik.values.nickname}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  isInvalid={
+                    !!formik.errors.nickname && formik.touched.nickname
+                  }
+                  placeholder="Enter Nickname"
+                />
+                <Form.Control.Feedback type="invalid">
+                  {formik.errors.nickname}
+                </Form.Control.Feedback>
+              </div>
+
+              <Button
+                type="submit"
+                className="btn btn-primary w-100 fw-semibold"
+                size="lg"
+                style={{
+                  paddingTop: "1.2rem",
+                  paddingBottom: "1.2rem",
+                }}
+                disabled={
+                  !formik.values.nickname.trim() ||
+                  !formik.values.gameCode.trim()
+                }
+              ><i className="bi bi-person-plus me-2"></i>
+                Beitreten
+              </Button>
+            </Form>
+          </div>
         </div>
       </header>
     </div>

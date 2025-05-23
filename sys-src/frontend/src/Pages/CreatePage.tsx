@@ -31,7 +31,7 @@ export default function CreateGame() {
                 WebkitTextStroke: "1px white",
                 fontSize: "2rem",
               }}
-              variant="secondary"
+              variant="primary"
               size="lg"
               onClick={() => navigate("/")}
             >

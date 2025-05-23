@@ -36,7 +36,7 @@ function HomePage() {
                 onClick={handleStartGame}
               >
                 <i className="bi bi-plus me-2"></i>
-                Spiel starten
+                Spiel erstellen
               </Button>
               <Button
                 variant="secondary"
