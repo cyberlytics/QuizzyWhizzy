@@ -11,6 +11,7 @@ interface LobbyPageProps {
 
 export default function LobbyPage() {
   const navigate = useNavigate();
+  const players = ["Anna", "Peter", "Lisa", "Jonas", "Jonas", "Jonas", "Jonas"]
 
   return (
     <div className="App">
@@ -48,22 +49,23 @@ export default function LobbyPage() {
             </Form>
 
             <h4 className="mt-5">Spieler*innen:</h4>
-            <ListGroup className="custom-listgroup mt-2 mb-4" style={{
+            <div className={players.length > 5 ? "scrollable-listgroup" : ""}><ListGroup
+              className="custom-listgroup mt-2 mb-4"
+              style={{
                 paddingTop: "1.2rem",
                 paddingBottom: "1.2rem",
                 fontSize: "25px",
                 backgroundColor: "#1c1920",
-              }}>
-              <ListGroup.Item className="text-start">
-                Anna
-              </ListGroup.Item>
-              <ListGroup.Item className="text-start">
-                Peter
-              </ListGroup.Item>
-              <ListGroup.Item className="text-start">
-                Lisa
-              </ListGroup.Item>
-            </ListGroup>
+              }}
+            >
+              {players.map((name) => (
+                <ListGroup.Item className="text-start">
+                  {name}
+                </ListGroup.Item>
+              ))}
+              
+            </ListGroup></div>
+            
             <Button
               variant="primary"
               className="w-100 mb-2"
