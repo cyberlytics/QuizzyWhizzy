@@ -46,6 +46,15 @@
   height: 90vh;
   display: flex;
   flex-direction: column;
+}
+.app-wrapper-header {
+  text-align: start;
+  margin-bottom: 2rem;
+}
+.app-wrapper-center{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
 }
 .app-wrapper p {
@@ -57,3 +66,78 @@
 .header {
   margin-bottom: 16rem;
 }
+.nickname-input {
+  background-color: #1c1920 !important;
+  color: white !important;
+  border: 1px solid white !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+.nickname-input::placeholder {
+  color: #ccc !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+.nickname-input:focus {
+  background-color: #1c1920 !important;
+  color: white !important;
+  border-color: white !important; 
+  font-size: 20px !important;
+  font-weight: 600;
+  -webkit-text-fill-color: white !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.nickname-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #1c1920 inset !important;
+  -webkit-text-fill-color: white !important;
+  caret-color: white;
+}
+.joining-code {
+  
+  color: #ffffff; 
+  padding: 1rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 600;
+  border: 2px solid white;
+  border-color: #5c17db;
+  box-shadow: 0 0 0 2px #5c17db;
+}
+.custom-listgroup {
+  background-color: #1c1920;
+  border: none;
+}
+.custom-listgroup .list-group-item {
+  background-color: #1c1920;
+  color: white;
+  border: 0.5px solid #5c17db;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 0 10px #5c17db33; 
+}
+.scrollable-listgroup {
+  max-height: 350px; 
+  overflow-y: auto;
+  color:#000000;
+  margin-bottom: 2rem;
+}
+.scrollable-listgroup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable-listgroup::-webkit-scrollbar-thumb {
+  background-color: #5c17db; 
+  border-radius: 10px;
+}
+
+.scrollable-listgroup::-webkit-scrollbar-track {
+  background-color: #956be3;
+}
+
+
+
+
+
+
+
+

@@ -6,16 +6,15 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import "../App.css";
 
 export default function CreateGame() {
   const navigate = useNavigate();
+
   const formik = useFormik({
     initialValues: {
       nickname: "",
     },
-    validationSchema: Yup.object({
-      nickname: Yup.string().required("Please enter a nickname."),
-    }),
     onSubmit: (values) => {
       alert(`Creating game with nickname: ${values.nickname}`);
     },
@@ -24,50 +23,65 @@ export default function CreateGame() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
-          <h2 className="text-center mb-4">Create Game</h2>
-          <Form onSubmit={formik.handleSubmit}>
-            <div className="mb-3">
-              <Form.Label htmlFor="nickname" className="mt-3">
-                Nickname
-              </Form.Label>
-              <Form.Control
-                type="text"
-                id="nickname"
-                name="nickname"
-                value={formik.values.nickname}
-                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                isInvalid={!!formik.errors.nickname && formik.touched.nickname}
-                placeholder="Enter Nickname"
-              />
-              <Form.Control.Feedback type="invalid">
-                {formik.errors.nickname}
-              </Form.Control.Feedback>
-            </div>
-            <div className="buttons">
-              <Button
-              type="submit"
-              size="lg"
-              className="btn btn-primary w-100 fw-semibold my-2"
-              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-            >
-              Create Game
-            </Button>
+        <div className="app-wrapper mb-5">
+          <div className="app-wrapper-header">
             <Button
-              variant="secondary"
+              className="rounded-circle d-flex align-items-center justify-content-center"
+              style={{
+                width: "60px",
+                height: "60px",
+                WebkitTextStroke: "1px white",
+                fontSize: "2rem",
+              }}
+              variant="primary"
               size="lg"
-              style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
-              className="w-100 mt-2 fw-semibold d-block w-100 my-2"
               onClick={() => navigate("/")}
             >
-              Zurück zur Hauptseite
+              <i className="bi bi-chevron-left"></i>
             </Button>
-            </div>
-
-            
-          </Form>
+          </div>
+          <div className="app-wrapper-center">
+            <h2 className="mb-4">Spiel erstellen</h2>
+            <Form onSubmit={formik.handleSubmit}>
+              <div className="mb-3">
+                <Form.Control
+                  className="nickname-input"
+                  type="text"
+                  id="nickname"
+                  name="nickname"
+                  value={formik.values.nickname}
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  isInvalid={
+                    !!formik.errors.nickname && formik.touched.nickname
+                  }
+                  placeholder="Dein Nickname"
+                />
+              </div>
+              <div className="buttons">
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="btn btn-primary w-100 fw-semibold my-2"
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                  }}
+                  disabled={!formik.values.nickname.trim()}
+                  onClick={() => navigate("/lobby")}
+                >
+                  <i className="bi bi-clipboard2-check me-2"></i>
+                  Erstellen
+                </Button>
+              </div>
+            </Form>
+          </div>
         </div>
       </header>
     </div>
