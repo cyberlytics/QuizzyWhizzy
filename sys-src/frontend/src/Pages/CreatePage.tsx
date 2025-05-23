@@ -6,9 +6,11 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import "../App.css";
 
 export default function CreateGame() {
   const navigate = useNavigate();
+
   const formik = useFormik({
     initialValues: {
       nickname: "",
@@ -72,9 +74,10 @@ export default function CreateGame() {
                     paddingBottom: "1.2rem",
                   }}
                   disabled={!formik.values.nickname.trim()}
+                  onClick={() => navigate("/lobby")}
                 >
-                  <i className="bi bi-plus me-2"></i>
-                  Spiel erstellen
+                  <i className="bi bi-clipboard2-check me-2"></i>
+                  Erstellen
                 </Button>
               </div>
             </Form>

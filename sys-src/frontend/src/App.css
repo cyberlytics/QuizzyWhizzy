@@ -92,6 +92,32 @@
   -webkit-text-fill-color: white !important;
   caret-color: white;
 }
+.joining-code {
+  
+  color: #ffffff; 
+  padding: 1rem 1rem;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 600;
+  border: 2px solid white;
+  border-color: #5c17db;
+  box-shadow: 0 0 0 2px #5c17db;
+}
+.custom-listgroup {
+  background-color: #1c1920;
+  border: none;
+}
+.custom-listgroup .list-group-item {
+  background-color: #1c1920;
+  color: white;
+  border: 0.5px solid #5c17db;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 0 10px #5c17db33; 
+}
+
+
+
 
 
 

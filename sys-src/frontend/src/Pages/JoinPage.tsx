@@ -6,6 +6,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import "../App.css";
 
 export default function JoinGame() {
   const navigate = useNavigate();
@@ -57,6 +58,7 @@ export default function JoinGame() {
                     paddingBottom: "1.2rem",
                     fontSize: "20px",
                     fontWeight: "600",
+                    gap: "0.5rem",
                   }}
                   inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
                   pattern="\d*" // HTML5 Musterprüfung für Zahlen
@@ -107,7 +109,7 @@ export default function JoinGame() {
 
               <Button
                 type="submit"
-                className="btn btn-primary w-100 fw-semibold"
+                className="btn btn-primary w-100 fw-semibold mt-5"
                 size="lg"
                 style={{
                   paddingTop: "1.2rem",
@@ -117,7 +119,8 @@ export default function JoinGame() {
                   !formik.values.nickname.trim() ||
                   !formik.values.gameCode.trim()
                 }
-              ><i className="bi bi-person-plus me-2"></i>
+              >
+                <i className="bi bi-person-plus me-2"></i>
                 Beitreten
               </Button>
             </Form>
