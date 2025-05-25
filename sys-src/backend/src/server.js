@@ -2,7 +2,7 @@ const http = require('http');
 const app = require('./app');
 
 // WebSocket for user connections
-const userConnectionWebSocket = require('./sockets/userConnection')
+const {userConnectionWebSocket} = require('./sockets/userConnection')
 
 // HTTP server
 const server = http.createServer(app);
