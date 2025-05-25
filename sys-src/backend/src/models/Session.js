@@ -5,9 +5,15 @@ const sessionSchema = new mongoose.Schema({
     players: [
         {
         playerId: String,
-        name: String
+        name: String,
+        points: Number
         }
-    ]
+    ],
+    status: {
+        type: String,
+        enum: ['waiting', 'active', 'ended'],
+        default: 'waiting'
+    }
 });
 
 const Session = mongoose.model('Session', sessionSchema);

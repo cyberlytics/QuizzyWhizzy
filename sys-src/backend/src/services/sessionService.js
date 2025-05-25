@@ -8,13 +8,18 @@ function generateId() {
 exports.createSession = async (playerName) => {
     const sessionId = generateId();
     const playerId = uuidv4()
-    
+    if (!playerName || typeof playerName !== 'string') throw new Error('Invalid player name');
     const session = new Session({
         code: sessionId,
-        players: [{ playerId, playerName}]
+        players: [{ playerId,  name: playerName,  points: 0 }]
     })
 
-    await session.save();
+    try {
+        await session.save();
+    } catch (err) {
+        console.error('Session save failed:', err);
+        throw err;
+    }
 
     return { sessionId, playerId, playerName };
 }
@@ -27,7 +32,7 @@ exports.joinSession = async (sessionId, playerName) => {
     }
 
     const playerId = uuidv4();
-    session.players.push({playerId, playerName});
+    session.players.push({playerId, name: playerName, points: 0 });
 
     await session.save()
 
