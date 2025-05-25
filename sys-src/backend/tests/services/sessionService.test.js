@@ -42,13 +42,14 @@ test.each([
     const session_join = await sessionService.joinSession(session.code, playerName);
 
     // check return values
+    expect(session_join.sessionId).toBe(session.code);
     expect(session_join).toHaveProperty('sessionId');
     expect(session_join).toHaveProperty('playerId');
     expect(session_join).toHaveProperty('playerName');
     expect(session_join.playerName).toBe(playerName);
 
     // check if session has been added to database and user has been added
-    const dbSession = await Session.findOne({ code: session_join.sessionId });
+    const dbSession = await Session.findOne({ code: session.code });
     expect(dbSession).not.toBeNull();
     expect(dbSession.players[0].name).toBe(playerName);
 });
@@ -58,7 +59,7 @@ test.each([
     ['anotherTestUser']
 ])('Same name for %s', async (playerName) => {
     const session = await sessionService.createSession();
-    await sessionService.joinSession(session.code, playerName);
+    await sessionService.joinSession(session.code, playerName); 
     await expect(sessionService.joinSession(session.code, playerName))
         .rejects
         .toThrow('Username is already in use');
@@ -72,7 +73,8 @@ test.each([
 ])('Update Session State to %s', async (state) => {
     const VALID_STATES = Session.schema.path('status').enumValues;
 
-    const session = await sessionService.createSession('ExampleName');
+    const session = await sessionService.createSession();
+    await sessionService.joinSession(session.code, 'ExampleHost');
     expect(session.status).toBe('waiting')
     if (VALID_STATES.includes(state)) {
         const updatedSession = await sessionService.updateSessionState(session.code, state);
@@ -83,8 +85,40 @@ test.each([
         .rejects
         .toThrow('Invalid session state');
     }
+});
 
 
+
+test('Unallowed state transfer (waiting -> active | no players in session)', async () => {
+    const session = await sessionService.createSession();
+    
+    expect(session.status).toBe('waiting');
+
+    await expect(sessionService.updateSessionState(session.code, 'active'))
+        .rejects
+        .toThrow('Empty session cannot be started');
+});
+
+test('Unallowed state transfer (active -> waiting)', async () => {
+    const session = await sessionService.createSession('HostUser');
+
+    await sessionService.joinSession(session.code, 'AnotherPlayer');
+    await sessionService.updateSessionState(session.code, 'active');
+
+    await expect(sessionService.updateSessionState(session.code, 'waiting'))
+        .rejects
+        .toThrow('Cannot reset running session to waiting');
+});
+
+test('Clean up session %s', async () => {
+    const session = await sessionService.createSession();
+    const dbSession = await Session.findOne({ code: session.code });
+    expect(dbSession).not.toBeNull();
+
+    const deleted = await sessionService.deleteSession(session.code);
+    expect(deleted).toBe(true);
+    const dbSessiondeleted = await Session.findOne({ code: session.code });
+    expect(dbSessiondeleted).toBeNull();
 });
 
 

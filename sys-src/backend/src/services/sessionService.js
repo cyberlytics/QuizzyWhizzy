@@ -60,6 +60,14 @@ exports.updateSessionState = async (sessionId, state) => {
         throw new Error('Session not found')
     }
 
+    if (session.players.length === 0 && state == 'active') {
+        throw new Error('Empty session cannot be started')
+    }
+
+    if (session.status == 'active' && state == 'waiting'){
+        throw new Error('Cannot reset running session to waiting')
+    }
+
     const VALID_STATES = Session.schema.path('status').enumValues;
 
 
@@ -74,7 +82,7 @@ exports.updateSessionState = async (sessionId, state) => {
     return session;
 }
 
-exports.cleanupSession = async (sessionId) => {
+exports.deleteSession = async (sessionId) => {
     const result = await Session.deleteOne({ code: sessionId });
 
     if (result.deletedCount === 0) {
