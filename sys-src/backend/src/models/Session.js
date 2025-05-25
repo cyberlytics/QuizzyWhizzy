@@ -19,7 +19,7 @@ const sessionSchema = new mongoose.Schema({
         enum: ['waiting', 'active', 'ended'],
         default: 'waiting'
     }
-});
+}, { timestamps: true });
 
 const Session = mongoose.model('Session', sessionSchema);
 

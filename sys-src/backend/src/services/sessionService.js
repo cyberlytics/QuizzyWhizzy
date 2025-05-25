@@ -91,3 +91,14 @@ exports.deleteSession = async (sessionId) => {
 
     return true;
 }
+
+exports.deleteFinishedSessions = async () => {
+    const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
+
+    const result = await Session.deleteMany({
+        status: 'ended',
+        updatedAt: { $lt: thirtyMinutes }
+    });
+
+    return result.deletedCount;
+};
