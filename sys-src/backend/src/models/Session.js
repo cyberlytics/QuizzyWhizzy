@@ -6,6 +6,11 @@ const sessionSchema = new mongoose.Schema({
         {
         playerId: String,
         name: String,
+        status: {
+            type: String,
+            enum: ['host', 'player'],
+            default: 'player'
+        },
         points: Number
         }
     ],
