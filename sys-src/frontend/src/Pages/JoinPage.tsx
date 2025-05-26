@@ -67,14 +67,11 @@ export default function JoinGame() {
                     fontWeight: "600",
                     gap: "0.5rem",
                   }}
-                  inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
-                  pattern="\d*" // HTML5 Musterprüfung für Zahlen
+                  
+                  
                   value={formik.values.gameCode}
                   onChange={(e) => {
-                    // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
-                    if (/^\d*$/.test(e.target.value)) {
-                      formik.setFieldValue("gameCode", e.target.value);
-                    }
+                    formik.setFieldValue("gameCode", e.target.value);
                   }}
                   onBlur={formik.handleBlur}
                   isInvalid={
