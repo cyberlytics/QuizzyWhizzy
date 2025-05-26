@@ -3,7 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 
 function generateId() {
     return Math.random().toString(36).substring(2, 8).toUpperCase();
-}
+};
 
 exports.createSession = async () => {
     const sessionId = generateId();
@@ -20,7 +20,7 @@ exports.createSession = async () => {
     }
 
     return session;
-}
+};
 
 exports.joinSession = async (sessionId, playerName, playerStatus) => {
     const session = await Session.findOne({code: sessionId});
@@ -52,7 +52,7 @@ exports.joinSession = async (sessionId, playerName, playerStatus) => {
     await session.save()
 
     return { sessionId, playerId, playerName };
-}
+};
 
 exports.updateSessionState = async (sessionId, state) => {
     const session = await Session.findOne({code: sessionId})
@@ -80,7 +80,7 @@ exports.updateSessionState = async (sessionId, state) => {
     await session.save();
 
     return session;
-}
+};
 
 exports.deleteSession = async (sessionId) => {
     const result = await Session.deleteOne({ code: sessionId });
@@ -90,7 +90,7 @@ exports.deleteSession = async (sessionId) => {
     }
 
     return true;
-}
+};
 
 exports.deleteFinishedSessions = async () => {
     const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
@@ -101,4 +101,37 @@ exports.deleteFinishedSessions = async () => {
     });
 
     return result.deletedCount;
+};
+
+exports.addQuestionToHistory = async (sessionId, questionId) => {
+    const session = await Session.findOne({code: sessionId});
+    if (!session) {
+        throw new Error('Session not found')
+    }
+
+    session.askedQuestions.push({ questionId, answers: [] });
+    await session.save();
+    return true;
+};
+
+exports.addAnswerToQuestion = async (sessionId, questionId, playerId, answer) => {
+    const session = await Session.findOne({code: sessionId});
+    if (!session) {
+        throw new Error('Session not found')
+    }
+
+    const askedQuestion = session.askedQuestions.find(q => q.questionId.toString() === questionId);
+    if (!askedQuestion) {
+        throw new Error('Question not in history');
+    }
+
+    askedQuestion.answers.push({
+        playerId,
+        answer,
+        isCorrect: false,
+        points: 0
+    });
+
+    await session.save();
+    return true;
 };

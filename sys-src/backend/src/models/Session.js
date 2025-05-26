@@ -18,7 +18,23 @@ const sessionSchema = new mongoose.Schema({
         type: String,
         enum: ['waiting', 'active', 'ended'],
         default: 'waiting'
-    }
+    },
+    askedQuestions: [
+        {
+            questionId: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: 'Question'
+            },
+            answers: [
+                {
+                    playerId: String,
+                    answer: mongoose.Schema.Types.Mixed,
+                    isCorrect: Boolean,
+                    points: Number
+                }
+            ]
+        }
+    ]
 }, { timestamps: true });
 
 const Session = mongoose.model('Session', sessionSchema);
