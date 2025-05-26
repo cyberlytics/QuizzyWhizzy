@@ -11,38 +11,76 @@ interface LobbyPageProps {
 
 export default function LobbyPage() {
   const navigate = useNavigate();
+  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
 
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
-          <Form className="w-100 shadow" style={{ maxWidth: "500px" }}>
-            <Form.Group>
-              <h2 className="text-center mb-4">Lobby</h2>
-              <h5>Lobby-Code:</h5>
-              <div className="text-center mb-4">
-                123456
-              </div>
-              <h5>Spieler in der Lobby:</h5>
-              <ListGroup className="mb-4">
-                <ListGroup.Item className="text-center">
-                  <strong>Spieler 1</strong>
-                </ListGroup.Item>
-              </ListGroup>
-              <Button variant="success" className="w-100 mb-2" onClick={() => {}}>
-                Spiel starten
-              </Button>
-              <Button
-                variant="secondary"
-                className="w-100 mt-2"
-                onClick={() => navigate("/")}
+        <div className="app-wrapper mb-5">
+          <div className="app-wrapper-header">
+            <Button
+              className="rounded-circle d-flex align-items-center justify-content-center"
+              style={{
+                width: "60px",
+                height: "60px",
+                WebkitTextStroke: "1px white",
+                fontSize: "2rem",
+              }}
+              variant="primary"
+              size="lg"
+              onClick={() => navigate("/")}
+            >
+              <i className="bi bi-chevron-left"></i>
+            </Button>
+          </div>
+          <div className="app-wrapper-center">
+            <h2 className="text-center mb-5">Lobby</h2>
+            <Form className="joining-code">
+              <Form.Group className="px-3 d-flex align-items-center fs-4">
+                <Form.Label className="mb-0 me-2">Beitrittscode:</Form.Label>
+                <Form.Control
+                  type="text"
+                  value={"12345"} // hier muss der Code noch dynamisch reingeladen werden
+                  readOnly
+                  plaintext
+                  className="text-end text-white"
+                />
+              </Form.Group>
+            </Form>
+
+            <h4 className="mt-5">Spieler*innen:</h4>
+            <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
+              <ListGroup
+                className="custom-listgroup mt-2 mb-4"
+                style={{
+                  paddingTop: "1.2rem",
+                  paddingBottom: "1.2rem",
+                  fontSize: "25px",
+                  backgroundColor: "#1c1920",
+                }}
               >
-                Zurück zur Hauptseite
-              </Button>
-            </Form.Group>
-          </Form>
+                {players.map((name) => (
+                  <ListGroup.Item className="text-start">{name}</ListGroup.Item>
+                ))}
+              </ListGroup>
+            </div>
+
+            <Button
+              variant="primary"
+              className="w-100 mb-2"
+              style={{
+                paddingTop: "1.2rem",
+                paddingBottom: "1.2rem",
+                fontSize: "20px",
+                fontWeight: "600",
+              }}
+              onClick={() => {}}
+            >
+              Spiel starten
+            </Button>
+          </div>
         </div>
-      </header> 
+      </header>
     </div>
   );
 }
