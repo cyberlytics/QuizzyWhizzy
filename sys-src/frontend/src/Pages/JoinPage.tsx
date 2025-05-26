@@ -6,6 +6,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import { joinAPI } from "../api";
 
 export default function JoinGame() {
   const navigate = useNavigate();
@@ -22,7 +23,15 @@ export default function JoinGame() {
     }),
     onSubmit: (values) => {
       alert(`Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`);
-      // TODO: Actual join logic here
+      const handleJoin = async () => {
+        try {
+          const res = await joinAPI(values.gameCode, values.nickname);
+          console.log("Session beigetreten:", res.sessionId, res.playerId);
+        } catch (err) {
+          console.error("Fehler beim Beitreten:", err);
+        }
+      };
+      handleJoin();
     },
   });
 
