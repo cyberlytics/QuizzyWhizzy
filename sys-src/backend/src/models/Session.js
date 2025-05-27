@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+const mongoose = require('../mongooseClient');
 
 const sessionSchema = new mongoose.Schema({
     code: String,

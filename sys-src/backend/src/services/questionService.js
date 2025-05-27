@@ -1,5 +1,5 @@
 const Question = require('../models/Question');
-const Session = require('../models/Question')
+const Session = require('../models/Session')
 
 
 // strategys
@@ -9,9 +9,19 @@ const strategies = [multipleChoice];
 
 
 exports.getNextQuestion = async (sessionId) => {
+    if (!sessionId) {
+        throw new Error('Session ID is required');
+    }
     const session = await Session.findOne({ code: sessionId });
+    const sessions = await Session.find({});
+    console.log("Das sind sessions: ", sessions);
+    const quest = await Question.find({});
+    console.log("Das sind die Questions: ", quest);
+    if (!session) {
+        throw new Error('Session not found');
+    }
 
-    const usedQuestionIds = session.askedQuestions.map(q => q.questionId);
+    const usedQuestionIds = session.askedQuestions?.map(q => q.questionId) || [];
 
     const nextQuestion = await Question.findOne({
         _id: { $nin: usedQuestionIds }

@@ -1,6 +1,6 @@
 const sessionService = require('../../src/services/sessionService');
 const Session = require('../../src/models/Session')
-const mongoose = require('mongoose');
+const mongoose = require('../../src/mongooseClient');
 
 
 const connection_string = process.env.DATABASE_CONNECTION_STRING;
@@ -26,6 +26,7 @@ test.each([
     expect(session).toHaveProperty('code');
     expect(session).toHaveProperty('players');
     expect(session).toHaveProperty('status');
+    expect(session).toHaveProperty('askedQuestions');
 
     // check if session has been added to database
     const dbSession = await Session.findOne({ code: session.code });

@@ -9,7 +9,8 @@ exports.createSession = async () => {
     const sessionId = generateId();
     const session = new Session({
         code: sessionId,
-        players: []
+        players: [],
+        askedQuestions : []
     })
 
     try {
