@@ -2,6 +2,12 @@ const Question = require('../models/Question');
 const Session = require('../models/Question')
 
 
+// strategys
+const multipleChoice = require('../strategies/multipleChoiceHandler');
+
+const strategies = [multipleChoice];
+
+
 exports.getNextQuestion = async (sessionId) => {
     const session = await Session.findOne({ code: sessionId });
 
@@ -14,10 +20,6 @@ exports.getNextQuestion = async (sessionId) => {
     return nextQuestion;
 };
 
-exports.validateAnswer = async (question, answer, playerId) => {
-
-}
-
 exports.getQuestionType = async (questionId) => {
     try {
         const question = await Question.findById(questionId);
@@ -29,3 +31,22 @@ exports.getQuestionType = async (questionId) => {
         throw err;
     }
 };
+
+// strategy controllers
+exports.validateAnswer = (question, answer) => {
+    const strategy = strategies.find(s => s.type === question.type);
+
+    if (!strategy) {
+        throw new Error(`No strategy for question type: ${question.type}`);
+    }
+    return strategy.validate(question, answer);
+};
+
+exports.evaluateAnswer = (question, answer) => {
+    const strategy = strategies.find(s => s.type === question.type);
+
+    if (!strategy) {
+        throw new Error(`No strategy for question type: ${question.type}`);
+    }
+    return strategy.evaluate(question, answer);
+}
