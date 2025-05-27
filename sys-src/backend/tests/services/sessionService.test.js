@@ -12,8 +12,8 @@ beforeAll(async () => {
         useNewUrlParser: true,
         useUnifiedTopology: true,
     })
-    .then(() => console.log('MongoDB verbunden'))
-    .catch((err) => console.error('MongoDB Fehler:', err));
+    .then(() => console.log('MongoDB connected'))
+    .catch((err) => console.error('MongoDB Error:', err));
 
 });
 
