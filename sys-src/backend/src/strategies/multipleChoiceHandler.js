@@ -19,7 +19,8 @@ module.exports = {
         const totalCorrect = question.correctAnswers.length;
         const answerArray = Array.from(answer);
 
-        const correctGiven = answerArray.filter(ans => correctAnswers.has(ans)).length;
+        const correctlyCheckedAnswers = answerArray.filter(ans => correctAnswers.has(ans));
+        const correctGiven = correctlyCheckedAnswers.length;
         const incorrectGiven = answerArray.filter(ans => !correctAnswers.has(ans)).length;
 
     
@@ -30,6 +31,7 @@ module.exports = {
     
         return {
             isCorrect: correctGiven === totalCorrect && incorrectGiven === 0,
+            correctlyCheckedAnswers,
             points
         };
     }

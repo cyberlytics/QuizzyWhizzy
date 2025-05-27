@@ -13,10 +13,6 @@ exports.getNextQuestion = async (sessionId) => {
         throw new Error('Session ID is required');
     }
     const session = await Session.findOne({ code: sessionId });
-    const sessions = await Session.find({});
-    console.log("Das sind sessions: ", sessions);
-    const quest = await Question.find({});
-    console.log("Das sind die Questions: ", quest);
     if (!session) {
         throw new Error('Session not found');
     }

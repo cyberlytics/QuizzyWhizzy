@@ -7,10 +7,13 @@ const mongoose = require('../../src/mongooseClient');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 let mongo;
 
-const createMockQuestion = async () => {
+const createMockQuestion = async (type) => {
+    if (!type) {
+        type = 'multiple-choice'
+    }
     const question = new Question({
         questionText: 'Was ist die Hauptstadt von Frankreich?',
-        type: 'multiple-choice',
+        type: type,
         options: [
             { text: 'Paris', value: 'paris' },
             { text: 'Berlin', value: 'berlin' }
@@ -36,7 +39,6 @@ beforeEach(async () => {
 test('Get new question for session', async () => {
     const session = await sessionService.createSession();
     const question = await createMockQuestion();
-    console.log(session);
     const nextQuestion = await questionService.getNextQuestion(session.code);
 
     expect(nextQuestion._id.toString()).toBe(question._id.toString());
@@ -45,7 +47,6 @@ test('Get new question for session', async () => {
 test('Get second question for session', async () => {
     const session = await sessionService.createSession();
     const question = await createMockQuestion();
-    console.log(session);
     const nextQuestion = await questionService.getNextQuestion(session.code);
     await sessionService.addQuestionToHistory(session.code, question._id);
     const question2 = await createMockQuestion();
@@ -58,6 +59,14 @@ test('Get second question for session', async () => {
     expect(newNextQuestion._id.toString()).not.toBe(question._id.toString());
 });
 
+test.each([
+    ['multiple-choice'],
+    ['freetext']
+])('Get question type', async (type) => {
+    const question = await createMockQuestion(type);
+    const returned_type = await questionService.getQuestionType(question._id);
+    expect(returned_type).toBe(type);
+});
 
 
 afterEach(async () => {

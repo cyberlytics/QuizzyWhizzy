@@ -7,7 +7,7 @@ const questionSchema = new mongoose.Schema({
     },
     type: {
         type: String,
-        enum: ['multiple-choice'],
+        enum: ['multiple-choice', 'freetext'],
         required: true,
     },
     options: [
