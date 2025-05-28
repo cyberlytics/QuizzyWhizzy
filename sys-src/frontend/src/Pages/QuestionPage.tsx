@@ -11,8 +11,6 @@ import { Col, Container, Row } from "react-bootstrap";
 import Papa from "papaparse";
 import { QuestionData } from "../types/question";
 
-
-
 export default function QuestionPage() {
   const navigate = useNavigate();
   const [question, setQuestion] = useState<QuestionData | null>(null); //hier wird aktuell zufällig ausgewählte Frage gespeichert
@@ -40,18 +38,33 @@ export default function QuestionPage() {
             <div className="question-block">
               <Row className="custom-grid-row align-items-center align-items-stretch w-100">
                 <Col
-                  md={3}
+                  xs={3}
                   className="custom-grid-cell custom-grid-left text-center"
                 >
                   <p>{question?.TypeString}</p>
                 </Col>
-                <Col md={9} className="custom-grid-cell">
+                <Col xs={9} className="custom-grid-cell">
                   <p>{question?.Question || "Frage wird geladen..."}</p>
                 </Col>
               </Row>
             </div>
           </div>
-          <div className="app-wrapper-center"></div>
+          <div className="app-wrapper-center">
+            {/* UI für Multiple-Choice Fragen */}
+            {question?.Type === "multiple-choice" && question.Options && (
+              <div className="button-grid">
+                {question.Options.split(";").map((option, index) => (
+                  <button
+                    key={index}
+                    className="mc-btn fw-normal"
+                    onClick={() => console.log("Antwort gewählt:", option)}
+                  >
+                    {option.trim()}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </header>
     </div>
