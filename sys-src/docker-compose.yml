@@ -3,14 +3,18 @@ services:
   backend:
     build:
       context: ./backend
+      dockerfile: Dockerfile
     volumes:
       - ./backend:/app
     ports:
       - "5000:5000"
+    env_file:
+      - .env
 
   frontend:
     build:
       context: ./frontend
+      dockerfile: Dockerfile
     volumes:
       - ./frontend:/app
     ports:

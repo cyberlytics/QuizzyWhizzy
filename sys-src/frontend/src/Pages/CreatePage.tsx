@@ -20,7 +20,6 @@ export default function CreateGame() {
       const handleCreate = async () => {
         try {
           const res = await createAPI(values.nickname);
-          console.log("Session erstellt:", res.sessionId, res.playerId);
         } catch (err) {
           console.error("Fehler beim Erstellen:", err);
         }
