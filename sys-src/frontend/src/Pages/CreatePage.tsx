@@ -41,7 +41,7 @@ export default function CreateGame() {
             </Button>
           </div>
           <div className="app-wrapper-center">
-            <h2 className="mb-4">Spiel erstellen</h2>
+            <h2 className="mb-4">📝 Spiel erstellen</h2>
             <Form onSubmit={formik.handleSubmit}>
               <div className="mb-3">
                 <Form.Control
@@ -76,8 +76,7 @@ export default function CreateGame() {
                   disabled={!formik.values.nickname.trim()}
                   onClick={() => navigate("/lobby")}
                 >
-                  <i className="bi bi-clipboard2-check me-2"></i>
-                  Erstellen
+                  ✅ Erstellen
                 </Button>
               </div>
             </Form>

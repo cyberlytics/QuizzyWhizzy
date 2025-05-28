@@ -36,10 +36,11 @@ export default function LobbyPage() {
             <h2 className="text-center">Lobby</h2>
             <Form className="joining-code">
               <Form.Group className="d-flex align-items-center fs-4">
-                <Form.Label className="mb-0 me-2">Beitrittscode:</Form.Label>
+                <Form.Label className="mb-0 me-2">🗝️ Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"
-                  value={"12345"} // hier muss der Code noch dynamisch reingeladen werden
+                  style={{ fontWeight: "600", letterSpacing: "0.5rem" }}
+                  value={"18343"} // hier muss der Beitrittscode noch dynamisch reingeladen werden
                   readOnly
                   plaintext
                   className="text-center text-end text-white"
@@ -47,13 +48,11 @@ export default function LobbyPage() {
               </Form.Group>
             </Form>
 
-            <h4>Spieler*innen:</h4>
+            <h4 className="mt-3">👋 Spieler*innen:</h4>
             <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
               <ListGroup
                 className="custom-listgroup"
                 style={{
-                  
-                  
                   backgroundColor: "#1c1920",
                 }}
               >
@@ -67,11 +66,11 @@ export default function LobbyPage() {
               variant="primary"
               className="button-class"
               style={{
-                fontWeight: "450",
+                fontWeight: "550",
               }}
               onClick={() => navigate("/question")}
-            ><i className="bi bi-caret-right-square me-3"></i>
-              Spiel starten
+            >
+              ▶️ Spiel starten
             </Button>
           </div>
         </div>

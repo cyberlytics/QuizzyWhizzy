@@ -99,15 +99,19 @@
   caret-color: white;
 }
 .joining-code {
-  color: #ffffff; 
-  padding: 0.5rem 0.5rem;
-  border-radius: 25px;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 20px;
   display: inline-block;
   font-weight: 600;
-  border: 0.5px solid white;
-  border-color: #5c17db;
-  box-shadow: 0 0 0 2px #5c17db;
+  border: none;
+  background: linear-gradient(145deg, #5c17db, #9e5aff);
+  box-shadow:
+    0 0 10px rgba(92, 23, 219, 0.6),
+    0 0 20px rgba(92, 23, 219, 0.4);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
 }
+
 .custom-listgroup {
   background-color: #1c1920;
   border: none;
@@ -198,7 +202,7 @@ h4 {
   border-radius: 30px !important;
   align-items: center;
   line-height: 1;
-  min-height: clamp(2.5rem, 5vw, 3.5rem);
+  min-height: clamp(4rem, 5vw, 3.5rem);
 }
 .button-class i {
   display: inline-block; 
