@@ -17,14 +17,13 @@ export default function LobbyPage() {
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper mb-5">
-          <div className="app-wrapper-header">
+          <div className="app-wrapper-header mb-0">
             <Button
-              className="rounded-circle d-flex align-items-center justify-content-center"
+              className="button-class rounded-circle d-flex align-items-center justify-content-center"
               style={{
                 width: "60px",
                 height: "60px",
                 WebkitTextStroke: "1px white",
-                fontSize: "2rem",
               }}
               variant="primary"
               size="lg"
@@ -34,28 +33,27 @@ export default function LobbyPage() {
             </Button>
           </div>
           <div className="app-wrapper-center">
-            <h2 className="text-center mb-5">Lobby</h2>
+            <h2 className="text-center">Lobby</h2>
             <Form className="joining-code">
-              <Form.Group className="px-3 d-flex align-items-center fs-4">
+              <Form.Group className="d-flex align-items-center fs-4">
                 <Form.Label className="mb-0 me-2">Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"
                   value={"12345"} // hier muss der Code noch dynamisch reingeladen werden
                   readOnly
                   plaintext
-                  className="text-end text-white"
+                  className="text-center text-end text-white"
                 />
               </Form.Group>
             </Form>
 
-            <h4 className="mt-5">Spieler*innen:</h4>
+            <h4>Spieler*innen:</h4>
             <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
               <ListGroup
-                className="custom-listgroup mt-2 mb-4"
+                className="custom-listgroup"
                 style={{
-                  paddingTop: "1.2rem",
-                  paddingBottom: "1.2rem",
-                  fontSize: "25px",
+                  
+                  
                   backgroundColor: "#1c1920",
                 }}
               >
@@ -67,15 +65,12 @@ export default function LobbyPage() {
 
             <Button
               variant="primary"
-              className="w-100 mb-2"
+              className="button-class"
               style={{
-                paddingTop: "1.2rem",
-                paddingBottom: "1.2rem",
-                fontSize: "20px",
-                fontWeight: "600",
+                fontWeight: "450",
               }}
               onClick={() => navigate("/question")}
-            ><i className="bi bi-caret-right-square me-2"></i>
+            ><i className="bi bi-caret-right-square me-3"></i>
               Spiel starten
             </Button>
           </div>

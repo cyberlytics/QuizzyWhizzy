@@ -26,7 +26,7 @@ export default function CreateGame() {
         <div className="app-wrapper mb-5">
           <div className="app-wrapper-header">
             <Button
-              className="rounded-circle d-flex align-items-center justify-content-center"
+              className="button-class rounded-circle d-flex align-items-center justify-content-center"
               style={{
                 width: "60px",
                 height: "60px",
@@ -68,7 +68,7 @@ export default function CreateGame() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="btn btn-primary w-100 fw-semibold my-2"
+                  className="button-class btn btn-primary w-100 fw-semibold my-2"
                   style={{
                     paddingTop: "1.2rem",
                     paddingBottom: "1.2rem",

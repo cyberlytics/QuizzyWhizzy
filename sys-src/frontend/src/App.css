@@ -38,14 +38,17 @@
 }
 .app-wrapper {
   background-color: #1c1920;
+  margin: 0 auto;
   padding: 2rem;
   border-radius: 16px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  max-width: 600px;
+  max-width: 480px;
   width: 100%;
-  height: 90vh;
+  height: 100vh; /* damit die Höhe des app-wrapper exakt der Höhe des Bildschirms entspricht */
+  overflow: hidden; /* verhindert äußeres scrollen*/
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 .app-wrapper-header {
   text-align: start;
@@ -56,6 +59,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
+  gap: clamp(0.5rem, 2.5vw, 2rem); /* damit sich die Abstände zwischen den Elementen responsive verändern*/
 }
 .app-wrapper p {
   font-size: 20px;
@@ -72,6 +77,7 @@
   border: 1px solid white !important;
   font-size: 20px;
   font-weight: 600;
+  border-radius: 25px !important;
 }
 .nickname-input::placeholder {
   color: #ccc !important;
@@ -93,13 +99,12 @@
   caret-color: white;
 }
 .joining-code {
-  
   color: #ffffff; 
-  padding: 1rem 1rem;
-  border-radius: 8px;
+  padding: 0.5rem 0.5rem;
+  border-radius: 25px;
   display: inline-block;
   font-weight: 600;
-  border: 2px solid white;
+  border: 0.5px solid white;
   border-color: #5c17db;
   box-shadow: 0 0 0 2px #5c17db;
 }
@@ -116,7 +121,7 @@
   box-shadow: 0 0 10px #5c17db33; 
 }
 .scrollable-listgroup {
-  max-height: 350px; 
+  max-height: 40vh; 
   overflow-y: auto;
   color:#000000;
   margin-bottom: 2rem;
@@ -152,6 +157,59 @@
   background-color: #5c17db;
   font-weight: 500;
 }
+.app-wrapper * {
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+/* Computer-Bildschirme */
+@media (min-width: 1024px) {
+  .app-wrapper {
+    max-width: 700px;
+  }
+}
+/*Laptop oder Tablet*/
+@media (min-width: 900px) {
+  .app-wrapper {
+    max-width: 550px;
+  }
+}
+/*Smartphones */
+@media (max-width: 500px) {
+  .app-wrapper {
+    padding: 1rem;
+    max-width: 100%;
+    border-radius: 0;
+  }
+}
+h2 {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+h4 {
+  margin: 0 0 clamp(0.5rem, 2vw, 1rem) 0;
+}
+.button-class {
+  display: flex;
+  margin-top: 1px;
+  vertical-align: middle;
+  font-size: clamp(1rem, 3vw, 1.4rem) !important;
+  padding: 0 clamp(1rem, 5vw, 1.5rem); 
+  border-radius: 30px !important;
+  align-items: center;
+  line-height: 1;
+  min-height: clamp(2.5rem, 5vw, 3.5rem);
+}
+.button-class i {
+  display: inline-block; 
+  font-size: 1.2em; 
+  line-height: 1;
+}
+.input-field{
+  border-radius: 30px !important;
+}
+
+
 
 
 

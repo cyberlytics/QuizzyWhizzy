@@ -28,7 +28,7 @@ export default function JoinGame() {
         <div className="app-wrapper mb-5 text-center">
           <div className="app-wrapper-header">
             <Button
-              className="rounded-circle d-flex align-items-center justify-content-center"
+              className="button-class rounded-circle d-flex align-items-center justify-content-center"
               style={{
                 width: "60px",
                 height: "60px",
@@ -43,9 +43,9 @@ export default function JoinGame() {
             </Button>
           </div>
           <div className="app-wrapper-center">
-            <h2 className="text-center mb-3">Spiel beitreten</h2>
+            <h2 className="text-center">Spiel beitreten</h2>
             <Form onSubmit={formik.handleSubmit}>
-              <div className="mb-0">
+              <div>
                 <Form.Label htmlFor="gameCode"></Form.Label>
                 <Form.Control
                   className="nickname-input"
@@ -80,7 +80,7 @@ export default function JoinGame() {
                 </Form.Control.Feedback>
               </div>
 
-              <div className="mb-4">
+              <div>
                 <Form.Label htmlFor="nickname"></Form.Label>
                 <Form.Control
                   className="nickname-input"
@@ -109,7 +109,7 @@ export default function JoinGame() {
 
               <Button
                 type="submit"
-                className="btn btn-primary w-100 fw-semibold mt-5"
+                className="button-class btn btn-primary w-100 fw-semibold mt-4"
                 size="lg"
                 style={{
                   paddingTop: "1.2rem",

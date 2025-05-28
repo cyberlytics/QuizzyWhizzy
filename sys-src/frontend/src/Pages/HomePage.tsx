@@ -32,7 +32,7 @@ function HomePage() {
                 variant="primary"
                 style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 size="lg"
-                className="fw-semibold d-block w-100 my-3"
+                className="button-class fw-semibold d-block w-100 my-3"
                 onClick={handleStartGame}
               >
                 <i className="bi bi-plus me-2"></i>
@@ -42,7 +42,7 @@ function HomePage() {
                 variant="secondary"
                 style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 size="lg"
-                className="fw-semibold d-block w-100 my-2"
+                className="button-class fw-semibold d-block w-100 my-2"
                 onClick={handleJoinGame}
               >
                 <i className="bi bi-person-plus me-2"></i>
