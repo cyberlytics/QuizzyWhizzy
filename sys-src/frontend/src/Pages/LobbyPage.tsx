@@ -35,7 +35,7 @@ export default function LobbyPage() {
           <div className="app-wrapper-center">
             <h2 className="text-center">Lobby</h2>
             <Form className="joining-code">
-              <Form.Group className="d-flex align-items-center fs-4">
+              <Form.Group className="d-flex flex-column align-items-center fs-4">
                 <Form.Label className="mb-0 me-2">🗝️ Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"

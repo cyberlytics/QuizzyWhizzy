@@ -140,32 +140,9 @@
 .scrollable-listgroup::-webkit-scrollbar-track {
   background-color: #956be3;
 }
-.custom-grid-row {
-  border: 2px solid #5c17db;
-  border-radius: 12px;
-  box-shadow: 0 0 12px #5c17db55;
-  overflow: hidden;
-}
-.custom-grid-cell {
-  display: flex;
-  align-items: center;
-  min-height: 100px;
-  padding: 1rem;
-  padding-top: 1.7rem;
-  background-color: #1c1920;
-  color: white;
-  font-size: 1rem;
-  font-weight: 400;
-}
-.custom-grid-left{
-  background-color: #5c17db;
-  font-weight: 500;
-}
 .app-wrapper * {
   max-width: 100%;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
 }
 /* Computer-Bildschirme */
 @media (min-width: 1024px) {
@@ -213,6 +190,39 @@ h4 {
   border-radius: 30px !important;
 }
 
+/*---------------------- Question Page ----------------------*/
+.question-block {
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto; 
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.custom-grid-row {
+  display: flex;
+  justify-content: center;
+  border: 2px solid #5c17db;
+  border-radius: 12px;
+  box-shadow: 0 0 12px #5c17db55;
+  overflow: hidden;
+}
+.custom-grid-cell {
+  display: flex;
+  align-items: center;
+  min-height: 100px;
+  padding: 1rem;
+  padding-top: 1.7rem;
+  background-color: #1c1920;
+  color: white;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.custom-grid-left{
+  background: linear-gradient(145deg, #5c17db, #9e5aff);
+  font-weight: 500;
+}
 
 
 
