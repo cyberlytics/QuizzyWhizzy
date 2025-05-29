@@ -6,6 +6,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import { createAPI } from "../api";
 import "../App.css";
 
 export default function CreateGame() {
@@ -16,7 +17,14 @@ export default function CreateGame() {
       nickname: "",
     },
     onSubmit: (values) => {
-      alert(`Creating game with nickname: ${values.nickname}`);
+      const handleCreate = async () => {
+        try {
+          const res = await createAPI(values.nickname);
+        } catch (err) {
+          console.error("Fehler beim Erstellen:", err);
+        }
+      };
+      handleCreate();
     },
   });
 
