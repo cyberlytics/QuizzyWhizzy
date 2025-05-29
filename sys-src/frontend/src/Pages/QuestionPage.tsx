@@ -13,11 +13,13 @@ import { QuestionData } from "../types/question";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null); //hier wird aktuell zufällig ausgewählte Frage gespeichert
+  const [question, setQuestion] = useState<QuestionData | null>(null); //save random question for testing
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [userInput, setUserInput] = useState("");
+
   const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
 
-  // zum Testen werden Fragen zufällig aus dem Datensatz ausgewählt
+  //randomize questions for testing
   useEffect(() => {
     fetch("/data/questions.csv")
       .then((response) => response.text())
@@ -122,7 +124,7 @@ export default function QuestionPage() {
               <>
                 <div className="button-grid mb-4">
                   {question.Options.split(";").map((option, index) => {
-                    const trimmedOption = option.trim(); 
+                    const trimmedOption = option.trim();
                     const isSelected = selectedOption === trimmedOption;
                     return (
                       <button
@@ -151,7 +153,36 @@ export default function QuestionPage() {
                 </Button>
               </>
             )}
-            
+            {/* estimation */}
+            {question?.Type === "estimation" && (
+              <div className="estimation-wrapper">
+                <Form.Control
+                  type="number"
+                  className="estimation-input w-50 mb-4 d-block mx-auto text-center"
+                  placeholder="Deine Schätzung"
+                  value={userInput}
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  onChange={(e) => setUserInput(e.target.value)}
+                />
+
+                <Button
+                  className="submit-button button-class mt-4"
+                  disabled={!userInput}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${userInput}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </header>
