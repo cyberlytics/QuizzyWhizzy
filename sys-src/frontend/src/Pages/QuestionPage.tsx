@@ -52,12 +52,12 @@ export default function QuestionPage() {
             </div>
           </div>
           <div className="app-wrapper-center">
-            {/* Multiple-Choice Fragen */}
+            {/* Multiple-Choice */}
             {question?.Type === "multiple-choice" && question.Options && (
               <>
                 <div className="button-grid mb-4">
                   {question.Options.split(";").map((option, index) => {
-                    const trimmedOption = option.trim(); //sicherstellen, dass keine Leerzeichen drin sind
+                    const trimmedOption = option.trim(); //make sure that there are no blank spaces
                     const isSelected = selectedOption === trimmedOption;
                     return (
                       <button
@@ -86,7 +86,7 @@ export default function QuestionPage() {
               </>
             )}
 
-            {/* Wer würde eher Fragen */}
+            {/* Who would rather */}
             {question?.Type === "who-would-rather" && (
               <>
                 <div className="player-grid scrollable-listgroup mb-4">
@@ -117,6 +117,41 @@ export default function QuestionPage() {
                 </Button>
               </>
             )}
+            {/* Opinion Choice */}
+            {question?.Type === "opinion-choice" && (
+              <>
+                <div className="button-grid mb-4">
+                  {question.Options.split(";").map((option, index) => {
+                    const trimmedOption = option.trim(); 
+                    const isSelected = selectedOption === trimmedOption;
+                    return (
+                      <button
+                        key={index}
+                        className={`mc-btn fw-normal ${
+                          isSelected ? "selected" : ""
+                        }`}
+                        onClick={() => setSelectedOption(trimmedOption)}
+                      >
+                        {trimmedOption}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Button
+                  className="button-class submit-button"
+                  disabled={!selectedOption}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${selectedOption}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
+              </>
+            )}
+            
           </div>
         </div>
       </header>
