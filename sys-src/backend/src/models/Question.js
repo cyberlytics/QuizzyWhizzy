@@ -5,9 +5,13 @@ const questionSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    questionMedia: {
+        type: mongoose.Schema.Types.Mixed,
+        default: null,
+    },
     type: {
         type: String,
-        enum: ['multiple-choice', 'freetext'],
+        enum: ['multiple-choice', 'freetext', 'emoji-guess', 'opinion-choice', 'estimation', 'who-would-rather'],
         required: true,
     },
     options: [
