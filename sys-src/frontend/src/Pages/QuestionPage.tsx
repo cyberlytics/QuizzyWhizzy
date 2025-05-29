@@ -10,6 +10,7 @@ import "../App.css";
 import { Col, Container, Row } from "react-bootstrap";
 import Papa from "papaparse";
 import { QuestionData } from "../types/question";
+import TimerBar from "../components/TimerBar";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
@@ -53,6 +54,12 @@ export default function QuestionPage() {
               </Row>
             </div>
           </div>
+          <TimerBar
+            duration={15}
+            onComplete={() => {
+              console.log("move forward to next question");
+            }}
+          />
           <div className="app-wrapper-center">
             {/* Multiple-Choice */}
             {question?.Type === "multiple-choice" && question.Options && (
@@ -161,6 +168,67 @@ export default function QuestionPage() {
                   className="estimation-input w-50 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
                   inputMode="decimal" //only allow numbers , .
+                  value={userInput}
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  onChange={(e) => setUserInput(e.target.value)}
+                />
+
+                <Button
+                  className="submit-button button-class mt-4"
+                  disabled={!userInput}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${userInput}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
+              </div>
+            )}
+
+            {/* free-input */}
+            {question?.Type === "free-input" && (
+              <div className="estimation-wrapper">
+                <Form.Control
+                  type="text"
+                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  placeholder="Deine Antwort"
+                  value={userInput}
+                  style={{
+                    paddingTop: "1.2rem",
+                    paddingBottom: "1.2rem",
+                    fontSize: "20px",
+                    fontWeight: "600",
+                  }}
+                  onChange={(e) => setUserInput(e.target.value)}
+                />
+
+                <Button
+                  className="submit-button button-class mt-4"
+                  disabled={!userInput}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${userInput}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
+              </div>
+            )}
+            {/* emoji-guess */}
+            {question?.Type === "emoji-guess" && (
+              <div className="estimation-wrapper">
+                <Form.Control
+                  type="text"
+                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  placeholder="Deine Antwort"
                   value={userInput}
                   style={{
                     paddingTop: "1.2rem",
