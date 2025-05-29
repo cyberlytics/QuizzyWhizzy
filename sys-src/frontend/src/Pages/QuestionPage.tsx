@@ -15,6 +15,7 @@ export default function QuestionPage() {
   const navigate = useNavigate();
   const [question, setQuestion] = useState<QuestionData | null>(null); //hier wird aktuell zufällig ausgewählte Frage gespeichert
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
 
   // zum Testen werden Fragen zufällig aus dem Datensatz ausgewählt
   useEffect(() => {
@@ -51,12 +52,12 @@ export default function QuestionPage() {
             </div>
           </div>
           <div className="app-wrapper-center">
-            {/* UI für Multiple-Choice Fragen */}
+            {/* Multiple-Choice Fragen */}
             {question?.Type === "multiple-choice" && question.Options && (
               <>
                 <div className="button-grid mb-4">
                   {question.Options.split(";").map((option, index) => {
-                    const trimmedOption = option.trim();
+                    const trimmedOption = option.trim(); //sicherstellen, dass keine Leerzeichen drin sind
                     const isSelected = selectedOption === trimmedOption;
                     return (
                       <button
@@ -71,20 +72,49 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
+                <Button
+                  className="button-class submit-button"
+                  disabled={!selectedOption}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${selectedOption}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
+              </>
+            )}
 
-                {/* Absenden-Button nur anzeigen, wenn etwas ausgewählt wurde */}
-                {selectedOption && (
-                  <Button
-                    className="button-class submit-button"
-                    onClick={() => {
-                      const confirmed = window.confirm(
-                        `Antwort "${selectedOption}" absenden`
-                      );
-                    }}
-                  >
-                    ✅ Absenden
-                  </Button>
-                )}
+            {/* Wer würde eher Fragen */}
+            {question?.Type === "who-would-rather" && (
+              <>
+                <div className="player-grid scrollable-listgroup mb-4">
+                  {players.map((name, index) => {
+                    const isSelected = selectedOption === name;
+                    return (
+                      <button
+                        key={index}
+                        className={`mc-btn ${isSelected ? "selected" : ""}`}
+                        onClick={() => setSelectedOption(name)}
+                      >
+                        {name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Button
+                  className="button-class submit-button"
+                  disabled={!selectedOption}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      `Antwort "${selectedOption}" absenden`
+                    );
+                  }}
+                >
+                  ✅ Absenden
+                </Button>
               </>
             )}
           </div>
