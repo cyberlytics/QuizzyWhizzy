@@ -14,6 +14,7 @@ import { QuestionData } from "../types/question";
 export default function QuestionPage() {
   const navigate = useNavigate();
   const [question, setQuestion] = useState<QuestionData | null>(null); //hier wird aktuell zufällig ausgewählte Frage gespeichert
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
   // zum Testen werden Fragen zufällig aus dem Datensatz ausgewählt
   useEffect(() => {
@@ -52,17 +53,39 @@ export default function QuestionPage() {
           <div className="app-wrapper-center">
             {/* UI für Multiple-Choice Fragen */}
             {question?.Type === "multiple-choice" && question.Options && (
-              <div className="button-grid">
-                {question.Options.split(";").map((option, index) => (
-                  <button
-                    key={index}
-                    className="mc-btn fw-normal"
-                    onClick={() => console.log("Antwort gewählt:", option)}
+              <>
+                <div className="button-grid mb-4">
+                  {question.Options.split(";").map((option, index) => {
+                    const trimmedOption = option.trim();
+                    const isSelected = selectedOption === trimmedOption;
+                    return (
+                      <button
+                        key={index}
+                        className={`mc-btn fw-normal ${
+                          isSelected ? "selected" : ""
+                        }`}
+                        onClick={() => setSelectedOption(trimmedOption)}
+                      >
+                        {trimmedOption}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Absenden-Button nur anzeigen, wenn etwas ausgewählt wurde */}
+                {selectedOption && (
+                  <Button
+                    className="button-class submit-button"
+                    onClick={() => {
+                      const confirmed = window.confirm(
+                        `Antwort "${selectedOption}" absenden`
+                      );
+                    }}
                   >
-                    {option.trim()}
-                  </button>
-                ))}
-              </div>
+                    ✅ Absenden
+                  </Button>
+                )}
+              </>
             )}
           </div>
         </div>

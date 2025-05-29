@@ -35,4 +35,10 @@ export interface EmojiGuessQuestion extends BaseQuestion {
   "Correct Answer": string;
 }
 
-export type QuestionData = MultipleChoiceQuestion | WhoWouldRatherQuestion;
+export type QuestionData =   
+  | MultipleChoiceQuestion 
+  | WhoWouldRatherQuestion
+  | EstimationQuestion
+  | OpinionChoiceQuestion
+  | FreeInputQuestion
+  | EmojiGuessQuestion;
