@@ -157,9 +157,10 @@ export default function QuestionPage() {
             {question?.Type === "estimation" && (
               <div className="estimation-wrapper">
                 <Form.Control
-                  type="number"
+                  type="text"
                   className="estimation-input w-50 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
+                  inputMode="decimal" //only allow numbers , .
                   value={userInput}
                   style={{
                     paddingTop: "1.2rem",
