@@ -1,138 +1,112 @@
 const Session = require('../models/Session')
+const { customAlphabet } = require('nanoid');
 const { v4: uuidv4 } = require('uuid');
 
 function generateId() {
-    return Math.random().toString(36).substring(2, 8).toUpperCase();
+    return nanoid();
 };
 
-exports.createSession = async () => {
-    const sessionId = generateId();
-    const session = new Session({
-        code: sessionId,
-        players: [],
-        askedQuestions : []
-    })
+class SessionService {
+    constructor(data) {
+        this.mongoose_session = Session;
+    }
 
-    try {
+    static async createNew() {
+        const code = generateId();
+        const session = new Session({
+            code,
+            players: [],
+            askedQuestions: [],
+            status: 'waiting'
+        });
         await session.save();
-    } catch (err) {
-        console.error('Session save failed:', err);
-        throw err;
+        return new SessionService(session);
     }
 
-    return session;
-};
-
-exports.joinSession = async (sessionId, playerName, playerStatus) => {
-    const session = await Session.findOne({code: sessionId});
-    const VALID_STATES = Session.schema.path('players.status').enumValues;
-
-    if (!playerStatus) {
-        playerStatus = 'player';
+    static async getByCode(code) {
+        const session = await Session.findOne({ code });
+        if (!session) {
+            throw new Error('Session not found');
+        }
+        return new SessionService(session);
     }
 
-    if (!VALID_STATES.includes(playerStatus)){
-        throw new Error('Invalid player status');
+    async save() {
+        await this.mongoose_session.save();
     }
 
-    if (!session) {
-        throw new Error('Session not found')
+    async delete() {
+        await this.this.mongoose_session.delete()
     }
 
-    if (!playerName || typeof playerName !== 'string') {
-        throw new Error('Invalid player name');
+    joinSession(playerName, playerStatus = 'player') {
+        const VALID_STATES = Session.schema.path('players.status').enumValues;
+        if (!VALID_STATES.includes(playerStatus)){
+            throw new Error('Invalid player status');
+        }
+        if (!playerName || typeof playerName !== 'string') {
+            throw new Error('Invalid player name');
+        }
+
+        if (session.players.some(p => p.name === playerName)) {
+            throw new Error('Username is already in use');
+        }
+
+        const playerId = uuidv4();
+        this.mongoose_session.players.push({ playerId, name: playerName, status: playerStatus, points: 0 });
+        return playerId;
     }
 
-    if (session.players.some(p => p.name === playerName)) {
-        throw new Error('Username is already in use');
-    }
+    updateState(state) {
+        if (session.players.length === 0 && state == 'active') {
+            throw new Error('Empty session cannot be started')
+        }
+
+        if (session.status == 'active' && state == 'waiting'){
+            throw new Error('Cannot reset running session to waiting')
+        }
     
-    const playerId = uuidv4();
-    session.players.push({playerId, name: playerName, points: 0 });
+        const VALID_STATES = Session.schema.path('status').enumValues;
+    
 
-    await session.save()
+        if (!VALID_STATES.includes(state)) {
+            throw new Error('Invalid session state');
+        }
 
-    return { sessionId, playerId, playerName };
-};
-
-exports.updateSessionState = async (sessionId, state) => {
-    const session = await Session.findOne({code: sessionId})
-    if (!session) {
-        throw new Error('Session not found')
+        this.mongoose_session.status = state;
     }
 
-    if (session.players.length === 0 && state == 'active') {
-        throw new Error('Empty session cannot be started')
+    addQuestionToHistory(questionId) {
+        this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
+        return true;
     }
 
-    if (session.status == 'active' && state == 'waiting'){
-        throw new Error('Cannot reset running session to waiting')
+    addAnswerToQuestion(questionid, playerId, answer) {
+
+        const askedQuestion = this.mongoose_session.askedQuestions.find(q => q.questionId.toString() === questionId);
+        if (!askedQuestion) {
+            throw new Error('Question not in history');
+        }
+
+        askedQuestion.answers.push({
+            playerId,
+            answer,
+            isCorrect: false,
+            points: 0
+        });
+
+        return true;
     }
 
-    const VALID_STATES = Session.schema.path('status').enumValues;
-
-
-    if (!VALID_STATES.includes(state)) {
-        throw new Error('Invalid session state');
+    deleteFinishedSessions() {
+        const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
+        const result = await Session.deleteMany({
+            status: 'ended',
+            updatedAt: { $lt: thirtyMinutes }
+        });
+    
+        return result.deletedCount;
     }
+}
 
-    session.status = state;
-
-    await session.save();
-
-    return session;
-};
-
-exports.deleteSession = async (sessionId) => {
-    const result = await Session.deleteOne({ code: sessionId });
-
-    if (result.deletedCount === 0) {
-        throw new Error('Session not found');
-    }
-
-    return true;
-};
-
-exports.deleteFinishedSessions = async () => {
-    const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
-
-    const result = await Session.deleteMany({
-        status: 'ended',
-        updatedAt: { $lt: thirtyMinutes }
-    });
-
-    return result.deletedCount;
-};
-
-exports.addQuestionToHistory = async (sessionId, questionId) => {
-    const session = await Session.findOne({code: sessionId});
-    if (!session) {
-        throw new Error('Session not found')
-    }
-
-    session.askedQuestions.push({ questionId, answers: [] });
-    await session.save();
-    return true;
-};
-
-exports.addAnswerToQuestion = async (sessionId, questionId, playerId, answer) => {
-    const session = await Session.findOne({code: sessionId});
-    if (!session) {
-        throw new Error('Session not found')
-    }
-
-    const askedQuestion = session.askedQuestions.find(q => q.questionId.toString() === questionId);
-    if (!askedQuestion) {
-        throw new Error('Question not in history');
-    }
-
-    askedQuestion.answers.push({
-        playerId,
-        answer,
-        isCorrect: false,
-        points: 0
-    });
-
-    await session.save();
-    return true;
-};
+module.exports = SessionService;
