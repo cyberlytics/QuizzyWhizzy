@@ -1,0 +1,29 @@
+const mongoose = require('../mongooseClient');
+
+const questionSchema = new mongoose.Schema({
+    questionText: {
+        type: String,
+        required: true,
+    },
+    questionMedia: {
+        type: mongoose.Schema.Types.Mixed,
+        default: null,
+    },
+    type: {
+        type: String,
+        enum: ['multiple-choice', 'freetext', 'emoji-guess', 'opinion-choice', 'estimation', 'who-would-rather'],
+        required: true,
+    },
+    options: [
+        {
+            text: String,
+            value: String
+        }
+    ],
+    correctAnswers: [String],
+    settings: mongoose.Schema.Types.Mixed,
+}, { timestamps: true });
+
+const Question = mongoose.model('Question', questionSchema);
+
+module.exports = Question;
