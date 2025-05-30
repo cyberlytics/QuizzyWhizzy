@@ -25,8 +25,8 @@ function HomePage() {
             <div className="header">
               <h1>🎉 Willkommen bei</h1>
               <h1 className="mb-5">QuizzyWhizzy! 🎉</h1>
-              <h3 className="mb-5">Das interaktive Multiplayer- <p><h3>Quizspiel 🎲🥳</h3></p></h3>
-              
+              <h3 className="mb-5">Das interaktive Multiplayer- <br />Quizspiel 🎲🥳</h3>
+
             </div>
             <div className="buttons">
               <Button

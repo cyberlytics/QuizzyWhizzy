@@ -20,6 +20,7 @@ export default function LobbyPage() {
           <div className="app-wrapper-header mb-0">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
+              title="back-button"
               style={{
                 width: "60px",
                 height: "60px",
@@ -49,18 +50,20 @@ export default function LobbyPage() {
             </Form>
 
             <h4 className="mt-3">👋 Spieler*innen:</h4>
-            <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
+            <div 
+              data-testid="players-container"
+              className={players.length > 5 ? "scrollable-listgroup" : ""}>
               <ListGroup
                 className="custom-listgroup"
                 style={{
                   backgroundColor: "#1c1920",
                 }}
               >
-                {players.map((name) => (
-                  <ListGroup.Item className="text-start">{name}</ListGroup.Item>
-                ))}
+                {players.map((name, index) => (
+                  <ListGroup.Item key={index} className="text-start">{name}</ListGroup.Item>
+                ))}   {/* Hier muss für jeden player eine playerID anstatt index rein*/ }
               </ListGroup>
-            </div>
+            </div>  
 
             <Button
               variant="primary"
