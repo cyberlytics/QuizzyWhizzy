@@ -39,7 +39,7 @@ class SessionService {
         await this.this.mongoose_session.delete()
     }
 
-    joinSession(playerName, playerStatus = 'player') {
+    join(playerName, playerStatus = 'player') {
         const VALID_STATES = Session.schema.path('players.status').enumValues;
         if (!VALID_STATES.includes(playerStatus)){
             throw new Error('Invalid player status');
@@ -54,7 +54,7 @@ class SessionService {
 
         const playerId = uuidv4();
         this.mongoose_session.players.push({ playerId, name: playerName, status: playerStatus, points: 0 });
-        return playerId;
+        return {"sessionId": this.mongoose_session.code, "playerId": playerId, "name": playerName};
     }
 
     updateState(state) {
