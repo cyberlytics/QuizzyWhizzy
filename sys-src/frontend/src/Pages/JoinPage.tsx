@@ -6,6 +6,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import { joinAPI } from "../api";
 import "../App.css";
 
 export default function JoinGame() {
@@ -16,9 +17,15 @@ export default function JoinGame() {
       nickname: "",
     },
     onSubmit: (values) => {
-      alert(
-        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
-      );
+      const handleJoin = async () => {
+        try {
+          const res = await joinAPI(values.gameCode, values.nickname);
+          console.log("Session beigetreten:", res.sessionId, res.playerId);
+        } catch (err) {
+          console.error("Fehler beim Beitreten:", err);
+        }
+      };
+      handleJoin();
     },
   });
 
@@ -60,14 +67,11 @@ export default function JoinGame() {
                     fontWeight: "600",
                     gap: "0.5rem",
                   }}
-                  inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
-                  pattern="\d*" // HTML5 Musterprüfung für Zahlen
+                  
+                  
                   value={formik.values.gameCode}
                   onChange={(e) => {
-                    // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
-                    if (/^\d*$/.test(e.target.value)) {
-                      formik.setFieldValue("gameCode", e.target.value);
-                    }
+                    formik.setFieldValue("gameCode", e.target.value);
                   }}
                   onBlur={formik.handleBlur}
                   isInvalid={
