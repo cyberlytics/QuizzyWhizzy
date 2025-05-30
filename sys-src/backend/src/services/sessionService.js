@@ -1,18 +1,13 @@
 const Session = require('../models/Session')
-const { customAlphabet } = require('nanoid');
 const { v4: uuidv4 } = require('uuid');
-
-function generateId() {
-    return nanoid();
-};
 
 class SessionService {
     constructor(data) {
-        this.mongoose_session = Session;
+        this.mongoose_session = data;
     }
 
     static async createNew() {
-        const code = generateId();
+        const code = uuidv4();
         const session = new Session({
             code,
             players: [],
@@ -36,10 +31,27 @@ class SessionService {
     }
 
     async delete() {
-        await this.this.mongoose_session.delete()
+        await this.mongoose_session.deleteOne();
     }
 
-    join(playerName, playerStatus = 'player') {
+    get code() {
+        return this.mongoose_session.code;
+    }
+
+    get players() {
+        return this.mongoose_session.players;
+    }
+
+    get status() {
+        return this.mongoose_session.status;
+    }
+
+    get askedQuestions() {
+        return this.mongoose_session.askedQuestions;
+    }
+    
+
+    async join(playerName, playerStatus = 'player') {
         const VALID_STATES = Session.schema.path('players.status').enumValues;
         if (!VALID_STATES.includes(playerStatus)){
             throw new Error('Invalid player status');
@@ -48,21 +60,21 @@ class SessionService {
             throw new Error('Invalid player name');
         }
 
-        if (session.players.some(p => p.name === playerName)) {
+        if (this.mongoose_session.players.some(p => p.name === playerName)) {
             throw new Error('Username is already in use');
         }
 
         const playerId = uuidv4();
         this.mongoose_session.players.push({ playerId, name: playerName, status: playerStatus, points: 0 });
-        return {"sessionId": this.mongoose_session.code, "playerId": playerId, "name": playerName};
+        return {"sessionId": this.mongoose_session.code, "playerId": playerId, "playerName": playerName};
     }
 
-    updateState(state) {
-        if (session.players.length === 0 && state == 'active') {
+    async updateState(state) {
+        if (this.mongoose_session.players.length === 0 && state == 'active') {
             throw new Error('Empty session cannot be started')
         }
 
-        if (session.status == 'active' && state == 'waiting'){
+        if (this.mongoose_session.status == 'active' && state == 'waiting'){
             throw new Error('Cannot reset running session to waiting')
         }
     
@@ -76,12 +88,16 @@ class SessionService {
         this.mongoose_session.status = state;
     }
 
-    addQuestionToHistory(questionId) {
+    get status() {
+        return this.mongoose_session.status;
+    }
+
+    async addQuestionToHistory(questionId) {
         this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
         return true;
     }
 
-    addAnswerToQuestion(questionId, playerId, answer) {
+    async addAnswerToQuestion(questionId, playerId, answer) {
 
         const askedQuestion = this.mongoose_session.askedQuestions.find(q => q.questionId.toString() === questionId);
         if (!askedQuestion) {
