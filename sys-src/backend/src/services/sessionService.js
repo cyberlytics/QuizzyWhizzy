@@ -81,7 +81,7 @@ class SessionService {
         return true;
     }
 
-    addAnswerToQuestion(questionid, playerId, answer) {
+    addAnswerToQuestion(questionId, playerId, answer) {
 
         const askedQuestion = this.mongoose_session.askedQuestions.find(q => q.questionId.toString() === questionId);
         if (!askedQuestion) {
@@ -98,7 +98,7 @@ class SessionService {
         return true;
     }
 
-    deleteFinishedSessions() {
+    static async deleteFinishedSessions() {
         const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
         const result = await Session.deleteMany({
             status: 'ended',
