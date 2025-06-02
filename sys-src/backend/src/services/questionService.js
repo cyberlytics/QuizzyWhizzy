@@ -44,3 +44,5 @@ class QuestionService {
         return strategy.evaluate(question, answer);
     }
 }
+
+module.exports = QuestionService;

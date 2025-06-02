@@ -1,4 +1,4 @@
-const questionService = require('../../src/services/questionService');
+const QuestionService = require('../../src/services/questionService');
 const SessionService = require('../../src/services/sessionService');
 const Question = require('../../src/models/Question');
 const Session = require('../../src/models/Session');
