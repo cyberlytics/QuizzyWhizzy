@@ -99,6 +99,18 @@ class SessionService {
         return result.deletedCount;
     }
 
+    static async updatePoints(playerId, points) {
+        const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
+        const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
+        if (playerAnswer) {
+            playerAnswer.points = points;
+        } else {
+            throw new Error('Answer from player not found.');
+        }
+        
+        await this.save()
+    }
+
     async save() {
         await this.mongoose_session.save();
     }

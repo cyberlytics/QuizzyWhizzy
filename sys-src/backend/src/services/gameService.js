@@ -35,7 +35,22 @@ class GameService {
         const question = await QuestionService.getQuestionById(session.activeQuestion.__id);
         await question.validateAnswer(answer);
         await session.addAnswerToQuestion(playerId, answer);
-        const evaluation = await question.evaluateAnswer(answer);
+        
+        if (question.strategy.needsAllAnswers()) {
+            if (session.allAnswered()) {
+                const evaluation = question.evaluateAnswer(allAnswers);
+                // we need to return a list of {playerId: '', points: ''} in case of a group evaluation
+                for (const result of evaluation) {
+                    await session.updatePoints(result.playerId, result.points);
+                }
+            } else {
+                return false;
+            }
+        } else {
+            const evaluation = await question.evaluateAnswer(answer);
+            session.updatePoints(playerId, evaluation);
+        }
+        return true;
     }
 
     async allPlayersAnswered(sessionId) {
