@@ -43,14 +43,13 @@ class GameService {
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
                 }
-            } else {
-                return false;
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
             session.updatePoints(playerId, evaluation);
         }
-        return true;
+        if (session.allAnswered()) return true;
+        else return false;
     }
 
     async allPlayersAnswered(sessionId) {
@@ -59,7 +58,7 @@ class GameService {
         return session.allAnswered();
     }
 
-    async publishResults(sessionId) {
+    async getResults(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         return session;
