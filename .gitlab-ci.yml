@@ -1,0 +1,25 @@
+stages:
+  - build
+  - test
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+before_script:
+  - docker info
+  - docker-compose --version
+
+build:
+  stage: build
+  script:
+    - docker-compose -f sys-src/docker-compose.yml build
+
+test_backend:
+  stage: test
+  script:
+    - docker-compose run --rm backend npm test
+
+test_frontend:
+  stage: test
+  script:
+    - docker-compose run --rm frontend npm test
