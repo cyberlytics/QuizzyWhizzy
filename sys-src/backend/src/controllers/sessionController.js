@@ -1,11 +1,11 @@
-const sessionService = require('../services/sessionService');
+const SessionService = require('../services/sessionService');
 
 exports.createSession = async (request, response) => {
     try {
         const { name } = request.body;
-        const session = await sessionService.createSession();
-        const player = await sessionService.joinSession(session.code, name, 'host');
-        response.json(player);
+        const session = await SessionService.createNew();
+        const playerId = await session.join(name, 'host');
+        response.json(playerId);
     } catch (error) {
         response.status(500).json({error: "Session could not be created"})
     }
@@ -14,8 +14,9 @@ exports.createSession = async (request, response) => {
 exports.joinSession = async (request, response) => {
     try {
         const { sessionId, name } = request.body;
-        const result = await sessionService.joinSession(sessionId, name)
-        response.json(result)
+        const session = await SessionService.getByCode(sessionId);
+        const playerId = await session.join(name, 'host');
+        response.json(playerId)
     } catch (error) {
         response.status(500).json({error: "Could not join session"})
     }

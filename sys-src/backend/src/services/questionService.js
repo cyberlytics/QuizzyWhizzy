@@ -8,16 +8,8 @@ const multipleChoice = require('../strategies/multipleChoiceHandler');
 const strategies = [multipleChoice];
 
 
-exports.getNextQuestion = async (sessionId) => {
-    if (!sessionId) {
-        throw new Error('Session ID is required');
-    }
-    const session = await Session.findOne({ code: sessionId });
-    if (!session) {
-        throw new Error('Session not found');
-    }
-
-    const usedQuestionIds = session.askedQuestions?.map(q => q.questionId) || [];
+exports.getNextQuestion = async (askedQuestions) => {
+    const usedQuestionIds = Array.isArray(askedQuestions) ? askedQuestions.map(q => q.questionId) : [];
 
     const nextQuestion = await Question.findOne({
         _id: { $nin: usedQuestionIds }
