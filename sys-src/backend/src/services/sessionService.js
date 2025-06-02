@@ -26,31 +26,6 @@ class SessionService {
         return new SessionService(session);
     }
 
-    async save() {
-        await this.mongoose_session.save();
-    }
-
-    async delete() {
-        await this.mongoose_session.deleteOne();
-    }
-
-    get code() {
-        return this.mongoose_session.code;
-    }
-
-    get players() {
-        return this.mongoose_session.players;
-    }
-
-    get status() {
-        return this.mongoose_session.status;
-    }
-
-    get askedQuestions() {
-        return this.mongoose_session.askedQuestions;
-    }
-    
-
     async join(playerName, playerStatus = 'player') {
         const VALID_STATES = Session.schema.path('players.status').enumValues;
         if (!VALID_STATES.includes(playerStatus)){
@@ -97,9 +72,9 @@ class SessionService {
         return true;
     }
 
-    async addAnswerToQuestion(questionId, playerId, answer) {
+    async addAnswerToQuestion(playerId, answer) {
 
-        const askedQuestion = this.mongoose_session.askedQuestions.find(q => q.questionId.toString() === questionId);
+        const askedQuestion = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
         if (!askedQuestion) {
             throw new Error('Question not in history');
         }
@@ -122,6 +97,38 @@ class SessionService {
         });
     
         return result.deletedCount;
+    }
+
+    async save() {
+        await this.mongoose_session.save();
+    }
+
+    async delete() {
+        await this.mongoose_session.deleteOne();
+    }
+
+    get code() {
+        return this.mongoose_session.code;
+    }
+
+    get players() {
+        return this.mongoose_session.players;
+    }
+
+    get status() {
+        return this.mongoose_session.status;
+    }
+
+    get askedQuestions() {
+        return this.mongoose_session.askedQuestions;
+    }
+
+    get allAnswered() {
+        return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1]?.answers.length === players.length;
+    }
+
+    get activeQuestion() {
+        return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
     }
 }
 

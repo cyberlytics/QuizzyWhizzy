@@ -50,11 +50,11 @@ class QuestionService {
     
 
     static async validateAnswer(answer) {
-        return strategy.validate(this.mongoose_question, answer);
+        return this.strategy.validate(this.mongoose_question, answer);
     }
 
     static async evaluateAnswer(answer) {
-        return strategy.evaluate(question, answer);
+        return this.strategy.evaluate(question, answer);
     }
 }
 
