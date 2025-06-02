@@ -1,5 +1,5 @@
 const questionService = require('../../src/services/questionService');
-const sessionService = require('../../src/services/sessionService');
+const SessionService = require('../../src/services/sessionService');
 const Question = require('../../src/models/Question');
 const Session = require('../../src/models/Session');
 
@@ -37,21 +37,21 @@ beforeEach(async () => {
 }, 20000);
 
 test('Get new question for session', async () => {
-    const session = await sessionService.createSession();
+    const session = await SessionService.createNew();
     const question = await createMockQuestion();
-    const nextQuestion = await questionService.getNextQuestion(session.code);
+    const nextQuestion = await questionService.getNextQuestion(session.askedQuestions);
 
     expect(nextQuestion._id.toString()).toBe(question._id.toString());
 });
 
 test('Get second question for session', async () => {
-    const session = await sessionService.createSession();
+    const session = await SessionService.createNew();
     const question = await createMockQuestion();
-    const nextQuestion = await questionService.getNextQuestion(session.code);
-    await sessionService.addQuestionToHistory(session.code, question._id);
+    const nextQuestion = await questionService.getNextQuestion(session.askedQuestions);
+    await session.addQuestionToHistory(question._id);
     const question2 = await createMockQuestion();
-    const newNextQuestion = await questionService.getNextQuestion(session.code);
-
+    const newNextQuestion = await questionService.getNextQuestion(session.askedQuestions);
+    Question.find().then(questions => console.log(questions));
 
 
     expect(nextQuestion._id.toString()).toBe(question._id.toString());
