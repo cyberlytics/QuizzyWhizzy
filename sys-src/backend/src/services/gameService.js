@@ -20,7 +20,7 @@ class GameService {
         return question;
     }
 
-    async sendNextQuestion(sessionId) {
+    async getNextQuestion(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         const question = await QuestionService.getNextQuestion(session.askedQuestions);
