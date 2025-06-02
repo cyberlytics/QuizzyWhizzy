@@ -12,7 +12,6 @@ variables:
 
 before_script:
   - docker info
-  
   - docker-compose --version
 
 build:
@@ -24,12 +23,12 @@ test_backend:
   stage: test
   script:
     - touch sys-src/.env
-    - docker-compose run --rm backend npm install
+    - docker-compose -f sys-src/docker-compose.yml run --rm backend npm install
     - docker-compose -f sys-src/docker-compose.yml run --rm backend npm test
 
 test_frontend:
   stage: test
   script:
     - touch sys-src/.env
-    - docker-compose run --rm backend npm install
+    - docker-compose -f sys-src/docker-compose.yml run --rm backend npm install
     - docker-compose -f sys-src/docker-compose.yml run --rm frontend npm test
