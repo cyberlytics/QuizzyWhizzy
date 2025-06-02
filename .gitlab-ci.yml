@@ -2,8 +2,14 @@ stages:
   - build
   - test
 
+image: docker:latest
+
+services:
+  - docker:dind
+
 variables:
-  DOCKER_DRIVER: overlay2
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
 
 before_script:
   - docker info
@@ -17,9 +23,9 @@ build:
 test_backend:
   stage: test
   script:
-    - docker-compose run --rm backend npm test
+    - docker-compose -f sys-src/docker-compose.yml run --rm backend npm test
 
 test_frontend:
   stage: test
   script:
-    - docker-compose run --rm frontend npm test
+    - docker-compose -f sys-src/docker-compose.yml run --rm frontend npm test
