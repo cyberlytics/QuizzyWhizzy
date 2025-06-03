@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import LobbyPage from "../src/Pages/LobbyPage";
 import { BrowserRouter } from "react-router-dom";
 import "react-router-dom";
+import "@testing-library/jest-dom";
 
 const mockNavigate = jest.fn();
 

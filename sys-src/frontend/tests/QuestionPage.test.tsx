@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import QuestionPage from "../src/Pages/QuestionPage";
 import "react-router-dom";
+import "@testing-library/jest-dom";
 
 const mockNavigate = jest.fn();
 const mockConfirm = jest.fn(() => true);

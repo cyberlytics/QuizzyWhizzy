@@ -1,6 +1,7 @@
 import React from "react";
 import { render, waitFor, act } from "@testing-library/react";
 import TimerBar from "../src/components/TimerBar";
+import "@testing-library/jest-dom";
 
 jest.useFakeTimers();
 

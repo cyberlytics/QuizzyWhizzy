@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import InterimResultPage from "../src/Pages/InterimResultPage";
+import "@testing-library/jest-dom";
 
 const mockNavigate = jest.fn();
 
