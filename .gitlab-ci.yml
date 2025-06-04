@@ -30,5 +30,5 @@ test_frontend:
   stage: test
   script:
     - touch sys-src/.env
-    - docker-compose -f sys-src/docker-compose.yml run --rm backend npm install
+    - docker-compose -f sys-src/docker-compose.yml run --rm frontend npm install
     - docker-compose -f sys-src/docker-compose.yml run --rm frontend npm test
