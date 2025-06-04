@@ -1,6 +1,7 @@
 // handling for multiple-choice questions
 module.exports = {
     type: 'multiple-choice',
+    needsAllAnswers: false,
     // validation
     validate: (question, answer) => {
         if (!Array.isArray(answer)) {
