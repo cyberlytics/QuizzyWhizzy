@@ -11,17 +11,27 @@ import { Col, Container, Row } from "react-bootstrap";
 import Papa from "papaparse";
 import { QuestionData } from "../types/question";
 import TimerBar from "../components/TimerBar";
+import socket from "../socket";
+import { useLocation } from "react-router-dom";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
   const [question, setQuestion] = useState<QuestionData | null>(null); //save random question for testing
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
+  const [players, setPlayers] = useState<string[]>([]);
 
-  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
+  const location = useLocation();
+  const sessionId = location.state?.sessionId;
+  const playerId = location.state?.playerId;
 
   //randomize questions for testing
   useEffect(() => {
+    const storedPlayers = localStorage.getItem("players");
+    if (storedPlayers) {
+      setPlayers(JSON.parse(storedPlayers));
+    }
+
     fetch("/data/questions.csv")
       .then((response) => response.text())
       .then((csvText) => {
@@ -85,10 +95,12 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: selectedOption,
+                    });
                     navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
                   }}
                 >
                   ✅ Absenden
@@ -118,9 +130,12 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: selectedOption,
+                    });
+                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -152,9 +167,12 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: selectedOption,
+                    });
+                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -183,9 +201,12 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: userInput,
+                    });
+                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -214,10 +235,12 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: userInput,
+                    });
                     navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
                   }}
                 >
                   ✅ Absenden
@@ -245,10 +268,12 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
+                    socket.emit("answer", {
+                      sessionId,
+                      playerId,
+                      answer: userInput,
+                    });
                     navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
                   }}
                 >
                   ✅ Absenden

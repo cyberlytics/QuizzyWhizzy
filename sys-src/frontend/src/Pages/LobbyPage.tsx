@@ -17,15 +17,18 @@ export default function LobbyPage() {
   const location = useLocation();
   const sessionId = location.state?.sessionId;
   const playerName = location.state?.playerName;
+  const [playerId] = useState(
+    () => Math.random().toString(36).substring(2, 8).toUpperCase() //random playerId erzeugen
+  );
 
-  useEffect(() => { //wird nur einmal aufgerufen, wenn die Komponente geladen wird
-    
-    const playerId = Math.random().toString(36).substring(2, 8).toUpperCase(); // random
+  useEffect(() => {
+    //wird nur einmal aufgerufen, wenn die Komponente geladen wird
 
     socket.emit("join", { sessionId, playerId, playerName });
 
     socket.on("updatePlayerList", (players: string[]) => {
       setPlayers(players);
+      localStorage.setItem("players", JSON.stringify(players)); // Spielerliste im localStorage speichern, da man sie bei der QuestionPage noch braucht
     });
 
     return () => {
@@ -88,7 +91,15 @@ export default function LobbyPage() {
               style={{
                 fontWeight: "550",
               }}
-              onClick={() => navigate("/question")}
+              onClick={() => {
+                socket.emit("startGame", { sessionId });
+                navigate("/question", {
+                  state: {
+                    sessionId: sessionId,
+                    playerId: playerId,
+                  },
+                });
+              }}
             >
               ▶️ Spiel starten
             </Button>
