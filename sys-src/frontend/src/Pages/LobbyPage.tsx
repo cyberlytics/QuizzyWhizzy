@@ -1,17 +1,37 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Form, ListGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import socket from "../socket";
+import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
 
-interface LobbyPageProps {
+/*interface LobbyPageProps {
   players: string[];
   isHost: boolean;
   onStartGame: () => void;
-}
+}*/
 
 export default function LobbyPage() {
   const navigate = useNavigate();
-  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
+  const [players, setPlayers] = useState<string[]>([]);
+  const location = useLocation();
+  const sessionId = location.state?.sessionId;
+  const playerName = location.state?.playerName;
+
+  useEffect(() => { //wird nur einmal aufgerufen, wenn die Komponente geladen wird
+    
+    const playerId = Math.random().toString(36).substring(2, 8).toUpperCase(); // random
+
+    socket.emit("join", { sessionId, playerId, playerName });
+
+    socket.on("updatePlayerList", (players: string[]) => {
+      setPlayers(players);
+    });
+
+    return () => {
+      socket.off("updatePlayerList"); //alte Socket-Listener entfernen
+    };
+  }, []);
 
   return (
     <div className="App">

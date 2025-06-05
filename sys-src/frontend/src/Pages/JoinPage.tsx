@@ -16,9 +16,12 @@ export default function JoinGame() {
       nickname: "",
     },
     onSubmit: (values) => {
-      alert(
-        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
-      );
+      navigate("/lobby", {
+        state: {
+          sessionId: values.gameCode,
+          playerName: values.nickname,
+        },
+      });
     },
   });
 
