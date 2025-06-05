@@ -3,19 +3,19 @@ const Session = require('../../src/models/Session')
 const mongoose = require('../../src/mongooseClient');
 
 
-const connection_string = process.env.DATABASE_CONNECTION_STRING;
-
+const { MongoMemoryServer } = require('mongodb-memory-server');
+let mongo;
 beforeAll(async () => {
-    const connection_string = process.env.DATABASE_CONNECTION_STRING;
-
-    mongoose.connect(connection_string, {
+    mongo = await MongoMemoryServer.create();
+    const uri = mongo.getUri();
+    mongoose.connect(uri, {
         useNewUrlParser: true,
         useUnifiedTopology: true,
     })
     .then(() => console.log('MongoDB connected'))
     .catch((err) => console.error('MongoDB Error:', err));
 
-});
+}, 20000);
 
 test.each([
     ['testUser'],
@@ -126,5 +126,7 @@ test('Clean up session %s', async () => {
 
 
 afterAll(async () => {
-    await mongoose.disconnect();
-});
+    await mongoose.connection.dropDatabase();
+    await mongoose.connection.close();
+    await mongo.stop();
+}, 20000);
