@@ -16,7 +16,7 @@ export default function LobbyPage() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5">
+        <div className="app-wrapper">
           <div className="app-wrapper-header mb-0">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
@@ -39,7 +39,7 @@ export default function LobbyPage() {
                 <Form.Label className="mb-0 me-2">🗝️ Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"
-                  style={{ fontWeight: "600", letterSpacing: "0.5rem" }}
+                  style={{ fontWeight: "600", letterSpacing: "0.3vw" }}
                   value={"18343"} // hier muss der Beitrittscode noch dynamisch reingeladen werden
                   readOnly
                   plaintext
@@ -65,10 +65,11 @@ export default function LobbyPage() {
             <Button
               variant="primary"
               className="button-class"
-              style={{
-                fontWeight: "550",
-              }}
               onClick={() => navigate("/question")}
+              style={{
+                paddingTop: "1vw",
+                paddingBottom: "1vw",
+              }}
             >
               ▶️ Spiel starten
             </Button>

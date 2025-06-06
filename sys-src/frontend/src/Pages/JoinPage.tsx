@@ -25,16 +25,10 @@ export default function JoinGame() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-header">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
-              style={{
-                width: "60px",
-                height: "60px",
-                WebkitTextStroke: "1px white",
-                fontSize: "2rem",
-              }}
               variant="primary"
               size="lg"
               onClick={() => navigate("/")}
@@ -53,22 +47,10 @@ export default function JoinGame() {
                   id="gameCode"
                   name="gameCode"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                    gap: "0.5rem",
-                  }}
-                  inputMode="numeric" // Zeigt auf Smartphones die Zahlentastatur
-                  pattern="\d*" // HTML5 Musterprüfung für Zahlen
                   value={formik.values.gameCode}
                   onChange={(e) => {
-                    // Nur erlauben, wenn der neue Wert NUR aus Ziffern besteht
-                    if (/^\d*$/.test(e.target.value)) {
                       formik.setFieldValue("gameCode", e.target.value);
-                    }
-                  }}
+                    }}
                   onBlur={formik.handleBlur}
                   isInvalid={
                     !!formik.errors.gameCode && formik.touched.gameCode
@@ -88,12 +70,7 @@ export default function JoinGame() {
                   id="nickname"
                   name="nickname"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
+                  
                   value={formik.values.nickname}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -112,8 +89,8 @@ export default function JoinGame() {
                 className="button-class btn btn-primary w-100 fw-semibold mt-4"
                 size="lg"
                 style={{
-                  paddingTop: "1.2rem",
-                  paddingBottom: "1.2rem",
+                  paddingTop: "1vw",
+                  paddingBottom: "1vw",
                 }}
                 disabled={
                   !formik.values.nickname.trim() ||

@@ -38,7 +38,7 @@ export default function QuestionPage() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-header">
             <div className="question-block">
               <Row className="custom-grid-row align-items-center align-items-stretch w-100">
@@ -171,8 +171,8 @@ export default function QuestionPage() {
                   inputMode="decimal" //only allow numbers , .
                   value={userInput}
                   style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
+                    paddingTop: "1vw",
+                    paddingBottom: "1vw",
                     fontSize: "20px",
                     fontWeight: "600",
                   }}

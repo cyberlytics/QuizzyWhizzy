@@ -23,16 +23,10 @@ export default function CreateGame() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5">
+        <div className="app-wrapper">
           <div className="app-wrapper-header">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
-              style={{
-                width: "60px",
-                height: "60px",
-                WebkitTextStroke: "1px white",
-                fontSize: "2rem",
-              }}
               variant="primary"
               size="lg"
               onClick={() => navigate("/")}
@@ -50,12 +44,7 @@ export default function CreateGame() {
                   id="nickname"
                   name="nickname"
                   value={formik.values.nickname}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
+                  size="lg"
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   isInvalid={
@@ -69,10 +58,7 @@ export default function CreateGame() {
                   type="submit"
                   size="lg"
                   className="button-class btn btn-primary w-100 fw-semibold my-2"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                  }}
+                  
                   disabled={!formik.values.nickname.trim()}
                   onClick={() => navigate("/lobby")}
                 >
