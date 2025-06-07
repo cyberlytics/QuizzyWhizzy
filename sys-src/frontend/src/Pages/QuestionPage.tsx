@@ -85,7 +85,7 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${selectedOption}" absenden`
                     );
@@ -118,7 +118,7 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${selectedOption}" absenden`
                     );
@@ -153,7 +153,7 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${selectedOption}" absenden`
                     );
@@ -180,7 +180,7 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${userInput}" absenden`
                     );
@@ -206,7 +206,7 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${userInput}" absenden`
                     );
@@ -231,7 +231,7 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
-                    navigate("/interimResult");
+                    navigate("/interimResult");// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     const confirmed = window.confirm(
                       `Antwort "${userInput}" absenden`
                     );
