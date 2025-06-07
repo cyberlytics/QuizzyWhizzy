@@ -60,44 +60,59 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  gap: clamp(0.5rem, 2.5vw, 2rem);
+  gap: clamp(0.5rem, 1vw, 2rem);
 }
 .app-wrapper p {
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-size: clamp(0.9rem, 0.78vw, 1rem);
 }
 .app-wrapper h1 {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-size: clamp(2.25rem, 2.2vw, 3rem);
 }
+.app-wrapper h2 {
+  font-size: clamp(1.875rem, 1.75vw, 2.5rem);
+}
+.app-wrapper h3 {
+  font-size: clamp(1.5rem, 1.4vw, 2rem);
+}
+
 .header {
   margin-bottom: 13vh;
 }
-.nickname-input {
+.input-field {
   background-color: #1c1920 !important;
   color: white !important;
   border: 1px solid white !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-size: clamp(1.5rem, 1.4vw, 2rem);
   height: auto;
   font-weight: 600;
   border-radius: 25px !important;
   padding-top: 1.2rem !important;
   padding-bottom: 1.2rem !important;
+  caret-color: white !important;
 }
-.nickname-input::placeholder {
+.input-field::placeholder {
   color: #ccc !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+  font-size: clamp(1.2rem, 1.12vw, 1.5rem);
   font-weight: 600;
 }
-.nickname-input:focus {
+.input-field:focus {
   background-color: #1c1920 !important;
   color: white !important;
   border-color: white !important; 
   -webkit-text-fill-color: white !important;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
-.nickname-input:-webkit-autofill {
+
+.autofill-input:-webkit-autofill,
+.autofill-input:-webkit-autofill:focus,
+.autofill-input:-webkit-autofill:hover,
+.autofill-input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #1c1920 inset !important;
-  -webkit-text-fill-color: white !important;
-  caret-color: white;
+  -webkit-text-fill-color: rgb(255, 255, 255) !important;
+  caret-color: white !important;
+  font-size: clamp(1.5rem, 1.4vw, 2rem) !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  
 }
 .joining-code {
   color: white;
@@ -110,7 +125,7 @@
   box-shadow:
     0 0 10px rgba(92, 23, 219, 0.6),
     0 0 20px rgba(92, 23, 219, 0.4);
-  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-size: clamp(1rem, 1vw, 1.4rem);
 }
 
 .custom-listgroup {
@@ -166,31 +181,33 @@
   }
 }
 h2 {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-size: clamp(2.25rem, 2.5vw, 3.75rem);
 }
 h4 {
-  margin: 0 0 clamp(0.5rem, 2vw, 1rem) 0;
+  margin: 0 0 clamp(0.5rem, 0.6vw, 1rem) 0;
 }
 .button-class {
   display: flex;
-  margin-top: 1px;
   vertical-align: middle;
   font-weight: 600;
-  font-size: clamp(1rem, 3vw, 1.4rem) !important;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  font-size: clamp(1.5rem, 1.6vw, 2.5rem) !important;
+  padding: 1rem;
   border-radius: 30px !important;
   align-items: center;
   line-height: 1;
-  min-height: clamp(4rem, 5vw, 3.5rem);
+  min-height: clamp(4rem, 3.56vw, 4.5rem);
+  
 }
 .button-class i {
   display: inline-block; 
-  font-size: 1.2em; 
+  font-size: clamp(1.5rem, 1.6vw, 2.5rem); 
   line-height: 1;
+  -webkit-text-stroke: 1px white;
+  
 }
-.input-field{
-  border-radius: 30px !important;
+
+.custom-grid-cell p {
+  font-size: clamp(1.2rem, 1.2vw, 1.5rem);
 }
 
 /*---------------------- Question Page ----------------------*/
@@ -219,9 +236,6 @@ h4 {
   padding: 0rem;
   padding-top: 1rem;
   background-color: #1c1920;
-  color: white;
-  font-size: 1rem;
-  font-weight: 400;
 }
 .custom-grid-left{
   background: linear-gradient(145deg, #5c17db, #9e5aff);
@@ -238,8 +252,8 @@ h4 {
 
 .mc-btn {
   background: linear-gradient(145deg, #5c17db, #9e5aff);
-  padding: clamp(1rem, 4vw, 1.5rem);
-  font-size: clamp(1rem, 3vw, 1.3rem);
+  padding: clamp(1rem, 1.1vw, 1.5rem);
+  font-size: clamp(1.2rem, 1.2vw, 1.5rem);
   min-height: 100px;
   white-space: normal;
   border-radius: 30px;
@@ -283,41 +297,22 @@ h4 {
 
 /*---------------------- estimation ----------------------*/
 .estimation-input {
-  background-color: #1c1920 !important;
-  color: white !important;
-  border: 1px solid white !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
-  font-weight: 600;
+  font-size: clamp(1rem, 0.95vw, 1.3rem);
   border-radius: 30px !important;
-  padding: 0.75rem 1.5rem;
-  width: 30% !important;
-  height: 60%;
-  text-align: center;
-  justify-content: center;
-  display: flex;
+  /*font-weight: 600;*/
+
+  
 }
 .estimation-input::placeholder {
-  color: #ccc !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem) !important;
-  font-weight: 300 !important;
+  font-size: clamp(0.9rem, 0.9vw, 1.25rem) !important;
 }
 /*---------------------- free-input ----------------------*/
 .free-input {
-  background-color: #1c1920 !important;
-  color: white !important;
-  border: 1px solid white !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem);
-  font-weight: 600;
+  font-size: clamp(1rem, 0.95vw, 1.3rem);
   border-radius: 30px !important;
-  padding: 0.75rem 1.5rem;
-  text-align: center;
-  justify-content: center;
-  display: flex;
 }
 .free-input::placeholder {
-  color: #ccc !important;
-  font-size: clamp(0.9rem, 2.5vw, 1.25rem) !important;
-  font-weight: 300 !important;
+  font-size: clamp(0.9rem, 0.9vw, 1.25rem) !important;
 }
 /*---------------------- Interim result page ----------------------*/
 .results-column {

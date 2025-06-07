@@ -20,11 +20,6 @@ export default function LobbyPage() {
           <div className="app-wrapper-header mb-0">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
-              style={{
-                width: "60px",
-                height: "60px",
-                WebkitTextStroke: "1px white",
-              }}
               variant="primary"
               size="lg"
               onClick={() => navigate("/")}
@@ -39,7 +34,7 @@ export default function LobbyPage() {
                 <Form.Label className="mb-0 me-2">🗝️ Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"
-                  style={{ fontWeight: "600", letterSpacing: "0.3vw" }}
+                  style={{ fontWeight: "600", letterSpacing: "0.4vw" }}
                   value={"18343"} // hier muss der Beitrittscode noch dynamisch reingeladen werden
                   readOnly
                   plaintext
@@ -52,12 +47,9 @@ export default function LobbyPage() {
             <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
               <ListGroup
                 className="custom-listgroup"
-                style={{
-                  backgroundColor: "#1c1920",
-                }}
               >
-                {players.map((name) => (
-                  <ListGroup.Item className="text-start">{name}</ListGroup.Item>
+                {players.map((name, index) => (
+                  <ListGroup.Item key={index} className="text-start">{name}</ListGroup.Item>
                 ))}
               </ListGroup>
             </div>
@@ -66,10 +58,7 @@ export default function LobbyPage() {
               variant="primary"
               className="button-class"
               onClick={() => navigate("/question")}
-              style={{
-                paddingTop: "1vw",
-                paddingBottom: "1vw",
-              }}
+              
             >
               ▶️ Spiel starten
             </Button>

@@ -118,6 +118,7 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
+                    navigate("/interimResult");
                     const confirmed = window.confirm(
                       `Antwort "${selectedOption}" absenden`
                     );
@@ -152,6 +153,7 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
+                    navigate("/interimResult");
                     const confirmed = window.confirm(
                       `Antwort "${selectedOption}" absenden`
                     );
@@ -166,16 +168,11 @@ export default function QuestionPage() {
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="estimation-input w-50 mb-4 d-block mx-auto text-center"
+                  className="input-field estimation-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
                   inputMode="decimal" //only allow numbers , .
                   value={userInput}
-                  style={{
-                    paddingTop: "1vw",
-                    paddingBottom: "1vw",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
+                  
                   onChange={(e) => setUserInput(e.target.value)}
                 />
 
@@ -183,6 +180,7 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
+                    navigate("/interimResult");
                     const confirmed = window.confirm(
                       `Antwort "${userInput}" absenden`
                     );
@@ -198,15 +196,9 @@ export default function QuestionPage() {
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  className="input-field free-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Antwort"
                   value={userInput}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
 
@@ -229,15 +221,9 @@ export default function QuestionPage() {
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  className="input-field free-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Antwort"
                   value={userInput}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
 

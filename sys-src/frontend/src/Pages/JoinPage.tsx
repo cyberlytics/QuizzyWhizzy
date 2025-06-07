@@ -42,7 +42,7 @@ export default function JoinGame() {
               <div>
                 <Form.Label htmlFor="gameCode"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="gameCode"
                   name="gameCode"
@@ -65,7 +65,7 @@ export default function JoinGame() {
               <div>
                 <Form.Label htmlFor="nickname"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="nickname"
                   name="nickname"

@@ -39,7 +39,7 @@ export default function CreateGame() {
             <Form onSubmit={formik.handleSubmit}>
               <div className="mb-3">
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="nickname"
                   name="nickname"
