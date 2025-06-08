@@ -7,8 +7,13 @@
 const express = require('express');
 const { Server } = require('socket.io');
 
+// GameService
+const gameServ = require('../services/gameService');
+const gameSvc = new gameServ();
+
 const app = express();
 
+// Maybe obsolete
 let sessions = new Map(); // saving sessions
 let playerNames = new Map(); // saving player names
 
@@ -42,6 +47,7 @@ function addSession(sessionId) {
 // remove session from sessions object
 function removeSession(sessionId) {
     sessions.delete(sessionId);
+    gameSvc.deleteGame(sessionId); // UNTESTED
 }
 
 // add a player to a session
@@ -87,6 +93,52 @@ function userConnectionWebSocket(server) {
             console.log(`Socket.IO: List updated - Room ` + room + `!`);
         });
 
+        socket.on('startGame', ({sessionId}) => {
+            // GAME STARTS
+            // SEND FIRST QUESTION: gameService Session erstellen / startGame aufrufen. Dann getNextQuestion oder so
+            // Spieler mappen
+
+            // UNTESTED
+            let firstQuestion = gameSvc.startGame(sessionId);
+            io.to(room).emit('question', firstQuestion);
+        });
+
+        // players answer the question
+        socket.on('answer', ({sessionId, playerId, answer}) => {
+            // PLAYER SENDS ANSWER TO SERVER
+            // RESPONSE: IS ANSWER CORRECT?
+
+            // UNTESTED
+            let allPlayersAnswered = gameSvc.receiveAnswer(sessionId, playerId, answer);
+            // wenn true: getResults aufrufen
+            if(allPlayersAnswered) {
+                // Lieber nochmal nachfragen!
+                let results = gameSvc.getResults(sessionId);
+                io.to(room).emit('results', results);
+            }
+        });
+
+        // sends next question to players
+        socket.on('nextQuestion', ({sessionId}) => {
+            // UNTESTED
+            // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
+            let nxtQuestion = gameSvc.getNextQuestion(sessionId);
+            io.to(room).emit('question', nxtQuestion);
+        });
+
+        // end of the game, results are shown
+        socket.on('endGame', ({sessionId}) => {
+            // UNTESTED
+            // Nochmal nachfragen
+            let sess = gameSvc.endGame(sessionId);
+            io.to(room).emit('endedSession', sess);
+        });
+
+        // host deletes game
+        socket.on('deleteGame', ({sessionId}) => {
+            removeSession(sessionId);
+        });
+
         // on disconnect
         socket.on('disconnecting', () => {
             console.log(`User disconnecting...`);
@@ -98,6 +150,7 @@ function userConnectionWebSocket(server) {
                 playerNames.delete(socket);
                 console.log(`Socket.IO: Player removed!`);
 
+                // maybe obsolete
                 if(getPlayerCount(room) == 0) {
                     removeSession(room);
                     console.log(`Socket.IO: Session removed!`);
