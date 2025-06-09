@@ -21,7 +21,8 @@ const questionSchema = new mongoose.Schema({
         }
     ],
     correctAnswers: [String],
-    settings: mongoose.Schema.Types.Mixed,
+    acceptedAnswers: [String] // field where we can define answers for the freetext questions which will be acceptable (e.g. switch to similarity based right-answer detection?)
+    //settings: mongoose.Schema.Types.Mixed,
 }, { timestamps: true });
 
 const Question = mongoose.model('Question', questionSchema);
