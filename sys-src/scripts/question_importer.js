@@ -49,12 +49,7 @@ async function run() {
             .on('end', resolve)
             .on('error', reject);
     });
-
-    console.log('Questions count:', questions.length);
-    console.log('First question:', questions[0]);
-    console.log('Starting insert...');
-
-
+    
     try {
         const inserted = await Question.insertMany(questions, { ordered: false });
         console.log(`${inserted.length} questions inserted successfully`);
