@@ -67,7 +67,7 @@ export default function QuestionPage() {
           <TimerBar
             duration={15}
             onComplete={() => {
-              console.log("move forward to next question");
+              navigate("/interimResult");
             }}
           />
           <div className="app-wrapper-center">
