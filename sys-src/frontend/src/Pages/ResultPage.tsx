@@ -8,26 +8,16 @@ import socket from "../socket";
 
 export default function ResultPage() {
   const navigate = useNavigate();
-  const players = [
-    { name: "Mark", points: 12 },
-    { name: "Jacob", points: 8 },
-    { name: "Larry", points: 5 },
-    { name: "Larry", points: 5 },
-    { name: "Larry", points: 5 },
-    { name: "Larry", points: 5 },
-    { name: "Larry", points: 5 },
-  ];
+
   type PlayerResult = {
     name: string;
     points: number;
   };
 
-  const [results, setResults] = useState<{ name: string; points: number }[]>(
-    []
-  );
+  const [results, setResults] = useState<PlayerResult[]>([]);
 
   useEffect(() => {
-    socket.on("endGame", (data) => {
+    socket.on("endGame", (data: { players: PlayerResult[] }) => {
       // Spieler nach Punkten absteigend sortieren
       const sortedResults = data.players.sort(
         (a: PlayerResult, b: PlayerResult) => b.points - a.points
@@ -51,7 +41,7 @@ export default function ResultPage() {
             <div className="results-column mt-3">
               <div className="scrollable-listgroup">
                 <ListGroup className="custom-listgroup">
-                  {players.map((player, index) => (
+                  {results.map((player, index) => (
                     <ListGroup.Item
                       key={player.name}
                       className="text-start d-flex justify-content-between align-items-center"
@@ -72,6 +62,14 @@ export default function ResultPage() {
               }}
             >
               ⏭️ Noch eine Runde
+            </Button>
+            <Button
+              className="end-button button-class"
+              onClick={() => {
+                navigate("");
+              }}
+            >
+              🛑 Spiel beenden
             </Button>
           </div>
         </div>

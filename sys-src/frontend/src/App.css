@@ -256,7 +256,7 @@ h4 {
   border: none !important;
   border-radius: 30px;
   box-shadow:
-    0 2px 6px #e3892f,
+    0 2px 6px #591056,
     0 0 8px #f0e457; 
   transition: transform 0.1s ease;
   width: 50%;
@@ -341,6 +341,18 @@ h4 {
 .result-table {
   border-radius: 1rem;
   overflow: hidden; 
+}
+.end-button {
+  background: #900e24 !important; 
+  color: white;
+  border: none !important;
+  border-radius: 30px;
+  box-shadow:
+    0 2px 6px #df400b,
+    0 0 8px #f08757; 
+  transition: transform 0.1s ease;
+  width: 50%;
+  margin: 0 auto;
 }
 
 
