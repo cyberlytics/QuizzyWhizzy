@@ -15,11 +15,11 @@ export default function LobbyPage() {
   const navigate = useNavigate();
   const [players, setPlayers] = useState<string[]>([]);
   const location = useLocation();
-  const sessionId = location.state?.sessionId;
-  const playerName = location.state?.playerName;
-  const [playerId] = useState(
-    () => Math.random().toString(36).substring(2, 8).toUpperCase() //random playerId erzeugen
-  );
+  const sessionId =
+    location.state?.sessionId || localStorage.getItem("sessionId");
+  const playerName =
+    location.state?.playerName || localStorage.getItem("playerName");
+  const playerId = location.state?.playerId;
 
   useEffect(() => {
     //wird nur einmal aufgerufen, wenn die Komponente geladen wird

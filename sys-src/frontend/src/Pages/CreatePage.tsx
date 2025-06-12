@@ -15,8 +15,41 @@ export default function CreateGame() {
     initialValues: {
       nickname: "",
     },
-    onSubmit: (values) => {
-      alert(`Creating game with nickname: ${values.nickname}`);
+    onSubmit: async (values) => {
+      try {
+        const response = await fetch("http://localhost:5000/session/create", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name: values.nickname }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          const { sessionId, playerId, name } = data;
+
+          // Sicher speichern im localStorage, damit Daten beim Refresh noch existieren
+          localStorage.setItem("sessionId", data.sessionId);
+          localStorage.setItem("playerId", data.playerId);
+          localStorage.setItem("playerName", data.name);
+
+          // Weiterleiten zur Lobby allen Infos
+          navigate("/lobby", {
+            state: {
+              sessionId,
+              playerId,
+              playerName: name,
+            },
+          });
+        } else {
+          alert("Fehler beim Erstellen der Session.");
+        }
+      } catch (error) {
+        console.error("Fehler:", error);
+        alert("Server nicht erreichbar.");
+      }
     },
   });
 
