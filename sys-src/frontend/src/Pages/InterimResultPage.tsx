@@ -37,36 +37,51 @@ export default function InterimResultsPage() {
     { playerId: "Jonas", answer: 25 },
   ];
   const myNumericAnswer = { playerId: "ME", answer: Number(userInput) || -1 };
-  var mostVotedAnswer;
+  const mostVotedAnswer = getMostVotedAnswer(question, selectedOption);
+  
+    function getMostVotedAnswer(
+  question: QuestionData | null,
+  selectedOption: string | null
+): string | null {
+  
   if(question?.Type === "multiple-choice" || question?.Type === "who-would-rather" || question?.Type === "opinion-choice"){
-    const options = question.Options.split(";").map(opt => opt.trim());
-    const firstOption = options[0];
+  const options = question.Options.split(";").map((opt) => opt.trim());
+  const firstOption = options[0];
 
-    const mockSelectedAnswers = [
-      { playerId: "Anna", answer: firstOption },
-      { playerId: "Peter", answer: firstOption },
-      { playerId: "Lisa", answer: firstOption },
-      { playerId: "Jonas", answer:  firstOption},
-    ];
-    const mySelectedAnswer = { playerId: "ME", answer: selectedOption };
+  const mockSelectedAnswers = [
+    { playerId: "Anna", answer: firstOption },
+    { playerId: "Peter", answer: firstOption },
+    { playerId: "Lisa", answer: firstOption },
+    { playerId: "Jonas", answer: firstOption },
+  ];
 
-    const validAnswers = [...mockSelectedAnswers, mySelectedAnswer].filter(
-  (entry): entry is { playerId: string; answer: string } =>
-    typeof entry.answer === "string" && entry.answer.trim() !== ""
-);
+  const mySelectedAnswer = {
+    playerId: "ME",
+    answer: selectedOption,
+  };
 
-    const voteCounts: Record<string, number> = {};
-validAnswers.forEach(({ answer }) => {
-  voteCounts[answer] = (voteCounts[answer] || 0) + 1;
-});
+  const validAnswers = [...mockSelectedAnswers, mySelectedAnswer].filter(
+    (entry): entry is { playerId: string; answer: string } =>
+      typeof entry.answer === "string" && entry.answer.trim() !== ""
+  );
 
-const [mostVotedAnswer, voteCount] = Object.entries(voteCounts).reduce(
-  (a, b) => (b[1] > a[1] ? b : a)
-);
+  const voteCounts: Record<string, number> = {};
+  validAnswers.forEach(({ answer }) => {
+    voteCounts[answer] = (voteCounts[answer] || 0) + 1;
+  });
 
-console.log("Meistgewählte Antwort:", mostVotedAnswer);
+  if (Object.keys(voteCounts).length === 0) return null;
 
-  }
+  const [mostVoted, _] = Object.entries(voteCounts).reduce((a, b) =>
+    b[1] > a[1] ? b : a
+  );
+  console.log("mostvoted: ", mostVoted);
+  console.log("first: ", firstOption);
+
+  return mostVoted;
+}
+  return null;
+}
   
 
   return (
@@ -108,7 +123,7 @@ console.log("Meistgewählte Antwort:", mostVotedAnswer);
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse Opinion-Choice</h2>
               <h3>Am meisten gewählt:</h3>
-              <h3 className="text-success fw-bold">{selectedOption}</h3>
+              <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
