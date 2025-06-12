@@ -100,7 +100,6 @@ html, body {
   margin-bottom: clamp(0vh, 13vh - 60px, 13vh);
 }
 .input-field {
-.input-field {
   background-color: #1c1920 !important;
   color: white !important;
   border: 1px solid white !important;
@@ -119,13 +118,11 @@ html, body {
   caret-color: white !important;
 }
 .input-field::placeholder {
-.input-field::placeholder {
   color: #ccc !important;
   font-size: clamp(1.2rem, 1.12vw, 1.5rem);
   font-size: clamp(1.2rem, 1.12vw, 1.5rem);
   font-weight: 600;
 }
-.input-field:focus {
 .input-field:focus {
   background-color: #1c1920 !important;
   color: white !important;
@@ -134,10 +131,7 @@ html, body {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
 
-.autofill-input:-webkit-autofill,
-.autofill-input:-webkit-autofill:focus,
-.autofill-input:-webkit-autofill:hover,
-.autofill-input:-webkit-autofill:active {
+
 
 .autofill-input:-webkit-autofill,
 .autofill-input:-webkit-autofill:focus,

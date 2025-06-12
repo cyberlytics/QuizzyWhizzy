@@ -12,67 +12,73 @@ import EstimationResult from "../components/EstimationResult";
 
 
 export default function InterimResultsPage() {
-  const correctAnswer = "Japan";
   const correctPlayers = ["Anna", "Peter"];
   const wrongPlayers = ["Lisa", "Jonas", "Tim"];
-  const mockAnswers = [
+  
+  const correctAnswerEstimation = 40;
+  const mostPicked = "Tim";
+  const navigate = useNavigate();
+  const location = useLocation();
+  const state = location.state as
+    | { question: QuestionData; selectedOption: string | null; userInput: string }
+    | undefined;
+
+  if (!state) {
+    return <div>Keine Daten übergeben.</div>;
+  }
+
+  const { question, selectedOption, userInput } = state;
+
+  const answerToShow = selectedOption ?? (userInput || "Keine Antwort abgegeben");
+  const mockNumericAnswers = [
     { playerId: "Anna", answer: -1 },
     { playerId: "Peter", answer: 20 },
     { playerId: "Lisa", answer: 10 },
     { playerId: "Jonas", answer: 25 },
   ];
-  const correctAnswerEstimation = 40;
-  const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null); //save random question for testing
-  //const location = useLocation();
-  //const { question, type, correctAnswer, playerAnswers } = location.state;
+  const myNumericAnswer = { playerId: "ME", answer: Number(userInput) || -1 };
+  var mostVotedAnswer;
+  if(question?.Type === "multiple-choice" || question?.Type === "who-would-rather" || question?.Type === "opinion-choice"){
+    const options = question.Options.split(";").map(opt => opt.trim());
+    const firstOption = options[0];
+
+    const mockSelectedAnswers = [
+      { playerId: "Anna", answer: firstOption },
+      { playerId: "Peter", answer: firstOption },
+      { playerId: "Lisa", answer: firstOption },
+      { playerId: "Jonas", answer:  firstOption},
+    ];
+    const mySelectedAnswer = { playerId: "ME", answer: selectedOption };
+
+    const validAnswers = [...mockSelectedAnswers, mySelectedAnswer].filter(
+  (entry): entry is { playerId: string; answer: string } =>
+    typeof entry.answer === "string" && entry.answer.trim() !== ""
+);
+
+    const voteCounts: Record<string, number> = {};
+validAnswers.forEach(({ answer }) => {
+  voteCounts[answer] = (voteCounts[answer] || 0) + 1;
+});
+
+const [mostVotedAnswer, voteCount] = Object.entries(voteCounts).reduce(
+  (a, b) => (b[1] > a[1] ? b : a)
+);
+
+console.log("Meistgewählte Antwort:", mostVotedAnswer);
+
+  }
+  
 
   return (
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper text-center">
           <div className="app-wrapper-header"></div>
-          <h3>Richtige Antwort:</h3>
-          <h3 className="text-success fw-bold">{correctAnswerEstimation}</h3>
-        {/* 
-        { question?.Type !== "multiple-choice" && (
-          <div className="app-wrapper-center"><div className="results-column mt-3">
-            <Card className="p-2 bg-success bg-opacity-25 text-white rounded-5">
-              <Card.Body>
-                <Card.Title className="fw-bold">✅ Richtig erraten</Card.Title>
-                <ul className="mt-3 list-unstyled mb-4">
-                  {correctPlayers.map((player) => (
-                    <li key={player}>{player}</li>
-                  ))}
-                </ul>
-                <div className="plus-one-circle">+1</div>
-              </Card.Body>
-            </Card>
-                
-            <Card className="p-2 bg-danger bg-opacity-25 text-white rounded-5">
-              <Card.Body>
-                <Card.Title className="fw-bold">❌ Nicht erraten</Card.Title>
-                <ul className="mt-3 list-unstyled">
-                  {wrongPlayers.map((player) => (
-                    <li key={player}>{player}</li>
-                  ))}
-                </ul>
-              </Card.Body>
-            </Card>
-          </div>
-          <Button
-            className="submit-button button-class mt-4"
-            onClick={() => {
-              navigate("/question");
-            }}
-          >
-            ⏭️ Weiter
-          </Button></div>
-          )}
-          */}
           {question?.Type === "multiple-choice" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse multiple-choice</h2>
+              <h3>Richtige Antwort:</h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
@@ -86,6 +92,8 @@ export default function InterimResultsPage() {
           {question?.Type === "who-would-rather" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse Who-Would-Rather</h2>
+              <h3>Am meisten gewählt:</h3>
+              <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
@@ -99,6 +107,8 @@ export default function InterimResultsPage() {
           {question?.Type === "opinion-choice" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse Opinion-Choice</h2>
+              <h3>Am meisten gewählt:</h3>
+              <h3 className="text-success fw-bold">{selectedOption}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
@@ -112,7 +122,9 @@ export default function InterimResultsPage() {
           {question?.Type === "estimation" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Schätzungs-Ergebnis</h2>
-              <EstimationResult answers={mockAnswers} correct={correctAnswerEstimation} />
+              <h3>Richtige Antwort:</h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+              <EstimationResult answers={[...mockNumericAnswers, myNumericAnswer]} correct={Number(question["Correct Answer"])} />
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
@@ -126,6 +138,8 @@ export default function InterimResultsPage() {
           {question?.Type === "free-input" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse Free-Input</h2>
+              <h3>Richtige Antwort:</h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {
@@ -139,6 +153,8 @@ export default function InterimResultsPage() {
           {question?.Type === "emoji-guess" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h2 style={{ textAlign: "center" }}>Ergebnisse Emoji-Guess</h2>
+              <h3>Richtige Antwort:</h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <Button
                 className="submit-button button-class mt-4"
                 onClick={() => {

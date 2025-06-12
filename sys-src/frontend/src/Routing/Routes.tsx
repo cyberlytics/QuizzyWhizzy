@@ -15,7 +15,14 @@ export const router = createBrowserRouter([
             {path: "", element: <HomePage />},
             {path: "join", element: <JoinPage />},
             {path: "create", element: <CreatePage />},
-            {path: "lobby", element: <LobbyPage />},
+            {
+                path: "lobby",
+                children: [
+                    { path: "", element: <LobbyPage /> },
+                    { path: "question", element: <QuestionPage /> },
+                    { path: "interimResult", element: <InterimResultPage /> },
+                ]
+            },
             {path: "question", element: <QuestionPage />},
             {path: "interimResult", element: <InterimResultPage />},
         ]
