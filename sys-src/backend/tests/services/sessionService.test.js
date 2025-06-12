@@ -1,12 +1,16 @@
+require('dotenv').config();
 const sessionService = require('../../src/services/sessionService');
 const Session = require('../../src/models/Session')
 const mongoose = require('mongoose');
 
 
-const connection_string = process.env.DATABASE_CONNECTION_STRING;
 
 beforeAll(async () => {
     const connection_string = process.env.DATABASE_CONNECTION_STRING;
+    
+    if (typeof connection_string !== 'string' || !connection_string.trim()) {
+        throw new Error('DATABASE_CONNECTION_STRING ist nicht gesetzt oder kein gültiger String.');
+    }
 
     mongoose.connect(connection_string, {
         useNewUrlParser: true,

@@ -1,3 +1,7 @@
+html, body {
+  height: 100%
+}
+
 .App {
   text-align: center;
 }
@@ -44,8 +48,8 @@
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   max-width: 480px;
   width: 100%;
-  min-height: 100dvh; /* damit die Höhe des app-wrapper exakt der Höhe des Bildschirms entspricht */
-  overflow: hidden; /* verhindert äußeres scrollen*/
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -76,7 +80,7 @@
 }
 
 .header {
-  margin-bottom: 13vh;
+  margin-bottom: clamp(0vh, 13vh - 60px, 13vh);
 }
 .input-field {
   background-color: #1c1920 !important;
