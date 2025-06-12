@@ -63,7 +63,7 @@ export default function LobbyPage() {
                 <Form.Control
                   type="text"
                   style={{ fontWeight: "600", letterSpacing: "0.5rem" }}
-                  value={"18343"} // hier muss der Beitrittscode noch dynamisch reingeladen werden
+                  value={sessionId} 
                   readOnly
                   plaintext
                   className="text-center text-end text-white"
