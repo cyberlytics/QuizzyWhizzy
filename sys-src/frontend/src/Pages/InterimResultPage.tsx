@@ -1,6 +1,4 @@
-import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { Container, Row, Col, Card } from "react-bootstrap";
 import "../mixins.scss";
 import "../App.css";
 import Button from "react-bootstrap/Button";
@@ -8,8 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { QuestionData } from "../types/question";
 import EstimationResult from "../components/EstimationResult";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
-import { formatQuestion } from "../components/Formating"
-
+import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
+import OpinionChoiceResult from "../components/OpinionChoiceResult";
+import InputResult from "../components/InputResult";
 
 export default function InterimResultsPage() {
   const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
@@ -25,7 +24,6 @@ export default function InterimResultsPage() {
 
   const { question, selectedOption, userInput } = state;
 
-  const answerToShow = selectedOption ?? (userInput || "Keine Antwort abgegeben");
   
   const mostVotedAnswer = getMostVotedAnswer(question, selectedOption);
 
@@ -34,7 +32,6 @@ export default function InterimResultsPage() {
 
 
 {/*Mockdaten*/}
-let allAnswers: { playerId: string; answer: string | number | null }[] = [];
 let mockChoiceAnswers;
 let mockWhoWouldRatherAnswers;
 let mockEstimationAnswers;
@@ -59,7 +56,6 @@ if(question?.Type === "multiple-choice" || question?.Type === "opinion-choice"){
     playerId: "ME",
     answer: selectedOption,
   };
-  allAnswers = [...(mockChoiceAnswers || []), mySelectedChoiceAnswer];
   }  
 
 if(question?.Type === "who-would-rather"){
@@ -77,7 +73,6 @@ if(question?.Type === "who-would-rather"){
     playerId: "ME",
     answer: selectedOption,
   };
-  allAnswers = [...(mockWhoWouldRatherAnswers || []), myWhoWouldRatherAnswer];
   }
 if(question?.Type === "estimation"){
     mockEstimationAnswers = [
@@ -87,7 +82,6 @@ if(question?.Type === "estimation"){
     { playerId: "Jonas", answer: 25 },
   ];
   myEstimationAnswer = { playerId: "ME", answer: Number(userInput) || -1 };
-  allAnswers = [...(mockEstimationAnswers || []), myEstimationAnswer];
   }
   if(question?.Type === "free-input" || question?.Type === "emoji-guess"){
     mockFreeInputAnswers = [
@@ -97,7 +91,6 @@ if(question?.Type === "estimation"){
     { playerId: "Jonas", answer: "25" },
     ];
   myFreeInputAnswer = { playerId: "ME", answer: userInput};
-  allAnswers = [...(mockFreeInputAnswers || []), myFreeInputAnswer];
   }
 
 
@@ -197,8 +190,7 @@ if(question?.Type === "estimation"){
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
-              <MultipleChoiceResult question={formatQuestion(question)} playerAnswers={allAnswers}
-/>
+              <MultipleChoiceResult correct={question["Correct Answer"]} optionsstring={question.Options} playerAnswers={[...(mockChoiceAnswers ?? []), mySelectedChoiceAnswer ?? { playerId: "ME", answer: "" }]}/>
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -211,9 +203,9 @@ if(question?.Type === "estimation"){
           )}
           {question?.Type === "who-would-rather" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
-              <h2 style={{ textAlign: "center" }}>Ergebnisse Who-Would-Rather</h2>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
+              <WhoWouldRatherResult playerAnswers={[...(mockWhoWouldRatherAnswers ?? []), myWhoWouldRatherAnswer ?? { playerId: "ME", answer: null }]} />
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -226,9 +218,9 @@ if(question?.Type === "estimation"){
           )}
           {question?.Type === "opinion-choice" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
-              <h2 style={{ textAlign: "center" }}>Ergebnisse Opinion-Choice</h2>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
+              <OpinionChoiceResult optionsstring={question.Options} playerAnswers={[...(mockChoiceAnswers ?? []), mySelectedChoiceAnswer ?? { playerId: "ME", answer: "" }]}/>
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -241,10 +233,9 @@ if(question?.Type === "estimation"){
           )}
           {question?.Type === "estimation" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
-              <h2 style={{ textAlign: "center" }}>Schätzungs-Ergebnis</h2>
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
-              <EstimationResult answers={[...(mockEstimationAnswers ?? []), myEstimationAnswer ?? { playerId: "ME", answer: -1 }]} correct={Number(question["Correct Answer"])} />
+              <EstimationResult playerAnswers={[...(mockEstimationAnswers ?? []), myEstimationAnswer ?? { playerId: "ME", answer: -1 }]} correct={Number(question["Correct Answer"])} />
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -257,9 +248,9 @@ if(question?.Type === "estimation"){
           )}
           {question?.Type === "free-input" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
-              <h2 style={{ textAlign: "center" }}>Ergebnisse Free-Input</h2>
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+              <InputResult correct={question["Correct Answer"]} playerAnswers={[...(mockFreeInputAnswers ?? []), myFreeInputAnswer ?? { playerId: "ME", answer: "" }]}/>
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -272,9 +263,10 @@ if(question?.Type === "estimation"){
           )}
           {question?.Type === "emoji-guess" && (
             <div className="app-wrapper-center"><div className="results-column mt-3"></div>
-              <h2 style={{ textAlign: "center" }}>Ergebnisse Emoji-Guess</h2>
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+              <InputResult correct={question["Correct Answer"]} playerAnswers={[...(mockFreeInputAnswers ?? []), myFreeInputAnswer ?? { playerId: "ME", answer: "" }]}/>
+
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
