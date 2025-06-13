@@ -54,7 +54,7 @@ class QuestionService {
     }
 
     static async evaluateAnswer(answer) {
-        return this.strategy.evaluate(question, answer);
+        return this.strategy.evaluate(this.mongoose_question, answer);
     }
 }
 

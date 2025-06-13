@@ -33,12 +33,14 @@ class GameService {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         const question = await QuestionService.getQuestionById(session.activeQuestion.__id);
-        await question.validateAnswer(answer);
+        if (!await question.validateAnswer(answer)) {
+            throw new Error(`Invalid answer returned`);
+        }
         await session.addAnswerToQuestion(playerId, answer);
         
         if (question.strategy.needsAllAnswers()) {
             if (session.allAnswered()) {
-                const evaluation = question.evaluateAnswer(allAnswers);
+                const evaluation = question.evaluateAnswer(session.get_answers());
                 // we need to return a list of {playerId: '', points: ''} in case of a group evaluation
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
