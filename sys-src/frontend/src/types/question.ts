@@ -14,7 +14,6 @@ export interface MultipleChoiceQuestion extends BaseQuestion {
 
 export interface WhoWouldRatherQuestion extends BaseQuestion {
   Type: "who-would-rather";
-  Options: string;
 }
 
 export interface EstimationQuestion extends BaseQuestion {

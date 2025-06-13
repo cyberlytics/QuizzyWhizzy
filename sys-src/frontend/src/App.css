@@ -187,9 +187,7 @@ html, body {
 }
 .scrollable-listgroup {
   max-height: 40vh; 
-  max-height: 40vh; 
   overflow-y: auto;
-  color:#000000;
   margin-bottom: 2rem;
 }
 .scrollable-listgroup::-webkit-scrollbar {
