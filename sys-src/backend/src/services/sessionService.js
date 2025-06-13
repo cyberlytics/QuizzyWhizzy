@@ -111,6 +111,12 @@ class SessionService {
         await this.save()
     }
 
+    static async get_answers() {
+        const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
+        const answers = lastAsked.answers;
+        return answers;
+    }
+
     async save() {
         await this.mongoose_session.save();
     }

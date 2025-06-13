@@ -61,7 +61,7 @@ class GameService {
     async getResults(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        return session;
+        return session.get_answers();
     }
 
     // end Game, but keep data available for player retrospective in Frontend
