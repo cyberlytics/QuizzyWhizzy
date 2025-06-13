@@ -3,6 +3,7 @@ module.exports = {
     type: 'who-would-rather',
     needsAllAnswers: true,
     // validation
+    //TODO: validation
     validate: (question, answer) => {
         return true;
     },
@@ -25,5 +26,3 @@ module.exports = {
         return ret;
     }
 };
-
-// rückgabe: [{playerId, points}]

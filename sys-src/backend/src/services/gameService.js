@@ -80,4 +80,16 @@ class GameService {
         const session = await SessionService.getByCode(sessionId);
         await session.delete();
     }
+
+    async getLevelCount(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.length();
+    }
+
+    async getGameResults(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.players();
+    }
 }
