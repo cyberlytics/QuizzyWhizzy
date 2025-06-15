@@ -13,6 +13,8 @@ const gameSvc = new gameServ();
 
 const app = express();
 
+const questionAmount = 25;
+
 // Maybe obsolete
 let sessions = new Map(); // saving sessions
 let playerNames = new Map(); // saving player names
@@ -98,7 +100,6 @@ function userConnectionWebSocket(server) {
             // SEND FIRST QUESTION: gameService Session erstellen / startGame aufrufen. Dann getNextQuestion oder so
             // Spieler mappen
 
-            // UNTESTED
             let firstQuestion = gameSvc.startGame(sessionId);
             io.to(room).emit('question', firstQuestion);
         });
@@ -108,19 +109,21 @@ function userConnectionWebSocket(server) {
             // PLAYER SENDS ANSWER TO SERVER
             // RESPONSE: IS ANSWER CORRECT?
 
-            // UNTESTED
             let allPlayersAnswered = gameSvc.receiveAnswer(sessionId, playerId, answer);
             // wenn true: getResults aufrufen
             if(allPlayersAnswered) {
-                // Lieber nochmal nachfragen!
-                let results = gameSvc.getResults(sessionId);
+                let results;
+                if(gameSvc.getLevelCount(sessionId) % questionAmount === 0) {
+                    results = gameSvc.getResults(sessionId);
+                } else {
+                    results = gameSvc.getGameResults(sessionId);
+                }
                 io.to(room).emit('results', results);
             }
         });
 
         // sends next question to players
         socket.on('nextQuestion', ({sessionId}) => {
-            // UNTESTED
             // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
             let nxtQuestion = gameSvc.getNextQuestion(sessionId);
             io.to(room).emit('question', nxtQuestion);
@@ -128,8 +131,6 @@ function userConnectionWebSocket(server) {
 
         // end of the game, results are shown
         socket.on('endGame', ({sessionId}) => {
-            // UNTESTED
-            // Nochmal nachfragen
             let sess = gameSvc.endGame(sessionId);
             io.to(room).emit('endedSession', sess);
         });
