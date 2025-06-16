@@ -7,12 +7,12 @@ module.exports = {
         if (!Array.isArray(answer)) {
             return false;
         }
-        return answer.every(a => question.options.some(o => o.value === a));
+        return true;
     },
     // evaluation
     evaluate: (question, answer) => {
         if (!Array.isArray(answer)) {
-            return { isCorrect: false, points: 0 };
+            return { isCorrect: faalse, points: 0 };
         }
     
         const correctAnswers = new Set(question.correctAnswers);
