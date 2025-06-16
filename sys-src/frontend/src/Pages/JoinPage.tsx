@@ -6,7 +6,6 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
-import { joinAPI } from "../api";
 import "../App.css";
 
 export default function JoinGame() {
@@ -17,31 +16,19 @@ export default function JoinGame() {
       nickname: "",
     },
     onSubmit: (values) => {
-      const handleJoin = async () => {
-        try {
-          const res = await joinAPI(values.gameCode, values.nickname);
-          console.log("Session beigetreten:", res.sessionId, res.playerId);
-        } catch (err) {
-          console.error("Fehler beim Beitreten:", err);
-        }
-      };
-      handleJoin();
+      alert(
+        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
+      );
     },
   });
 
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-header">
             <Button
-              className="rounded-circle d-flex align-items-center justify-content-center"
-              style={{
-                width: "60px",
-                height: "60px",
-                WebkitTextStroke: "1px white",
-                fontSize: "2rem",
-              }}
+              className="button-class rounded-circle d-flex align-items-center justify-content-center"
               variant="primary"
               size="lg"
               onClick={() => navigate("/")}
@@ -50,29 +37,20 @@ export default function JoinGame() {
             </Button>
           </div>
           <div className="app-wrapper-center">
-            <h2 className="text-center mb-3">Spiel beitreten</h2>
+            <h2 className="text-center">Spiel beitreten</h2>
             <Form onSubmit={formik.handleSubmit}>
-              <div className="mb-0">
+              <div>
                 <Form.Label htmlFor="gameCode"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="gameCode"
                   name="gameCode"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                    gap: "0.5rem",
-                  }}
-                  
-                  
                   value={formik.values.gameCode}
                   onChange={(e) => {
-                    formik.setFieldValue("gameCode", e.target.value);
-                  }}
+                      formik.setFieldValue("gameCode", e.target.value);
+                    }}
                   onBlur={formik.handleBlur}
                   isInvalid={
                     !!formik.errors.gameCode && formik.touched.gameCode
@@ -84,20 +62,15 @@ export default function JoinGame() {
                 </Form.Control.Feedback>
               </div>
 
-              <div className="mb-4">
+              <div>
                 <Form.Label htmlFor="nickname"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="nickname"
                   name="nickname"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
+                  
                   value={formik.values.nickname}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -113,11 +86,11 @@ export default function JoinGame() {
 
               <Button
                 type="submit"
-                className="btn btn-primary w-100 fw-semibold mt-5"
+                className="button-class btn btn-primary w-100 fw-semibold mt-4"
                 size="lg"
                 style={{
-                  paddingTop: "1.2rem",
-                  paddingBottom: "1.2rem",
+                  paddingTop: "1vw",
+                  paddingBottom: "1vw",
                 }}
                 disabled={
                   !formik.values.nickname.trim() ||

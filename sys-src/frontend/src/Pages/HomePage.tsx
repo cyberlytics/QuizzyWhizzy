@@ -20,19 +20,17 @@ function HomePage() {
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-center">
             <div className="header">
-              <h1>🎉 Willkommen bei</h1>
-              <h1 className="mb-5">QuizzyWhizzy! 🎉</h1>
-              <p className="mb-5">Das interaktive Multiplayer Quizspiel</p>
+              <h1 className="mb-5">🎉 Willkommen bei <br /> QuizzyWhizzy! 🎉</h1>
+              <h3 className="mb-5">Das interaktive Multiplayer- <br />Quizspiel 🎲🥳</h3>
             </div>
             <div className="buttons">
               <Button
                 variant="primary"
-                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 size="lg"
-                className="fw-semibold d-block w-100 my-3"
+                className="button-class fw-semibold d-block w-100 my-3"
                 onClick={handleStartGame}
               >
                 <i className="bi bi-plus me-2"></i>
@@ -40,9 +38,8 @@ function HomePage() {
               </Button>
               <Button
                 variant="secondary"
-                style={{ paddingTop: "1.2rem", paddingBottom: "1.2rem" }}
                 size="lg"
-                className="fw-semibold d-block w-100 my-2"
+                className="button-class fw-semibold d-block w-100 my-2"
                 onClick={handleJoinGame}
               >
                 <i className="bi bi-person-plus me-2"></i>
