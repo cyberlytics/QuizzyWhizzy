@@ -117,6 +117,10 @@ class SessionService {
         return answers;
     }
 
+    get length() {
+        return this.mongoose_session.askedQuestions.length;
+    }
+
     async save() {
         await this.mongoose_session.save();
     }

@@ -41,7 +41,6 @@ class GameService {
         if (question.strategy.needsAllAnswers()) {
             if (session.allAnswered()) {
                 const evaluation = question.evaluateAnswer(session.get_answers());
-                // we need to return a list of {playerId: '', points: ''} in case of a group evaluation
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
                 }
@@ -79,5 +78,17 @@ class GameService {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         await session.delete();
+    }
+
+    async getLevelCount(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.length();
+    }
+
+    async getGameResults(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.players();
     }
 }
