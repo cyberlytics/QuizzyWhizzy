@@ -114,7 +114,17 @@ class SessionService {
     static async get_answers() {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
         const answers = lastAsked.answers;
-        return answers;
+    
+        const playerMap = new Map(
+            this.mongoose_session.players.map(p => [p.playerId, p.name])
+        );
+    
+        const answersWithPlayername = answers.map(a => ({
+            ...a,
+            name: playerMap.get(a.playerId)
+        }));
+    
+        return answersWithPlayername;
     }
 
     get length() {
