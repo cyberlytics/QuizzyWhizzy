@@ -1,6 +1,6 @@
 // handling for opinion-choice questions
 module.exports = {
-    type: 'who-would-rather',
+    type: 'opinion-choice',
     needsAllAnswers: true,
     // validation
     validate: (question, answer) => {
