@@ -1,17 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Button, Form, ListGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
+import socket from "../socket";
+import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
 
-interface LobbyPageProps {
+/*interface LobbyPageProps {
   players: string[];
   isHost: boolean;
   onStartGame: () => void;
-}
+}*/
 
 export default function LobbyPage() {
   const navigate = useNavigate();
-  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
+  const [players, setPlayers] = useState<string[]>([]);
+  const location = useLocation();
+  const sessionId =
+    location.state?.sessionId || localStorage.getItem("sessionId");
+  const playerName =
+    location.state?.playerName || localStorage.getItem("playerName");
+  const playerId = location.state?.playerId;
+
+  useEffect(() => {
+    //wird nur einmal aufgerufen, wenn die Komponente geladen wird
+
+    socket.emit("join", { sessionId, playerId, playerName });
+
+    socket.on("updatePlayerList", (players: string[]) => {
+      setPlayers(players);
+      localStorage.setItem("players", JSON.stringify(players)); // Spielerliste im localStorage speichern, da man sie bei der QuestionPage noch braucht
+    });
+
+    return () => {
+      socket.off("updatePlayerList"); //alte Socket-Listener entfernen
+    };
+  }, [sessionId, playerId, playerName]);
 
   return (
     <div className="App">
@@ -34,8 +57,8 @@ export default function LobbyPage() {
                 <Form.Label className="mb-0 me-2">🗝️ Beitrittscode:</Form.Label>
                 <Form.Control
                   type="text"
-                  style={{ fontWeight: "600", letterSpacing: "0.4vw" }}
-                  value={"18343"} // hier muss der Beitrittscode noch dynamisch reingeladen werden
+                  style={{ fontWeight: "600", letterSpacing: "0.5rem" }}
+                  value={sessionId}
                   readOnly
                   plaintext
                   className="text-center text-end text-white"
@@ -57,8 +80,18 @@ export default function LobbyPage() {
             <Button
               variant="primary"
               className="button-class"
-              onClick={() => navigate("/question")}
-              
+              style={{
+                fontWeight: "550",
+              }}
+              onClick={() => {
+                socket.emit("startGame", { sessionId });
+                navigate("/question", {
+                  state: {
+                    sessionId: sessionId,
+                    playerId: playerId,
+                  },
+                });
+              }}
             >
               ▶️ Spiel starten
             </Button>

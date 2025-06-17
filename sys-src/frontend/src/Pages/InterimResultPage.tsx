@@ -1,4 +1,5 @@
-import { useLocation } from "react-router-dom";
+import React from "react";
+import { Card } from "react-bootstrap";
 import "../mixins.scss";
 import "../App.css";
 import Button from "react-bootstrap/Button";

@@ -14,10 +14,40 @@ export default function JoinGame() {
       gameCode: "",
       nickname: "",
     },
-    onSubmit: (values) => {
-      alert(
-        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
-      );
+    onSubmit: async (values) => {
+      try {
+        const response = await fetch("http://localhost:5000/session/join", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            sessionId: values.gameCode,
+            name: values.nickname,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Beitritt zur Session fehlgeschlagen");
+        }
+
+        const data = await response.json();
+
+        localStorage.setItem("sessionId", data.sessionId);
+        localStorage.setItem("playerId", data.playerId);
+        localStorage.setItem("playerName", data.name);
+
+        navigate("/lobby", {
+          state: {
+            sessionId: data.sessionId,
+            playerId: data.playerId,
+            playerName: data.name,
+          },
+        });
+      } catch (error) {
+        console.error("Fehler beim Beitreten:", error);
+        alert("Beitritt nicht möglich. Bitte überprüfe den Code.");
+      }
     },
   });
 

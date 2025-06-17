@@ -1,10 +1,11 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "../App"
+import App from "../App";
 import HomePage from "../Pages/HomePage";
 import JoinPage from "../Pages/JoinPage";
 import CreatePage from "../Pages/CreatePage";
 import LobbyPage from "../Pages/LobbyPage";
 import QuestionPage from "../Pages/QuestionPage";
+import ResultPage from "../Pages/ResultPage";
 import InterimResultPage from "../Pages/InterimResultPage";
 
 export const router = createBrowserRouter([
