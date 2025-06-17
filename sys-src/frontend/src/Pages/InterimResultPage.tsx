@@ -3,7 +3,7 @@ import { Card } from "react-bootstrap";
 import "../mixins.scss";
 import "../App.css";
 import Button from "react-bootstrap/Button";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { QuestionData } from "../types/question";
 import EstimationResult from "../components/EstimationResult";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
