@@ -1,8 +1,14 @@
 const Question = require('../models/Question');
 const Session = require('../models/Session')
 const multipleChoice = require('../strategies/multipleChoiceHandler');
+const freetext = require('../strategies/freeTextHandler');
+const estimation = require('../strategies/estimationHandler');
+const whoWouldRather = require('../strategies/whoWouldRatherHandler');
+const opinionChoice = require('../strategies/opinionChoiceHandler');
 
-const strategies = [multipleChoice];
+
+
+const strategies = [multipleChoice, freetext, estimation, whoWouldRather, opinionChoice];
 
 class QuestionService {
 
