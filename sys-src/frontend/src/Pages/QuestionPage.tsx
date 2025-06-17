@@ -6,15 +6,14 @@ import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
 import { Col, Row } from "react-bootstrap";
-import Papa from "papaparse";
-import { QuestionData } from "../types/question";
+import { QuestionData, getTypeString } from "../types/question";
 import TimerBar from "../components/TimerBar";
 import socket from "../socket";
 import { useLocation } from "react-router-dom";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null); //save random question for testing
+  const [question, setQuestion] = useState<QuestionData | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
@@ -23,25 +22,39 @@ export default function QuestionPage() {
   const sessionId = location.state?.sessionId;
   const playerId = location.state?.playerId;
 
-  //randomize questions for testing
   useEffect(() => {
     const storedPlayers = localStorage.getItem("players");
     if (storedPlayers) {
       setPlayers(JSON.parse(storedPlayers));
     }
+    // Frage vom Server erhalten
+    socket.on("question", (dataFromBackend) => {
+      const mappedQuestion: QuestionData = {
+        ID: dataFromBackend._id,
+        Question: dataFromBackend.questionText,
+        Type: dataFromBackend.type,
+        TypeString: getTypeString(dataFromBackend.type),
+        Options:
+          dataFromBackend.options
+            ?.map((opt: { text: any }) => opt.text)
+            .join(";") || "",
+        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+      };
 
-    fetch("/data/questions.csv")
-      .then((response) => response.text())
-      .then((csvText) => {
-        const parsed = Papa.parse<QuestionData>(csvText, {
-          header: true,
-          skipEmptyLines: true,
-        });
-        const questions = parsed.data;
-        const randomIndex = Math.floor(Math.random() * questions.length);
-        setQuestion(questions[randomIndex]);
-      });
-  }, []);
+      setQuestion(mappedQuestion);
+    });
+
+    // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
+    socket.on("results", (results) => {
+      navigate("/interimResultPage", { state: { results, question } });
+    });
+
+    // Cleanup, wenn Komponente entladen wird
+    return () => {
+      socket.off("results");
+      socket.off("question");
+    };
+  }, [navigate, question]);
 
   return (
     <div className="App">
@@ -65,7 +78,11 @@ export default function QuestionPage() {
           <TimerBar
             duration={15}
             onComplete={() => {
-              navigate("/interimResult");
+              socket.emit("answer", {
+                sessionId,
+                playerId,
+                answer: selectedOption || userInput,
+              });
             }}
           />
           <div className="app-wrapper-center">
@@ -98,7 +115,6 @@ export default function QuestionPage() {
                       playerId,
                       answer: selectedOption,
                     });
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                   }}
                 >
                   ✅ Absenden
@@ -128,13 +144,11 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     socket.emit("answer", {
                       sessionId,
                       playerId,
                       answer: selectedOption,
                     });
-                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -166,13 +180,11 @@ export default function QuestionPage() {
                   className="button-class submit-button"
                   disabled={!selectedOption}
                   onClick={() => {
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     socket.emit("answer", {
                       sessionId,
                       playerId,
                       answer: selectedOption,
                     });
-                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -188,7 +200,6 @@ export default function QuestionPage() {
                   placeholder="Deine Schätzung"
                   inputMode="decimal" //only allow numbers , .
                   value={userInput}
-                  
                   onChange={(e) => setUserInput(e.target.value)}
                 />
 
@@ -196,13 +207,11 @@ export default function QuestionPage() {
                   className="submit-button button-class mt-4"
                   disabled={!userInput}
                   onClick={() => {
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                     socket.emit("answer", {
                       sessionId,
                       playerId,
                       answer: userInput,
                     });
-                    navigate("/interimResult");
                   }}
                 >
                   ✅ Absenden
@@ -211,7 +220,7 @@ export default function QuestionPage() {
             )}
 
             {/* free-input */}
-            {question?.Type === "free-input" && (
+            {question?.Type === "freetext" && (
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
@@ -230,7 +239,6 @@ export default function QuestionPage() {
                       playerId,
                       answer: userInput,
                     });
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                   }}
                 >
                   ✅ Absenden
@@ -257,7 +265,6 @@ export default function QuestionPage() {
                       playerId,
                       answer: userInput,
                     });
-                    navigate("/interimResult", { state: { question, selectedOption, userInput } });// Muss geändert werden, zu abfrage ob jeder Spieler geantwortet hat und dann weiter
                   }}
                 >
                   ✅ Absenden

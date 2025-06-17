@@ -27,7 +27,7 @@ export interface OpinionChoiceQuestion extends BaseQuestion {
 }
 
 export interface FreeInputQuestion extends BaseQuestion {
-  Type: "free-input";
+  Type: "freetext";
   "Correct Answer": string;
 }
 
@@ -43,3 +43,15 @@ export type QuestionData =
   | OpinionChoiceQuestion
   | FreeInputQuestion
   | EmojiGuessQuestion;
+
+export function getTypeString(type: string): string {
+  const typeMap: Record<string, string> = {
+    "multiple-choice": "Multiple Choice",
+    "emoji-guess": "Emoji-Raten",
+    "opinion-choice": "Meinung",
+    "estimation": "Schätzfrage",
+    "who-would-rather": "Wer würde eher",
+    "freetext": "Freitext"
+  };
+  return typeMap[type] || "";
+}

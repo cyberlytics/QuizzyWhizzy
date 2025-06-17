@@ -26,6 +26,7 @@ export const router = createBrowserRouter([
             },
             {path: "question", element: <QuestionPage />},
             {path: "interimResult", element: <InterimResultPage />},
+            {path: "result", element: <ResultPage />},
         ]
     }
 ])

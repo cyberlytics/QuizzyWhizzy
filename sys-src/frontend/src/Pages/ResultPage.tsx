@@ -25,7 +25,7 @@ export default function ResultPage() {
       setResults(sortedResults);
     });
 
-    return () => {
+    return () => {socket
       socket.off("endGame");
     };
   }, []);
