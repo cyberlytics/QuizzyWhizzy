@@ -114,11 +114,12 @@ function userConnectionWebSocket(server) {
             if(allPlayersAnswered) {
                 let results;
                 if(gameSvc.getLevelCount(sessionId) % questionAmount === 0) {
-                    results = gameSvc.getResults(sessionId);
-                } else {
                     results = gameSvc.getGameResults(sessionId);
+                    io.to(room).emit('finalresults', results);
+                } else {
+                    results = gameSvc.getResults(sessionId);
+                    io.to(room).emit('results', results);
                 }
-                io.to(room).emit('results', results);
             }
         });
 
