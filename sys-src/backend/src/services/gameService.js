@@ -29,7 +29,7 @@ class GameService {
         const session = await SessionService.getByCode(sessionId);
         const question = await QuestionService.getNextQuestion(session.askedQuestions);
         await session.addQuestionToHistory(question._id);
-        
+        console.log("Question: "+Object.keys(question));
         return question;
     }
 
@@ -41,30 +41,32 @@ class GameService {
             throw new Error(`No Active Question`);
         }
         const question = await QuestionService.getQuestionById(session.activeQuestion.questionId);
-        if (!await question.validateAnswer(answer)) {
+        /*if (!await question.validateAnswer(answer)) {
             throw new Error(`Invalid answer returned`);
-        }
+        }*/
         await session.addAnswerToQuestion(playerId, answer);
         
-        if (question.strategy.needsAllAnswers()) {
-            if (session.allAnswered()) {
-                const evaluation = question.evaluateAnswer(session.get_answers());
+        if (question.strategy.needsAllAnswers) {
+            if (session.allAnswered) {
+                var answers = await session.get_answers();
+                const evaluation = await question.evaluateAnswer(answers);
+                console.log('evaluation:' + Object.keys(evaluation));
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
                 }
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
-            session.updatePoints(playerId, evaluation);
+            session.updatePoints(playerId, evaluation.points);
         }
-        if (session.allAnswered()) return true;
+        if (session.allAnswered) return true;
         else return false;
     }
 
     async allPlayersAnswered(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        return session.allAnswered();
+        return session.allAnswered;
     }
 
     async getResults(sessionId) {

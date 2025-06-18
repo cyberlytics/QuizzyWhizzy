@@ -22,7 +22,7 @@ module.exports = {
             const points = factor > 1 ? factor - 1 : 0;
             ret.push({ playerId: eval.playerId, points });
         }
-    
+        console.log("ret: "+ret);
         return ret;
     }
 };

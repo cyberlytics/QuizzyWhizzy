@@ -5,10 +5,11 @@ const freetext = require('../strategies/freeTextHandler');
 const estimation = require('../strategies/estimationHandler');
 const whoWouldRather = require('../strategies/whoWouldRatherHandler');
 const opinionChoice = require('../strategies/opinionChoiceHandler');
+const emojiGuess = require('../strategies/emojiGuess');
 
 
 
-const strategies = [multipleChoice, freetext, estimation, whoWouldRather, opinionChoice];
+const strategies = [multipleChoice, freetext, estimation, whoWouldRather, opinionChoice, emojiGuess];
 
 class QuestionService {
 
@@ -55,11 +56,12 @@ class QuestionService {
     }
     
 
-    static async validateAnswer(answer) {
+    async validateAnswer(answer) {
         return this.strategy.validate(this.mongoose_question, answer);
     }
 
-    static async evaluateAnswer(answer) {
+    async evaluateAnswer(answer) {
+        console.log("answer put into function:" + JSON.stringify(answer, null, 2));
         return this.strategy.evaluate(this.mongoose_question, answer);
     }
 }

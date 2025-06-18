@@ -44,9 +44,9 @@ function addSession(sessionId) {
 }
 
 // remove session from sessions object
-function removeSession(sessionId) {
+async function removeSession(sessionId) {
     sessions.delete(sessionId);
-    gameSvc.deleteGame(sessionId); // UNTESTED
+    await gameSvc.deleteGame(sessionId); // UNTESTED
 }
 
 // add a player to a session
@@ -105,28 +105,30 @@ function userConnectionWebSocket(io) {
         });
 
         // players answer the question
-        socket.on('answer', ({sessionId, playerId, answer}) => {
+        socket.on('answer', async ({sessionId, playerId, answer}) => {
             // PLAYER SENDS ANSWER TO SERVER
             // RESPONSE: IS ANSWER CORRECT?
 
-            let allPlayersAnswered = gameSvc.receiveAnswer(sessionId, playerId, answer);
+            let allPlayersAnswered = await gameSvc.receiveAnswer(sessionId, playerId, answer);
             // wenn true: getResults aufrufen
             if(allPlayersAnswered) {
                 let results;
-                if(gameSvc.getLevelCount(sessionId) % questionAmount === 0) {
-                    results = gameSvc.getGameResults(sessionId);
-                    io.to(room).emit('finalresults', results);
+                let levelCount = await gameSvc.getLevelCount(sessionId);
+                if(levelCount % questionAmount === 0) {
+                    results = await gameSvc.getGameResults(sessionId);
+                    io.to(room).emit('finalResults', results);
                 } else {
-                    results = gameSvc.getResults(sessionId);
+                    results = await gameSvc.getResults(sessionId);
                     io.to(room).emit('results', results);
                 }
             }
         });
 
         // sends next question to players
-        socket.on('nextQuestion', ({sessionId}) => {
+        socket.on('nextQuestion', async ({sessionId}) => {
             // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
-            let nxtQuestion = gameSvc.getNextQuestion(sessionId);
+            console.log("sessionid: " + sessionId);
+            let nxtQuestion = await gameSvc.getNextQuestion(sessionId);
             io.to(room).emit('question', nxtQuestion);
         });
 

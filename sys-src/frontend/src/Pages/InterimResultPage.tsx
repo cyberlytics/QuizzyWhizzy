@@ -32,6 +32,7 @@ export default function InterimResultsPage() {
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
   const mostVotedAnswer = getMostVotedAnswer(question, results);
+  console.log("results =", results, "typeof =", typeof results);
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -43,6 +44,7 @@ export default function InterimResultsPage() {
       question?.Type === "opinion-choice"
     ) {
       const voteCounts: Record<string, number> = {};
+      console.log("results =", results, "typeof =", typeof results);
 
       results.forEach(({ answer }) => {
         const key = String(answer).trim();
@@ -61,6 +63,11 @@ export default function InterimResultsPage() {
     }
 
     return null;
+  }
+
+  function requestQuestion() {
+    console.log("Sessionid : " + sessionId);
+    socket.emit('nextQuestion', { sessionId: sessionId });
   }
 
   return (
@@ -89,6 +96,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -105,6 +113,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -124,6 +133,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -151,6 +161,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -179,6 +190,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -207,9 +219,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  if (sessionId) {
-                    socket.emit("nextQuestion", { sessionId });
-                  }
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >

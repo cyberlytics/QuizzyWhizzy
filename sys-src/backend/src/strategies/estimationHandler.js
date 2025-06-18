@@ -3,7 +3,7 @@ module.exports = {
     type: 'estimation',
     needsAllAnswers: true,
     // validation
-    validate: (question, answer, playerAnswers) => {
+    validate: (question, playerAnswers) => {
         // in jeder Antwort ueberpruefen, ob es eine Zahl ist
         for (const ans of playerAnswers) {
             const playerAnswer = ans.answer.toString();
@@ -14,7 +14,7 @@ module.exports = {
         return true;
     },
     // evaluation
-    evaluate: (question, answer, playerAnswers) => {
+    evaluate: (question, playerAnswers) => {
         // playerAnswers = Session Model, askedQuestions/answers
 
         // Maximal moegliche Punktzahl
@@ -29,7 +29,7 @@ module.exports = {
         let maxDist = 0;
 
         for (const pa of playerAnswers) {
-            const dist = Math.abs(pa.answer - answer);
+            const dist = Math.abs(pa.answer - Number(question.correctAnswer));
             distMap.set(pa, dist);
             // groesste Abweichung erfassen, damit diese am wenigsten Punkte bekommt
             if(dist > maxDist) {
