@@ -3,6 +3,7 @@ import { Button, Form, ListGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import socket from "../socket";
+import { QuestionData, getTypeString } from "../types/question";
 import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
 
 /*interface LobbyPageProps {
@@ -11,9 +12,11 @@ import { useLocation } from "react-router-dom"; //so that the state from JoinPag
   onStartGame: () => void;
 }*/
 
+
 export default function LobbyPage() {
   const navigate = useNavigate();
   const [players, setPlayers] = useState<string[]>([]);
+  const [question, setQuestion] = useState<QuestionData | null>(null);
   const location = useLocation();
   const sessionId =
     location.state?.sessionId || localStorage.getItem("sessionId");
@@ -21,6 +24,24 @@ export default function LobbyPage() {
     location.state?.playerName || localStorage.getItem("playerName");
   const playerId = location.state?.playerId;
 
+  useEffect(() => {
+    socket.on("question", (dataFromBackend) => {
+      const mappedQuestion: QuestionData = {
+        ID: dataFromBackend._id,
+        Question: dataFromBackend.questionText,
+        Type: dataFromBackend.type,
+        TypeString: getTypeString(dataFromBackend.type),
+        Options:
+          dataFromBackend.options
+            ?.map((opt: { text: any }) => opt.text)
+            .join(";") || "",
+        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+      };
+
+      setQuestion(mappedQuestion);
+    });
+  }, []);
+  
   useEffect(() => {
 
     socket.emit("join", { sessionId, playerId, playerName });

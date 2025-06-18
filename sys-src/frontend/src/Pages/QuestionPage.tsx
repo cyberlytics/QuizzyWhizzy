@@ -43,7 +43,7 @@ export default function QuestionPage() {
 
       setQuestion(mappedQuestion);
     });
-
+    
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
       navigate("/lobby/interimResult", { state: { results, question } });

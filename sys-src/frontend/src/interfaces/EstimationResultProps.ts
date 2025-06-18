@@ -12,9 +12,7 @@ export interface EstimationResultProps {
 }
 
 export interface MultipleChoiceResultProps {
-  playerAnswers: MultipleChoiceAnswer[];
-  optionsstring: string;
-  correct: string;
+  results: String
 }
 
 export interface WhoWouldRatherProps {

@@ -16,7 +16,7 @@ exports.joinSession = async (request, response) => {
     try {
         const { sessionId, name } = request.body;
         const session = await SessionService.getByCode(sessionId);
-        const playerId = await session.join(name, 'host');
+        const playerId = await session.join(name, 'player');
         response.json(playerId)
     } catch (error) {
         response.status(500).json({error: "Could not join session"})

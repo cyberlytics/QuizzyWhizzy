@@ -1,26 +1,21 @@
-import "../mixins.scss";
-import "../App.css";
-import Button from "react-bootstrap/Button";
+// InterimResultsPage.tsx
+import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { QuestionData } from "../types/question";
-import EstimationResult from "../components/EstimationResult";
-import MultipleChoiceResult from "../components/MultipleChoiceResult";
+import Button from "react-bootstrap/Button";
+import MultipleChoiceResult, { ResultEntry } from "../components/MultipleChoiceResult";
 import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
 import OpinionChoiceResult from "../components/OpinionChoiceResult";
+import EstimationResult from "../components/EstimationResult";
 import InputResult from "../components/InputResult";
 import socket from "../socket";
+import { QuestionData } from "../types/question";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as
     | {
-        results: {
-          playerId: string;
-          playerName: string;
-          answer: string;
-          isCorrect?: boolean;
-        }[];
+        results: ResultEntry[];
         question: QuestionData;
       }
     | undefined;
@@ -31,12 +26,10 @@ export default function InterimResultsPage() {
 
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
-  const mostVotedAnswer = getMostVotedAnswer(question, results);
-  console.log("results =", results, "typeof =", typeof results);
 
   function getMostVotedAnswer(
     question: QuestionData | null,
-    results: { playerId: string; playerName: string; answer: string | number }[]
+    results: { answer: string | number }[]
   ): string | null {
     if (
       question?.Type === "who-would-rather" ||
@@ -44,7 +37,6 @@ export default function InterimResultsPage() {
       question?.Type === "opinion-choice"
     ) {
       const voteCounts: Record<string, number> = {};
-      console.log("results =", results, "typeof =", typeof results);
 
       results.forEach(({ answer }) => {
         const key = String(answer).trim();
@@ -66,35 +58,22 @@ export default function InterimResultsPage() {
   }
 
   function requestQuestion() {
-    console.log("Sessionid : " + sessionId);
-    socket.emit('nextQuestion', { sessionId: sessionId });
+    if (sessionId) socket.emit("nextQuestion", { sessionId });
   }
+
+  const mostVotedAnswer = getMostVotedAnswer(question, results);
 
   return (
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper text-center">
-          <div className="app-wrapper-header"></div>
           {question?.Type === "multiple-choice" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
-              <MultipleChoiceResult
-                correct={question["Correct Answer"]}
-                optionsstring={question.Options}
-                playerAnswers={[
-                  ...results.map(({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer,
-                  })),
-                ]}
-              />
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+              <MultipleChoiceResult results={results} />
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -102,16 +81,16 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
+
           {question?.Type === "who-would-rather" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <WhoWouldRatherResult playerAnswers={results} />
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -119,19 +98,16 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
+
           {question?.Type === "opinion-choice" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
-              <OpinionChoiceResult
-                optionsstring={question.Options}
-                playerAnswers={results}
-              />
+              <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -139,27 +115,23 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
+
           {question?.Type === "estimation" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <EstimationResult
-                playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer: Number(answer),
-                  })
-                )}
+                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
+                  playerId,
+                  playerName,
+                  answer: Number(answer), // number erwartet
+                }))}
                 correct={Number(question["Correct Answer"])}
               />
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -167,28 +139,23 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
+
           {question?.Type === "freetext" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
-                playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer,
-                  })
-                )}
+                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
+                  playerId,
+                  playerName,
+                  answer: String(answer), // string erwartet
+                }))}
               />
-
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -196,28 +163,23 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
+
           {question?.Type === "emoji-guess" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
-                playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer,
-                  })
-                )}
+                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
+                  playerId,
+                  playerName,
+                  answer: String(answer), // string erwartet
+                }))}
               />
-
               <Button
-                className="submit-button button-class mb-1"
+                className="submit-button mb-1"
                 onClick={() => {
                   requestQuestion();
                   navigate("/lobby/question");
@@ -225,7 +187,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
-            </div>
+            </>
           )}
         </div>
       </header>

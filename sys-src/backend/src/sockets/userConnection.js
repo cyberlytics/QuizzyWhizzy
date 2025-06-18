@@ -101,7 +101,7 @@ function userConnectionWebSocket(io) {
             let firstQuestion = await gameSvc.startGame(sessionId);
             console.log("firstQuestion: "+Object.keys(firstQuestion));
 
-            io.to(room).emit('question', firstQuestion);
+            io.to(sessionId).emit('question', firstQuestion);
         });
 
         // players answer the question
@@ -116,10 +116,10 @@ function userConnectionWebSocket(io) {
                 let levelCount = await gameSvc.getLevelCount(sessionId);
                 if(levelCount % questionAmount === 0) {
                     results = await gameSvc.getGameResults(sessionId);
-                    io.to(room).emit('finalResults', results);
+                    io.to(sessionId).emit('finalResults', results);
                 } else {
                     results = await gameSvc.getResults(sessionId);
-                    io.to(room).emit('results', results);
+                    io.to(sessionId).emit('results', results);
                 }
             }
         });
@@ -129,13 +129,13 @@ function userConnectionWebSocket(io) {
             // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
             console.log("sessionid: " + sessionId);
             let nxtQuestion = await gameSvc.getNextQuestion(sessionId);
-            io.to(room).emit('question', nxtQuestion);
+            io.to(sessionId).emit('question', nxtQuestion);
         });
 
         // end of the game, results are shown
         socket.on('endGame', ({sessionId}) => {
             let sess = gameSvc.endGame(sessionId);
-            io.to(room).emit('endedSession', sess);
+            io.to(sessionId).emit('endedSession', sess);
         });
 
         // host deletes game
