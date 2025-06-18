@@ -127,6 +127,7 @@ function userConnectionWebSocket(io) {
         // sends next question to players
         socket.on('nextQuestion', async ({sessionId}) => {
             // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
+            console.log("sessionid: " + sessionId);
             let nxtQuestion = await gameSvc.getNextQuestion(sessionId);
             io.to(room).emit('question', nxtQuestion);
         });

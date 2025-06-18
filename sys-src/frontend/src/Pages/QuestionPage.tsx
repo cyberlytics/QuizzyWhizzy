@@ -19,7 +19,7 @@ export default function QuestionPage() {
   const [players, setPlayers] = useState<string[]>([]);
 
   const location = useLocation();
-  const sessionId = location.state?.sessionId;
+  const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
 
   useEffect(() => {

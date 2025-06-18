@@ -65,6 +65,11 @@ export default function InterimResultsPage() {
     return null;
   }
 
+  function requestQuestion() {
+    console.log("Sessionid : " + sessionId);
+    socket.emit('nextQuestion', { sessionId: sessionId });
+  }
+
   return (
     <div className="App">
       <header className="App-header">
@@ -91,6 +96,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -107,6 +113,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -126,6 +133,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -153,6 +161,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -181,6 +190,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >
@@ -209,9 +219,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  if (sessionId) {
-                    socket.emit("nextQuestion", { sessionId });
-                  }
+                  requestQuestion();
                   navigate("/lobby/question");
                 }}
               >

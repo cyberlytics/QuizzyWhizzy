@@ -115,7 +115,7 @@ class SessionService {
 
     async get_answers() {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
-        const answers = lastAsked.answers;
+        const answers = lastAsked.answers.map(a => a.toObject());
     
         const playerMap = new Map(
             this.mongoose_session.players.map(p => [p.playerId, p.name])
@@ -125,7 +125,8 @@ class SessionService {
             ...a,
             name: playerMap.get(a.playerId)
         }));
-        console.log("Answerswithplayername: " + answersWithPlayername)
+    
+        console.log("answer:" + JSON.stringify(answersWithPlayername, null, 2));
         return answersWithPlayername;
     }
 

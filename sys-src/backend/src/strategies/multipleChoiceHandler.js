@@ -12,7 +12,7 @@ module.exports = {
     // evaluation
     evaluate: (question, answer) => {
         if (!Array.isArray(answer)) {
-            return { isCorrect: faalse, points: 0 };
+            return { isCorrect: false, points: 0 };
         }
     
         const correctAnswers = new Set(question.correctAnswers);
@@ -23,7 +23,6 @@ module.exports = {
         const correctlyCheckedAnswers = answerArray.filter(ans => correctAnswers.has(ans));
         const correctGiven = correctlyCheckedAnswers.length;
         const incorrectGiven = answerArray.filter(ans => !correctAnswers.has(ans)).length;
-
     
         const answerScore = 100 / totalCorrect;
     
