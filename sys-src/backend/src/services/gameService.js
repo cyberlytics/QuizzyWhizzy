@@ -1,7 +1,7 @@
-const QuestionService = require("../questionService");
+const QuestionService = require("./questionService");
 const SessionService = require('../../src/services/sessionService');
 const Question = require("../models/Question");
-const { getQuestionById } = require("./questionService");
+//const { getQuestionById } = require("./questionService");
 
 class GameService {
 
@@ -92,3 +92,5 @@ class GameService {
         return session.players();
     }
 }
+
+module.exports = GameService;

@@ -8,8 +8,8 @@ const express = require('express');
 const { Server } = require('socket.io');
 
 // GameService
-const gameServ = require('../services/gameService');
-const gameSvc = new gameServ();
+const GameService = require('../services/gameService');
+const gameSvc = new GameService();
 
 const app = express();
 

@@ -22,11 +22,9 @@ export const router = createBrowserRouter([
                     { path: "", element: <LobbyPage /> },
                     { path: "question", element: <QuestionPage /> },
                     { path: "interimResult", element: <InterimResultPage /> },
+                    {path: "result", element: <ResultPage />}
                 ]
-            },
-            {path: "question", element: <QuestionPage />},
-            {path: "interimResult", element: <InterimResultPage />},
-            {path: "result", element: <ResultPage />},
+            }
         ]
     }
 ])
