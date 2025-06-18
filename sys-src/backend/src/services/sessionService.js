@@ -69,7 +69,7 @@ class SessionService {
 
     async addQuestionToHistory(questionId) {
         this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
-        
+
         this.save();
         return true;
     }
@@ -125,7 +125,7 @@ class SessionService {
             ...a,
             name: playerMap.get(a.playerId)
         }));
-    
+        console.log("Answerswithplayername: " + answersWithPlayername)
         return answersWithPlayername;
     }
 

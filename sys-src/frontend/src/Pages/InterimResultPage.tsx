@@ -32,6 +32,7 @@ export default function InterimResultsPage() {
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
   const mostVotedAnswer = getMostVotedAnswer(question, results);
+  console.log("results =", results, "typeof =", typeof results);
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -43,6 +44,7 @@ export default function InterimResultsPage() {
       question?.Type === "opinion-choice"
     ) {
       const voteCounts: Record<string, number> = {};
+      console.log("results =", results, "typeof =", typeof results);
 
       results.forEach(({ answer }) => {
         const key = String(answer).trim();
