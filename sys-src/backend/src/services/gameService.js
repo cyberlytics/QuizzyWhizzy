@@ -41,13 +41,13 @@ class GameService {
             throw new Error(`No Active Question`);
         }
         const question = await QuestionService.getQuestionById(session.activeQuestion.questionId);
-        if (!await question.validateAnswer(answer)) {
+        /*if (!await question.validateAnswer(answer)) {
             throw new Error(`Invalid answer returned`);
-        }
+        }*/
         await session.addAnswerToQuestion(playerId, answer);
         
-        if (question.strategy.needsAllAnswers()) {
-            if (session.allAnswered()) {
+        if (question.strategy.needsAllAnswers) {
+            if (session.allAnswered) {
                 const evaluation = question.evaluateAnswer(session.get_answers());
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
@@ -57,14 +57,14 @@ class GameService {
             const evaluation = await question.evaluateAnswer(answer);
             session.updatePoints(playerId, evaluation);
         }
-        if (session.allAnswered()) return true;
+        if (session.allAnswered) return true;
         else return false;
     }
 
     async allPlayersAnswered(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        return session.allAnswered();
+        return session.allAnswered;
     }
 
     async getResults(sessionId) {
