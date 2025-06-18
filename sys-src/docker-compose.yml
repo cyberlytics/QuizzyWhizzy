@@ -21,15 +21,6 @@ services:
     ports:
       - "3000:3000"
 
-  mongo:
-    image: mongo:6
-    container_name: mongo
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo-data:/data/db
-
 volumes:
-  mongo-data:
   frontend_node_modules:
 

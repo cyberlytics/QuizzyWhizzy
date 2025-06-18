@@ -22,17 +22,16 @@ export default function LobbyPage() {
   const playerId = location.state?.playerId;
 
   useEffect(() => {
-    //wird nur einmal aufgerufen, wenn die Komponente geladen wird
 
     socket.emit("join", { sessionId, playerId, playerName });
 
     socket.on("updatePlayerList", (players: string[]) => {
       setPlayers(players);
-      localStorage.setItem("players", JSON.stringify(players)); // Spielerliste im localStorage speichern, da man sie bei der QuestionPage noch braucht
+      localStorage.setItem("players", JSON.stringify(players));
     });
 
     return () => {
-      socket.off("updatePlayerList"); //alte Socket-Listener entfernen
+      socket.off("updatePlayerList");
     };
   }, [sessionId, playerId, playerName]);
 
@@ -85,7 +84,7 @@ export default function LobbyPage() {
               }}
               onClick={() => {
                 socket.emit("startGame", { sessionId });
-                navigate("/question", {
+                navigate("/lobby/question", {
                   state: {
                     sessionId: sessionId,
                     playerId: playerId,

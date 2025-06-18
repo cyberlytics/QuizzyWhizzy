@@ -46,7 +46,7 @@ export default function QuestionPage() {
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
-      navigate("/interimResultPage", { state: { results, question } });
+      navigate("/lobby/interimResult", { state: { results, question } });
     });
 
     // Cleanup, wenn Komponente entladen wird

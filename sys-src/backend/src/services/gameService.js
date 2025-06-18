@@ -13,10 +13,14 @@ class GameService {
     async startGame(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
+        console.log("Session: "+session);
         const question = await QuestionService.getNextQuestion(session.askedQuestions);
-        await session.addQuestionToHistory(question.__id);
+        
+        
+        await session.addQuestionToHistory(question._id);
         await session.updateState('active');
-
+        
+        console.log("Question: "+Object.keys(question));
         return question;
     }
 
@@ -24,15 +28,19 @@ class GameService {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         const question = await QuestionService.getNextQuestion(session.askedQuestions);
-        await session.addQuestionToHistory(question.__id);
+        await session.addQuestionToHistory(question._id);
         
         return question;
     }
 
+
     async receiveAnswer(sessionId, playerId, answer) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        const question = await QuestionService.getQuestionById(session.activeQuestion.__id);
+        if (!session.activeQuestion) {
+            throw new Error(`No Active Question`);
+        }
+        const question = await QuestionService.getQuestionById(session.activeQuestion.questionId);
         if (!await question.validateAnswer(answer)) {
             throw new Error(`Invalid answer returned`);
         }
@@ -83,13 +91,13 @@ class GameService {
     async getLevelCount(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        return session.length();
+        return session.length;
     }
 
     async getGameResults(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
-        return session.players();
+        return session.players;
     }
 }
 

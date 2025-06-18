@@ -89,7 +89,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter
@@ -105,7 +105,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter
@@ -124,7 +124,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter
@@ -151,7 +151,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter
@@ -179,7 +179,7 @@ export default function InterimResultsPage() {
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter
@@ -210,7 +210,7 @@ export default function InterimResultsPage() {
                   if (sessionId) {
                     socket.emit("nextQuestion", { sessionId });
                   }
-                  navigate("/question");
+                  navigate("/lobby/question");
                 }}
               >
                 ⏭️ Weiter

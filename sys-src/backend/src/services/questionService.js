@@ -43,7 +43,7 @@ class QuestionService {
             throw new Error('No question found');
         }
 
-        return new QuestionService(nextQuestion);
+        return nextQuestion;
     }
 
     get type() {

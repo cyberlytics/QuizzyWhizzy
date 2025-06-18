@@ -58,7 +58,7 @@ export default function ResultPage() {
             <Button
               className="submit-button button-class mt-4"
               onClick={() => {
-                navigate("/question");
+                navigate("/lobby/question");
               }}
             >
               ⏭️ Noch eine Runde

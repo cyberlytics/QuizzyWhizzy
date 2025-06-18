@@ -29,12 +29,10 @@ export default function CreateGame() {
         if (response.ok) {
           const { sessionId, playerId, name } = data;
 
-          // Sicher speichern im localStorage, damit Daten beim Refresh noch existieren
           localStorage.setItem("sessionId", data.sessionId);
           localStorage.setItem("playerId", data.playerId);
-          localStorage.setItem("playerName", data.name);
+          localStorage.setItem("playerName", data.playerName);
 
-          // Weiterleiten zur Lobby allen Infos
           navigate("/lobby", {
             state: {
               sessionId,

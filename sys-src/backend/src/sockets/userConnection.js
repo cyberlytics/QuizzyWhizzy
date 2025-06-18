@@ -3,15 +3,12 @@
 // https://socket.io/get-started/chat
 // https://socket.io/docs/v3/rooms/
 
+
 // Libraries (Express.js and WebSocket)
 const express = require('express');
-const { Server } = require('socket.io');
-
 // GameService
 const GameService = require('../services/gameService');
 const gameSvc = new GameService();
-
-const app = express();
 
 const questionAmount = 25;
 
@@ -65,8 +62,9 @@ function removePlayerFromSession(sessionId, socket) {
 }
 
 // WebSocket
-function userConnectionWebSocket(server) {
-    const io = new Server(server);
+function userConnectionWebSocket(io) {
+    
+    
 
     // on connect
     io.on('connection', (socket) => {
@@ -95,12 +93,14 @@ function userConnectionWebSocket(server) {
             console.log(`Socket.IO: List updated - Room ` + room + `!`);
         });
 
-        socket.on('startGame', ({sessionId}) => {
+        socket.on('startGame', async ({sessionId}) => {
             // GAME STARTS
             // SEND FIRST QUESTION: gameService Session erstellen / startGame aufrufen. Dann getNextQuestion oder so
             // Spieler mappen
 
-            let firstQuestion = gameSvc.startGame(sessionId);
+            let firstQuestion = await gameSvc.startGame(sessionId);
+            console.log("firstQuestion: "+Object.keys(firstQuestion));
+
             io.to(room).emit('question', firstQuestion);
         });
 
