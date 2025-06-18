@@ -101,7 +101,7 @@ class SessionService {
         return result.deletedCount;
     }
 
-    static async updatePoints(playerId, points) {
+    async updatePoints(playerId, points) {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
         const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
         if (playerAnswer) {
@@ -113,7 +113,7 @@ class SessionService {
         await this.save()
     }
 
-    static async get_answers() {
+    async get_answers() {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
         const answers = lastAsked.answers;
     
@@ -158,7 +158,7 @@ class SessionService {
     }
 
     get allAnswered() {
-        return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1]?.answers.length === players.length;
+        return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1]?.answers.length === this.mongoose_session.players.length;
     }
 
     get activeQuestion() {
