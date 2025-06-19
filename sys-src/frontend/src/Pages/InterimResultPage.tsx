@@ -2,7 +2,7 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Button from "react-bootstrap/Button";
-import MultipleChoiceResult, { ResultEntry } from "../components/MultipleChoiceResult";
+import MultipleChoiceResult from "../components/MultipleChoiceResult";
 import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
 import OpinionChoiceResult from "../components/OpinionChoiceResult";
 import EstimationResult from "../components/EstimationResult";
