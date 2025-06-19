@@ -57,7 +57,7 @@ class GameService {
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
-            session.updatePoints(playerId, evaluation.points);
+            await session.updatePoints(playerId, evaluation.points);
         }
         console.log("All answered is " + session.allAnswered);
         if (session.allAnswered) return true;

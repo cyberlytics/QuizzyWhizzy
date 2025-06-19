@@ -31,6 +31,9 @@ class SessionService {
         if (!VALID_STATES.includes(playerStatus)){
             throw new Error('Invalid player status');
         }
+        if (this.mongoose_session.status != 'waiting') {
+            throw new Error('Cannot join running session')
+        }
         if (!playerName || typeof playerName !== 'string') {
             throw new Error('Invalid player name');
         }
@@ -67,7 +70,7 @@ class SessionService {
     get status() {
         return this.mongoose_session.status;
     }
-    
+
     async addQuestionToHistory(questionId) {
         this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
 
@@ -77,6 +80,13 @@ class SessionService {
 
     async addAnswerToQuestion(playerId, answer) {
         const questionIndex = this.mongoose_session.askedQuestions.length - 1;
+    const lastQuestion = this.mongoose_session.askedQuestions[questionIndex];
+
+    const alreadyAnswered = lastQuestion.answers.some(a => a.playerId === playerId);
+    if (alreadyAnswered) {
+        console.log(`Player ${playerId} has already answered.`);
+        return false;
+    }
         console.log("Adding answer:", { playerId, answer });
         await Session.findByIdAndUpdate(this.mongoose_session._id, {
         $push: {
@@ -88,6 +98,7 @@ class SessionService {
             }
         }
         });
+        this.mongoose_session = await Session.findById(this.mongoose_session._id);
         return true;
     }
 
@@ -103,12 +114,27 @@ class SessionService {
 
     async updatePoints(playerId, points) {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
+    
+        console.log("DEBUG: playerId to find:", playerId);
+        console.log("DEBUG: all answers in lastAsked:", JSON.stringify(lastAsked.answers, null, 2));
+    
         const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
-        if (playerAnswer) {
-            playerAnswer.points = points;
-        } else {
+        
+        const player = this.mongoose_session.players.find(p => p.playerId === playerId);
+
+        if (!playerAnswer) {
+            console.error("ERROR: Answer from player not found. playerId:", playerId);
+            console.error("ERROR: Answer from player not found.");
             throw new Error('Answer from player not found.');
         }
+
+        if (!player) {
+            console.error("ERROR: Player not found in session.");
+            throw new Error('Player not found.');
+        }
+
+        playerAnswer.points = points;
+        player.points = (player.points || 0) + points;
         
         await this.save()
     }

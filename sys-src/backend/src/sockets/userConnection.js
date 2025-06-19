@@ -115,8 +115,8 @@ function userConnectionWebSocket(io) {
             const playerId = socket.playerId;
             if (!playerId) return;
             if (!sessionId) return;
-            console.log("Answer sent to server!" + answer);
-            let allPlayersAnswered = await gameSvc.receiveAnswer(sessionId, playerId, answer);
+            console.log("Answer sent to server!" , answer);
+            let allPlayersAnswered = await gameSvc.receiveAnswer(sessionId, playerId, answer.answer);
             // wenn true: getResults aufrufen
             if(allPlayersAnswered) {
                 let results;
