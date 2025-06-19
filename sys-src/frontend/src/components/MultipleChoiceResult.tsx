@@ -2,12 +2,16 @@
 import React from "react";
 import { ListGroup } from "react-bootstrap";
 
-interface ResultEntry {
-  playerId: any;
-  playerName: string
-  answer: string;
-  points: number;
-  isCorrect?: boolean;
+export interface ResultEntry {
+  playerId: string;
+  playerName: string;
+  answer: string | number ;
+  points?: number;
+  isCorrect: boolean;
+}
+
+interface MultipleChoiceResultProps {
+  results: ResultEntry[];
 }
 
 export default function MultipleChoiceResult({

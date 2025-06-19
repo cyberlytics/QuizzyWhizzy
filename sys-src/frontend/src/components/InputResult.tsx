@@ -9,9 +9,26 @@ interface ResultEntry {
   points: number;
 }
 
-export default function InputResult({ playerAnswers }: FreeInputProps) {
-  const correctResults = playerAnswers.filter((r) => r.isCorrect);
-  const wrongResults = playerAnswers.filter((r) => !r.isCorrect);
+export default function InputResult({correct, playerAnswers}: FreeInputProps) {
+  const correctAnswers = correct
+    .split(";")
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => s.length > 0);
+
+  const results: ResultEntry[] = playerAnswers.map(({ playerName, answer }) => {
+    const answerString = (answer ?? "–").toString().trim().toLowerCase();
+    const isCorrect = correctAnswers.includes(answerString);
+
+    return {
+      playerName,
+      answer: (answer ?? "–").toString(),
+      isCorrect,
+      points: isCorrect ? 1 : 0,
+    };
+  });
+
+  const correctResults = results.filter((r) => r.isCorrect);
+  const wrongResults = results.filter((r) => !r.isCorrect);
 
   const renderList = (entries: ResultEntry[]) => (
     <ListGroup className="custom-listgroup mb-4">

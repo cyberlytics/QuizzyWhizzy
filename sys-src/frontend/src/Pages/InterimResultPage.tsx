@@ -9,7 +9,7 @@ import EstimationResult from "../components/EstimationResult";
 import InputResult from "../components/InputResult";
 import socket from "../socket";
 import { QuestionData } from "../types/question";
-import ForwardButton from "../components/ForwardButton";
+import { ForwardButton } from "../components/ForwardButton";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
