@@ -10,6 +10,7 @@ import { QuestionData, getTypeString } from "../types/question";
 import TimerBar from "../components/TimerBar";
 import socket from "../socket";
 import { useLocation } from "react-router-dom";
+import { SubmitAnswerButton } from "../components/ForwardButton";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
@@ -55,6 +56,14 @@ export default function QuestionPage() {
       socket.off("question");
     };
   }, [navigate, question]);
+
+  function handleSocketEmit(playerAnswer: string | null){
+    socket.emit("answer", {
+      sessionId,
+      playerId,
+      answer: playerAnswer,
+    });
+  }
 
   return (
     <div className="App">
@@ -106,19 +115,7 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
               </>
             )}
 
@@ -139,20 +136,7 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
               </>
             )}
             {/* Opinion Choice */}
@@ -175,20 +159,7 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
               </>
             )}
             {/* estimation */}
@@ -202,20 +173,7 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
               </div>
             )}
 
@@ -229,20 +187,7 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
               </div>
             )}
             {/* emoji-guess */}
@@ -255,20 +200,7 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
               </div>
             )}
           </div>

@@ -5,7 +5,7 @@ import { ListGroup } from "react-bootstrap";
 export interface ResultEntry {
   playerId: string;
   playerName: string;
-  answer: string | number;
+  answer: string | number ;
   points?: number;
   isCorrect: boolean;
 }
