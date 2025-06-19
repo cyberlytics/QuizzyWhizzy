@@ -49,17 +49,19 @@ export default function QuestionPage() {
 
       setQuestion(mappedQuestion);
     });
-    
+
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
-      navigate("/interimResult", { state: { results, question } });
+      navigate("/lobby/interimResult", { state: { results, question } });
     });
     socket.on("finalresults", (data: { players: PlayerResult[] }) => {
       // Spieler nach Punkten absteigend sortieren
       const sortedResults = data.players.sort(
         (a: PlayerResult, b: PlayerResult) => b.points - a.points
       );
-      navigate("/resultPage", { state: { sessionId, results: sortedResults } });
+      navigate("/lobby/resultPage", {
+        state: { sessionId, results: sortedResults },
+      });
     });
 
     // Cleanup, wenn Komponente entladen wird
@@ -70,7 +72,7 @@ export default function QuestionPage() {
     };
   }, [navigate, question, sessionId]);
 
-  function handleSocketEmit(playerAnswer: string | null){
+  function handleSocketEmit(playerAnswer: string | null) {
     socket.emit("answer", {
       sessionId,
       playerId,
@@ -128,7 +130,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
 
@@ -149,7 +154,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* Opinion Choice */}
@@ -172,7 +180,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <SubmitAnswerButton answer={selectedOption} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* estimation */}
@@ -186,7 +197,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
 
@@ -200,7 +214,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
             {/* emoji-guess */}
@@ -213,7 +230,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-                <SubmitAnswerButton answer={userInput} onSubmit={handleSocketEmit}/>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
           </div>
