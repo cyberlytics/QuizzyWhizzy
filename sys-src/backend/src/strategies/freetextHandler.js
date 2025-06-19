@@ -1,4 +1,8 @@
 // handling for freetext questions
+// source: https://www.npmjs.com/package/string-similarity
+
+const stringSimilarity = require('string-similarity');
+
 module.exports = {
     type: 'freetext',
     needsAllAnswers: false,
@@ -8,17 +12,23 @@ module.exports = {
     },
     // evaluation
     evaluate: (question, answer) => {
-        answer = answer.toLowerCase();
+        answer = answer.toLowerCase().trim()
 
-        const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase()));
-        const answerArray = [answer];
-        const correctlyCheckedAnswer = answerArray.filter(ans => correctAnswers.has(ans));
-        const correctAnswer = correctlyCheckedAnswer.length;
+        const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase().trim()));
+        let bestSimilarity = 0;
+        for(let correctAnswerElement of correctAnswers) {
+            let tempSimilarity = stringSimilarity.compareTwoStrings(answer, correctAnswerElement);
+            if(tempSimilarity > bestSimilarity) {
+                bestSimilarity = tempSimilarity;
+            }
+        }
+
+        const correctAnswerThreshold = 0.8;
 
         const answerScore = 100;
         let points = 0;
 
-        const isCorrect = correctAnswer > 0;
+        const isCorrect = bestSimilarity >= correctAnswerThreshold;
 
         if(isCorrect) {
             points = answerScore;
