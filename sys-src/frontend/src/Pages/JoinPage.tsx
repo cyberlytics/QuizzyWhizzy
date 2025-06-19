@@ -35,13 +35,15 @@ export default function JoinGame() {
 
         localStorage.setItem("sessionId", data.sessionId);
         localStorage.setItem("playerId", data.playerId);
-        localStorage.setItem("playerName", data.name);
+        localStorage.setItem("playerName", data.playerName);
+        localStorage.setItem("role", data.role);
 
         navigate("/lobby", {
           state: {
             sessionId: data.sessionId,
             playerId: data.playerId,
-            playerName: data.name,
+            playerName: data.playerName,
+            role: data.role,
           },
         });
       } catch (error) {

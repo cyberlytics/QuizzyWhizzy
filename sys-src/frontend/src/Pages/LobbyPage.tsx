@@ -22,7 +22,9 @@ export default function LobbyPage() {
     location.state?.sessionId || localStorage.getItem("sessionId");
   const playerName =
     location.state?.playerName || localStorage.getItem("playerName");
-  const playerId = location.state?.playerId;
+  const playerId = location.state?.playerId || localStorage.getItem("playerId");
+  const role = location.state?.role || localStorage.getItem("role");
+    
 
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
@@ -96,7 +98,7 @@ export default function LobbyPage() {
                 ))}
               </ListGroup>
             </div>
-
+            {role === "host" && (
             <Button
               variant="primary"
               className="button-class"
@@ -115,6 +117,7 @@ export default function LobbyPage() {
             >
               ▶️ Spiel starten
             </Button>
+            )}
           </div>
         </div>
       </header>

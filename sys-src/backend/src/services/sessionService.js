@@ -41,7 +41,7 @@ class SessionService {
 
         const playerId = uuidv4();
         this.mongoose_session.players.push({ playerId, name: playerName, status: playerStatus, points: 0 });
-        return {"sessionId": this.mongoose_session.code, "playerId": playerId, "playerName": playerName};
+        return {"sessionId": this.mongoose_session.code, "playerId": playerId, "playerName": playerName, role: playerStatus};
     }
 
     async updateState(state) {

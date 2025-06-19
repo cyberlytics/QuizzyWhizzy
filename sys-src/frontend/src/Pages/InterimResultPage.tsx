@@ -26,6 +26,7 @@ export default function InterimResultsPage() {
 
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
+  const role = localStorage.getItem("role");
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -72,6 +73,7 @@ export default function InterimResultsPage() {
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <MultipleChoiceResult results={results} />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -81,6 +83,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
 
@@ -89,6 +92,7 @@ export default function InterimResultsPage() {
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <WhoWouldRatherResult playerAnswers={results} />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -98,6 +102,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
 
@@ -106,6 +111,7 @@ export default function InterimResultsPage() {
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -115,6 +121,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
 
@@ -130,6 +137,7 @@ export default function InterimResultsPage() {
                 }))}
                 correct={Number(question["Correct Answer"])}
               />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -139,6 +147,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
 
@@ -154,6 +163,7 @@ export default function InterimResultsPage() {
                   answer: String(answer), // string erwartet
                 }))}
               />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -163,6 +173,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
 
@@ -175,9 +186,10 @@ export default function InterimResultsPage() {
                 playerAnswers={results.map(({ playerId, playerName, answer }) => ({
                   playerId,
                   playerName,
-                  answer: String(answer), // string erwartet
+                  answer: String(answer), 
                 }))}
               />
+              {role === "host" && (
               <Button
                 className="submit-button mb-1"
                 onClick={() => {
@@ -187,6 +199,7 @@ export default function InterimResultsPage() {
               >
                 ⏭️ Weiter
               </Button>
+              )}
             </>
           )}
         </div>
