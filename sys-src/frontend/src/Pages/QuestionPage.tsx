@@ -10,51 +10,75 @@ import { QuestionData, getTypeString } from "../types/question";
 import TimerBar from "../components/TimerBar";
 import socket from "../socket";
 import { useLocation } from "react-router-dom";
+import { SubmitAnswerButton } from "../components/ForwardButton";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
-
+  
   const location = useLocation();
-  const sessionId = location.state?.sessionId;
+  const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
+  console.log("PlayerId: " + playerId);
+  // Frage von vorheriger Seite laden
+  const questionFromState = location.state?.question as QuestionData | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
+  type PlayerResult = {
+    name: string;
+    points: number;
+  };
 
   useEffect(() => {
     const storedPlayers = localStorage.getItem("players");
     if (storedPlayers) {
       setPlayers(JSON.parse(storedPlayers));
     }
-    // Frage vom Server erhalten
-    socket.on("question", (dataFromBackend) => {
-      const mappedQuestion: QuestionData = {
-        ID: dataFromBackend._id,
-        Question: dataFromBackend.questionText,
-        Type: dataFromBackend.type,
-        TypeString: getTypeString(dataFromBackend.type),
-        Options:
-          dataFromBackend.options
-            ?.map((opt: { text: any }) => opt.text)
-            .join(";") || "",
-        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
-      };
-
-      setQuestion(mappedQuestion);
-    });
+    if (!question) {
+      socket.on("question", (dataFromBackend) => {
+        const mappedQuestion: QuestionData = {
+          ID: dataFromBackend._id,
+          Question: dataFromBackend.questionText,
+          Type: dataFromBackend.type,
+          TypeString: getTypeString(dataFromBackend.type),
+          Options:
+            dataFromBackend.options
+              ?.map((opt: { text: any }) => opt.text)
+              .join(";") || "",
+          "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+        };
+        setQuestion(mappedQuestion);
+      });
+    }
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
-      navigate("/interimResultPage", { state: { results, question } });
+      navigate("/lobby/interimResult", { state: { results, question } });
+    });
+    socket.on("finalresults", (data: { players: PlayerResult[] }) => {
+      // Spieler nach Punkten absteigend sortieren
+      const sortedResults = data.players.sort(
+        (a: PlayerResult, b: PlayerResult) => b.points - a.points
+      );
+      navigate("/lobby/resultPage", {
+        state: { sessionId, results: sortedResults },
+      });
     });
 
     // Cleanup, wenn Komponente entladen wird
     return () => {
       socket.off("results");
       socket.off("question");
+      socket.off("finalresults");
     };
-  }, [navigate, question]);
+  }, [navigate, question, sessionId]);
+
+  function handleSocketEmit(playerAnswer: string | null) {
+    socket.emit("answer", {
+      answer: playerAnswer,
+    });
+  }
 
   return (
     <div className="App">
@@ -79,8 +103,6 @@ export default function QuestionPage() {
             duration={15}
             onComplete={() => {
               socket.emit("answer", {
-                sessionId,
-                playerId,
                 answer: selectedOption || userInput,
               });
             }}
@@ -106,19 +128,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
 
@@ -139,20 +152,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* Opinion Choice */}
@@ -175,20 +178,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: selectedOption,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* estimation */}
@@ -202,20 +195,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
 
@@ -229,20 +212,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
             {/* emoji-guess */}
@@ -255,20 +228,10 @@ export default function QuestionPage() {
                   value={userInput}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    socket.emit("answer", {
-                      sessionId,
-                      playerId,
-                      answer: userInput,
-                    });
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
           </div>

@@ -9,10 +9,7 @@ interface ResultEntry {
   points: number;
 }
 
-export default function InputResult({
-  correct,
-  playerAnswers,
-}: FreeInputProps) {
+export default function InputResult({correct, playerAnswers}: FreeInputProps) {
   const correctAnswers = correct
     .split(";")
     .map((s) => s.trim().toLowerCase())

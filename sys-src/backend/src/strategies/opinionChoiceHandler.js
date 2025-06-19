@@ -16,18 +16,17 @@ module.exports = {
                 max = (counts[answer] || 0);
             }
         }
-    
         const ret = [];
     
         for (const eval of answers) {
             const count = counts[eval.answer.toString()];
-            const points = 0;
+            var points = 0;
             if (count == max) {
                 points = 10;
             }
             ret.push({ playerId: eval.playerId, points });
         }
-    
+        console.log("return: " + ret);
         return ret;
     }
 };

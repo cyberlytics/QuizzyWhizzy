@@ -1,24 +1,56 @@
-import "../mixins.scss";
-import "../App.css";
-import Button from "react-bootstrap/Button";
+// InterimResultsPage.tsx
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { QuestionData } from "../types/question";
-import EstimationResult from "../components/EstimationResult";
+import Button from "react-bootstrap/Button";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
 import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
 import OpinionChoiceResult from "../components/OpinionChoiceResult";
+import EstimationResult from "../components/EstimationResult";
 import InputResult from "../components/InputResult";
 import socket from "../socket";
+import { QuestionData, getTypeString } from "../types/question";
+import { ForwardButton } from "../components/ForwardButton";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [currentQuestion, setCurrentQuestion] = useState<QuestionData | null>(null);
+  
+  useEffect(() => {
+    socket.on("question", (dataFromBackend) => {
+      const mappedQuestion: QuestionData = {
+        ID: dataFromBackend._id,
+        Question: dataFromBackend.questionText,
+        Type: dataFromBackend.type,
+        TypeString: getTypeString(dataFromBackend.type),
+        Options:
+          dataFromBackend.options
+            ?.map((opt: { text: any }) => opt.text)
+            .join(";") || "",
+        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+      };
+
+      setCurrentQuestion(mappedQuestion);
+
+      navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+          question: mappedQuestion
+        },
+      });
+    });
+    return () => {
+      socket.off("question");
+    };
+  });
   const state = location.state as
     | {
         results: {
           playerId: string;
           playerName: string;
           answer: string;
+          points: number;
           isCorrect?: boolean;
         }[];
         question: QuestionData;
@@ -28,14 +60,20 @@ export default function InterimResultsPage() {
   if (!state) {
     return <div>Keine Daten übergeben.</div>;
   }
-
+  const playerName =
+    location.state?.playerName || localStorage.getItem("playerName");
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
-  const mostVotedAnswer = getMostVotedAnswer(question, results);
+  const role = localStorage.getItem("role");
+  function handleNext() {
+    requestQuestion();
+    navigate("/lobby/question");
+  }
+
 
   function getMostVotedAnswer(
     question: QuestionData | null,
-    results: { playerId: string; playerName: string; answer: string | number }[]
+    results: { answer: string | number }[]
   ): string | null {
     if (
       question?.Type === "who-would-rather" ||
@@ -63,159 +101,113 @@ export default function InterimResultsPage() {
     return null;
   }
 
+  function requestQuestion() {
+    if (sessionId) socket.emit("nextQuestion");
+  }
+
+  const mostVotedAnswer = getMostVotedAnswer(question, results);
+
   return (
     <div className="App">
       <header className="App-header">
         <div className="app-wrapper text-center">
-          <div className="app-wrapper-header"></div>
           {question?.Type === "multiple-choice" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
-              <MultipleChoiceResult
-                correct={question["Correct Answer"]}
-                optionsstring={question.Options}
-                playerAnswers={[
-                  ...results.map(({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer,
-                  })),
-                ]}
-              />
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+              <MultipleChoiceResult playerAnswers={results} />
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
+
           {question?.Type === "who-would-rather" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <WhoWouldRatherResult playerAnswers={results} />
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
+
           {question?.Type === "opinion-choice" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
-              <OpinionChoiceResult
-                optionsstring={question.Options}
-                playerAnswers={results}
-              />
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
+
           {question?.Type === "estimation" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <EstimationResult
+                correct={Number(question["Correct Answer"])}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer: Number(answer),
+                    isCorrect: isCorrect ?? false,
+                    points,
                   })
                 )}
-                correct={Number(question["Correct Answer"])}
               />
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
+
           {question?.Type === "freetext" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points,
                   })
                 )}
               />
-
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
+
           {question?.Type === "emoji-guess" && (
-            <div className="app-wrapper-center">
-              <div className="results-column mt-3"></div>
+            <>
               <h3>Richtige Antwort:</h3>
-              <h3 className="text-success fw-bold">
-                {question["Correct Answer"]}
-              </h3>
+              <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points ?? 0,
                   })
                 )}
               />
-
-              <Button
-                className="submit-button button-class mb-1"
-                onClick={() => {
-                  if (sessionId) {
-                    socket.emit("nextQuestion", { sessionId });
-                  }
-                  navigate("/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
-            </div>
+              {role === "host" && (
+              <ForwardButton onNext={handleNext} />
+              )}
+            </>
           )}
         </div>
       </header>

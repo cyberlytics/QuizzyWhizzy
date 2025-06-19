@@ -3,6 +3,7 @@ import { Button, Form, ListGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import socket from "../socket";
+import { QuestionData, getTypeString } from "../types/question";
 import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
 
 /*interface LobbyPageProps {
@@ -14,25 +15,54 @@ import { useLocation } from "react-router-dom"; //so that the state from JoinPag
 export default function LobbyPage() {
   const navigate = useNavigate();
   const [players, setPlayers] = useState<string[]>([]);
+  const [question, setQuestion] = useState<QuestionData | null>(null);
   const location = useLocation();
   const sessionId =
     location.state?.sessionId || localStorage.getItem("sessionId");
   const playerName =
     location.state?.playerName || localStorage.getItem("playerName");
-  const playerId = location.state?.playerId;
+  const playerId = location.state?.playerId || localStorage.getItem("playerId");
+  const role = location.state?.role || localStorage.getItem("role");
 
   useEffect(() => {
-    //wird nur einmal aufgerufen, wenn die Komponente geladen wird
+    socket.on("question", (dataFromBackend) => {
+      const mappedQuestion: QuestionData = {
+        ID: dataFromBackend._id,
+        Question: dataFromBackend.questionText,
+        Type: dataFromBackend.type,
+        TypeString: getTypeString(dataFromBackend.type),
+        Options:
+          dataFromBackend.options
+            ?.map((opt: { text: any }) => opt.text)
+            .join(";") || "",
+        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+      };
 
+      setQuestion(mappedQuestion);
+
+      navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+          question: mappedQuestion
+        },
+      });
+    });
+    return () => {
+      socket.off("question");
+    };
+  });
+
+  useEffect(() => {
     socket.emit("join", { sessionId, playerId, playerName });
 
     socket.on("updatePlayerList", (players: string[]) => {
       setPlayers(players);
-      localStorage.setItem("players", JSON.stringify(players)); // Spielerliste im localStorage speichern, da man sie bei der QuestionPage noch braucht
+      localStorage.setItem("players", JSON.stringify(players));
     });
 
     return () => {
-      socket.off("updatePlayerList"); //alte Socket-Listener entfernen
+      socket.off("updatePlayerList");
     };
   }, [sessionId, playerId, playerName]);
 
@@ -68,33 +98,34 @@ export default function LobbyPage() {
 
             <h4 className="mt-3">👋 Spieler*innen:</h4>
             <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
-              <ListGroup
-                className="custom-listgroup"
-              >
+              <ListGroup className="custom-listgroup">
                 {players.map((name, index) => (
-                  <ListGroup.Item key={index} className="text-start">{name}</ListGroup.Item>
+                  <ListGroup.Item key={index} className="text-start">
+                    {name}
+                  </ListGroup.Item>
                 ))}
               </ListGroup>
             </div>
-
-            <Button
-              variant="primary"
-              className="button-class"
-              style={{
-                fontWeight: "550",
-              }}
-              onClick={() => {
-                socket.emit("startGame", { sessionId });
-                navigate("/question", {
-                  state: {
-                    sessionId: sessionId,
-                    playerId: playerId,
-                  },
-                });
-              }}
-            >
-              ▶️ Spiel starten
-            </Button>
+            {role === "host" && (
+              <Button
+                variant="primary"
+                className="button-class"
+                style={{
+                  fontWeight: "550",
+                }}
+                onClick={() => {
+                  socket.emit("startGame", { sessionId });
+                  navigate("/lobby/question", {
+                    state: {
+                      sessionId: sessionId,
+                      playerName: playerName,
+                    },
+                  });
+                }}
+              >
+                ▶️ Spiel starten
+              </Button>
+            )}
           </div>
         </div>
       </header>

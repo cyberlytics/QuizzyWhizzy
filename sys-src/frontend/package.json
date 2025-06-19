@@ -56,6 +56,7 @@
   "devDependencies": {
     "@types/papaparse": "^5.3.16",
     "@types/react-router-dom": "^5.3.3",
+    "@types/socket.io-client": "^3.0.0",
     "sass": "^1.89.0"
   }
 }

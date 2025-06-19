@@ -27,19 +27,19 @@ export default function CreateGame() {
         const data = await response.json();
 
         if (response.ok) {
-          const { sessionId, playerId, name } = data;
 
-          // Sicher speichern im localStorage, damit Daten beim Refresh noch existieren
           localStorage.setItem("sessionId", data.sessionId);
           localStorage.setItem("playerId", data.playerId);
-          localStorage.setItem("playerName", data.name);
+          localStorage.setItem("playerName", data.playerName);
+          localStorage.setItem("role", data.role);
 
-          // Weiterleiten zur Lobby allen Infos
+
           navigate("/lobby", {
             state: {
-              sessionId,
-              playerId,
-              playerName: name,
+              sessionId: data.sessionId,
+              playerId: data.playerId,
+              playerName: data.playerName,
+              role: data.role,
             },
           });
         } else {

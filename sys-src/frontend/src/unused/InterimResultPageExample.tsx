@@ -50,7 +50,7 @@ export default function InterimResultsPage() {
             <Button
               className="submit-button button-class mt-4"
               onClick={() => {
-                navigate("/question");
+                navigate("/lobby/question");
               }}
             >
               ⏭️ Weiter
