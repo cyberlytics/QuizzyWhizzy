@@ -7,7 +7,7 @@ export interface ResultEntry {
   playerName: string;
   answer: string | number ;
   points?: number;
-  isCorrect: boolean;
+  isCorrect?: boolean;
 }
 
 interface MultipleChoiceResultProps {
