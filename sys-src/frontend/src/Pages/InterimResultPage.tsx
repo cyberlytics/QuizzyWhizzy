@@ -19,6 +19,7 @@ export default function InterimResultsPage() {
           playerId: string;
           playerName: string;
           answer: string;
+          points: number;
           isCorrect?: boolean;
         }[];
         question: QuestionData;
@@ -75,17 +76,7 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">
                 {question["Correct Answer"]}
               </h3>
-              <MultipleChoiceResult
-                correct={question["Correct Answer"]}
-                optionsstring={question.Options}
-                playerAnswers={[
-                  ...results.map(({ playerId, playerName, answer }) => ({
-                    playerId,
-                    playerName,
-                    answer,
-                  })),
-                ]}
-              />
+              <MultipleChoiceResult playerAnswers={results} />
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -139,15 +130,18 @@ export default function InterimResultsPage() {
                 {question["Correct Answer"]}
               </h3>
               <EstimationResult
+                correct={Number(question["Correct Answer"])}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer: Number(answer),
+                    isCorrect: isCorrect ?? false,
+                    points,
                   })
                 )}
-                correct={Number(question["Correct Answer"])}
               />
+
               <Button
                 className="submit-button button-class mb-1"
                 onClick={() => {
@@ -168,10 +162,12 @@ export default function InterimResultsPage() {
               <InputResult
                 correct={question["Correct Answer"]}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points,
                   })
                 )}
               />
@@ -196,10 +192,12 @@ export default function InterimResultsPage() {
               <InputResult
                 correct={question["Correct Answer"]}
                 playerAnswers={results.map(
-                  ({ playerId, playerName, answer }) => ({
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
                     playerId,
                     playerName,
                     answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points ?? 0,
                   })
                 )}
               />
