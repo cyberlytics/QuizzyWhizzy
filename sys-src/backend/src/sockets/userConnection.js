@@ -74,6 +74,8 @@ function userConnectionWebSocket(io) {
         // on join
         socket.on('join', ({sessionId, playerId, playerName}) => {
             socket.join(sessionId)
+            socket.playerId = playerId;
+            socket.sessionId = sessionId;
             room = sessionId;
             console.log(`Socket.IO: User joined Session ` + sessionId + `!`);
 
@@ -93,22 +95,27 @@ function userConnectionWebSocket(io) {
             console.log(`Socket.IO: List updated - Room ` + room + `!`);
         });
 
-        socket.on('startGame', async ({sessionId}) => {
+        socket.on('startGame', async () => {
             // GAME STARTS
             // SEND FIRST QUESTION: gameService Session erstellen / startGame aufrufen. Dann getNextQuestion oder so
             // Spieler mappen
-
+            const sessionId = socket.sessionId;
+            if (!sessionId) return;
             let firstQuestion = await gameSvc.startGame(sessionId);
-            console.log("firstQuestion: "+Object.keys(firstQuestion));
+            console.log("firstQuestion: " + Object.keys(firstQuestion));
 
             io.to(sessionId).emit('question', firstQuestion);
         });
 
         // players answer the question
-        socket.on('answer', async ({sessionId, playerId, answer}) => {
+        socket.on('answer', async (answer) => {
             // PLAYER SENDS ANSWER TO SERVER
             // RESPONSE: IS ANSWER CORRECT?
-
+            const sessionId = socket.sessionId;
+            const playerId = socket.playerId;
+            if (!playerId) return;
+            if (!sessionId) return;
+            console.log("Answer sent to server!" + answer);
             let allPlayersAnswered = await gameSvc.receiveAnswer(sessionId, playerId, answer);
             // wenn true: getResults aufrufen
             if(allPlayersAnswered) {
@@ -125,21 +132,28 @@ function userConnectionWebSocket(io) {
         });
 
         // sends next question to players
-        socket.on('nextQuestion', async ({sessionId}) => {
+        socket.on('nextQuestion', async () => {
             // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
+            const sessionId = socket.sessionId;
+            if (!sessionId) return;
+
             console.log("sessionid: " + sessionId);
             let nxtQuestion = await gameSvc.getNextQuestion(sessionId);
             io.to(sessionId).emit('question', nxtQuestion);
         });
 
         // end of the game, results are shown
-        socket.on('endGame', ({sessionId}) => {
+        socket.on('endGame', () => {
+            const sessionId = socket.sessionId;
+            if (!sessionId) return;
             let sess = gameSvc.endGame(sessionId);
             io.to(sessionId).emit('endedSession', sess);
         });
 
         // host deletes game
-        socket.on('deleteGame', ({sessionId}) => {
+        socket.on('deleteGame', () => {
+            const sessionId = socket.sessionId;
+            if (!sessionId) return;
             removeSession(sessionId);
         });
 

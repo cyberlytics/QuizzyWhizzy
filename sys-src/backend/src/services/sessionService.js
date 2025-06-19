@@ -41,6 +41,7 @@ class SessionService {
 
         const playerId = uuidv4();
         this.mongoose_session.players.push({ playerId, name: playerName, status: playerStatus, points: 0 });
+        await this.save();
         return {"sessionId": this.mongoose_session.code, "playerId": playerId, "playerName": playerName, role: playerStatus};
     }
 
@@ -66,28 +67,27 @@ class SessionService {
     get status() {
         return this.mongoose_session.status;
     }
-
+    
     async addQuestionToHistory(questionId) {
         this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
 
-        this.save();
+        await this.save();
         return true;
     }
 
     async addAnswerToQuestion(playerId, answer) {
-
-        const askedQuestion = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
-        if (!askedQuestion) {
-            throw new Error('Question not in history');
-        }
-
-        askedQuestion.answers.push({
+        const questionIndex = this.mongoose_session.askedQuestions.length - 1;
+        console.log("Adding answer:", { playerId, answer });
+        await Session.findByIdAndUpdate(this.mongoose_session._id, {
+        $push: {
+            [`askedQuestions.${questionIndex}.answers`]: {
             playerId,
             answer,
             isCorrect: false,
             points: 0
+            }
+        }
         });
-
         return true;
     }
 

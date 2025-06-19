@@ -1,5 +1,5 @@
 // InterimResultsPage.tsx
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Button from "react-bootstrap/Button";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
@@ -8,12 +8,42 @@ import OpinionChoiceResult from "../components/OpinionChoiceResult";
 import EstimationResult from "../components/EstimationResult";
 import InputResult from "../components/InputResult";
 import socket from "../socket";
-import { QuestionData } from "../types/question";
+import { QuestionData, getTypeString } from "../types/question";
 import { ForwardButton } from "../components/ForwardButton";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [currentQuestion, setCurrentQuestion] = useState<QuestionData | null>(null);
+  
+  useEffect(() => {
+    socket.on("question", (dataFromBackend) => {
+      const mappedQuestion: QuestionData = {
+        ID: dataFromBackend._id,
+        Question: dataFromBackend.questionText,
+        Type: dataFromBackend.type,
+        TypeString: getTypeString(dataFromBackend.type),
+        Options:
+          dataFromBackend.options
+            ?.map((opt: { text: any }) => opt.text)
+            .join(";") || "",
+        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+      };
+
+      setCurrentQuestion(mappedQuestion);
+
+      navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+          question: mappedQuestion
+        },
+      });
+    });
+    return () => {
+      socket.off("question");
+    };
+  });
   const state = location.state as
     | {
         results: {
@@ -30,15 +60,16 @@ export default function InterimResultsPage() {
   if (!state) {
     return <div>Keine Daten übergeben.</div>;
   }
-
+  const playerName =
+    location.state?.playerName || localStorage.getItem("playerName");
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
   const role = localStorage.getItem("role");
-
   function handleNext() {
     requestQuestion();
     navigate("/lobby/question");
   }
+
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -71,7 +102,7 @@ export default function InterimResultsPage() {
   }
 
   function requestQuestion() {
-    if (sessionId) socket.emit("nextQuestion", { sessionId });
+    if (sessionId) socket.emit("nextQuestion");
   }
 
   const mostVotedAnswer = getMostVotedAnswer(question, results);

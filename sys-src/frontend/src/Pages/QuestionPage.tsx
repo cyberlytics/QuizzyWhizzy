@@ -14,15 +14,17 @@ import { SubmitAnswerButton } from "../components/ForwardButton";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
-
+  
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
-
+  console.log("PlayerId: " + playerId);
+  // Frage von vorheriger Seite laden
+  const questionFromState = location.state?.question as QuestionData | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
   type PlayerResult = {
     name: string;
     points: number;
@@ -33,22 +35,22 @@ export default function QuestionPage() {
     if (storedPlayers) {
       setPlayers(JSON.parse(storedPlayers));
     }
-    // Frage vom Server erhalten
-    socket.on("question", (dataFromBackend) => {
-      const mappedQuestion: QuestionData = {
-        ID: dataFromBackend._id,
-        Question: dataFromBackend.questionText,
-        Type: dataFromBackend.type,
-        TypeString: getTypeString(dataFromBackend.type),
-        Options:
-          dataFromBackend.options
-            ?.map((opt: { text: any }) => opt.text)
-            .join(";") || "",
-        "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
-      };
-
-      setQuestion(mappedQuestion);
-    });
+    if (!question) {
+      socket.on("question", (dataFromBackend) => {
+        const mappedQuestion: QuestionData = {
+          ID: dataFromBackend._id,
+          Question: dataFromBackend.questionText,
+          Type: dataFromBackend.type,
+          TypeString: getTypeString(dataFromBackend.type),
+          Options:
+            dataFromBackend.options
+              ?.map((opt: { text: any }) => opt.text)
+              .join(";") || "",
+          "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+        };
+        setQuestion(mappedQuestion);
+      });
+    }
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
@@ -74,8 +76,6 @@ export default function QuestionPage() {
 
   function handleSocketEmit(playerAnswer: string | null) {
     socket.emit("answer", {
-      sessionId,
-      playerId,
       answer: playerAnswer,
     });
   }
@@ -103,8 +103,6 @@ export default function QuestionPage() {
             duration={15}
             onComplete={() => {
               socket.emit("answer", {
-                sessionId,
-                playerId,
                 answer: selectedOption || userInput,
               });
             }}
