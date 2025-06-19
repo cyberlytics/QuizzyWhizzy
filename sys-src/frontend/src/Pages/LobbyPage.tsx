@@ -12,7 +12,6 @@ import { useLocation } from "react-router-dom"; //so that the state from JoinPag
   onStartGame: () => void;
 }*/
 
-
 export default function LobbyPage() {
   const navigate = useNavigate();
   const [players, setPlayers] = useState<string[]>([]);
@@ -24,7 +23,6 @@ export default function LobbyPage() {
     location.state?.playerName || localStorage.getItem("playerName");
   const playerId = location.state?.playerId || localStorage.getItem("playerId");
   const role = location.state?.role || localStorage.getItem("role");
-    
 
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
@@ -41,11 +39,20 @@ export default function LobbyPage() {
       };
 
       setQuestion(mappedQuestion);
-    });
-  }, []);
-  
-  useEffect(() => {
 
+      navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+        },
+      });
+    });
+    return () => {
+      socket.off("question");
+    };
+  });
+
+  useEffect(() => {
     socket.emit("join", { sessionId, playerId, playerName });
 
     socket.on("updatePlayerList", (players: string[]) => {
@@ -90,33 +97,33 @@ export default function LobbyPage() {
 
             <h4 className="mt-3">👋 Spieler*innen:</h4>
             <div className={players.length > 5 ? "scrollable-listgroup" : ""}>
-              <ListGroup
-                className="custom-listgroup"
-              >
+              <ListGroup className="custom-listgroup">
                 {players.map((name, index) => (
-                  <ListGroup.Item key={index} className="text-start">{name}</ListGroup.Item>
+                  <ListGroup.Item key={index} className="text-start">
+                    {name}
+                  </ListGroup.Item>
                 ))}
               </ListGroup>
             </div>
             {role === "host" && (
-            <Button
-              variant="primary"
-              className="button-class"
-              style={{
-                fontWeight: "550",
-              }}
-              onClick={() => {
-                socket.emit("startGame", { sessionId });
-                navigate("/lobby/question", {
-                  state: {
-                    sessionId: sessionId,
-                    playerId: playerId,
-                  },
-                });
-              }}
-            >
-              ▶️ Spiel starten
-            </Button>
+              <Button
+                variant="primary"
+                className="button-class"
+                style={{
+                  fontWeight: "550",
+                }}
+                onClick={() => {
+                  socket.emit("startGame", { sessionId });
+                  navigate("/lobby/question", {
+                    state: {
+                      sessionId: sessionId,
+                      playerName: playerName,
+                    },
+                  });
+                }}
+              >
+                ▶️ Spiel starten
+              </Button>
             )}
           </div>
         </div>
