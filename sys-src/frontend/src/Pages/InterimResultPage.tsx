@@ -9,6 +9,7 @@ import EstimationResult from "../components/EstimationResult";
 import InputResult from "../components/InputResult";
 import socket from "../socket";
 import { QuestionData } from "../types/question";
+import ForwardButton from "../components/ForwardButton";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
@@ -27,6 +28,11 @@ export default function InterimResultsPage() {
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
   const role = localStorage.getItem("role");
+
+  function handleNext() {
+    requestQuestion();
+    navigate("/lobby/question");
+  }
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -74,15 +80,7 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <MultipleChoiceResult results={results} />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
@@ -93,15 +91,7 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <WhoWouldRatherResult playerAnswers={results} />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
@@ -112,15 +102,7 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
@@ -138,15 +120,7 @@ export default function InterimResultsPage() {
                 correct={Number(question["Correct Answer"])}
               />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
@@ -164,15 +138,7 @@ export default function InterimResultsPage() {
                 }))}
               />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
@@ -190,15 +156,7 @@ export default function InterimResultsPage() {
                 }))}
               />
               {role === "host" && (
-              <Button
-                className="submit-button mb-1"
-                onClick={() => {
-                  requestQuestion();
-                  navigate("/lobby/question");
-                }}
-              >
-                ⏭️ Weiter
-              </Button>
+              <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
