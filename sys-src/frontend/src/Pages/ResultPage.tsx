@@ -1,34 +1,21 @@
-import React, { useEffect, useState } from "react";
 import {ListGroup } from "react-bootstrap";
 import "../mixins.scss";
 import "../App.css";
 import Button from "react-bootstrap/Button";
 import { useNavigate } from "react-router-dom";
 import socket from "../socket";
+import { useLocation } from "react-router-dom";
 
 export default function ResultPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const sessionId = location.state?.sessionId;
+  const results = location.state?.results;
 
   type PlayerResult = {
     name: string;
     points: number;
   };
-
-  const [results, setResults] = useState<PlayerResult[]>([]);
-
-  useEffect(() => {
-    socket.on("endGame", (data: { players: PlayerResult[] }) => {
-      // Spieler nach Punkten absteigend sortieren
-      const sortedResults = data.players.sort(
-        (a: PlayerResult, b: PlayerResult) => b.points - a.points
-      );
-      setResults(sortedResults);
-    });
-
-    return () => {
-      socket.off("endGame");
-    };
-  }, []);
 
   return (
     <div className="App">
@@ -41,7 +28,7 @@ export default function ResultPage() {
             <div className="results-column mt-3">
               <div className="scrollable-listgroup">
                 <ListGroup className="custom-listgroup">
-                  {results.map((player, index) => (
+                  {results.map((player: PlayerResult, index: number) => (
                     <ListGroup.Item
                       key={player.name}
                       className="text-start d-flex justify-content-between align-items-center"
@@ -66,7 +53,10 @@ export default function ResultPage() {
             <Button
               className="end-button button-class"
               onClick={() => {
-                navigate("");
+                if (sessionId) {
+                    socket.emit("deleteGame", { sessionId });
+                  }
+                  navigate("");
               }}
             >
               🛑 Spiel beenden

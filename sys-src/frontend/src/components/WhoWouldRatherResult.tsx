@@ -1,32 +1,23 @@
 import { ListGroup } from "react-bootstrap";
 
-interface ResultEntry {
+interface WhoWouldRatherAnswer {
   playerId: string;
   playerName: string;
-  answer: string | number;
+  answer: string | null;
   points: number;
 }
 
 interface WhoWouldRatherProps {
-  playerAnswers: {
-    playerId: string;
-    playerName: string;
-    answer: string | number;
-  }[];
+  playerAnswers: WhoWouldRatherAnswer[];
 }
 
-export default function WhoWouldRatherResult({ playerAnswers }: WhoWouldRatherProps) {
-  const results: ResultEntry[] = playerAnswers.map(({ playerId, playerName, answer }) => ({
-    playerId,
-    playerName,
-    answer: answer ?? "–",
-    points: 1,
-  }));
-
+export default function WhoWouldRatherResult({
+  playerAnswers,
+}: WhoWouldRatherProps) {
   return (
     <div className="scrollable-listgroup" style={{ maxHeight: "50vh", overflowY: "auto" }}>
       <ListGroup className="custom-listgroup mb-4">
-        {results.map((entry, index) => (
+        {playerAnswers.map((entry, index) => (
           <ListGroup.Item
             key={index}
             className="d-flex justify-content-between align-items-center"
@@ -35,7 +26,7 @@ export default function WhoWouldRatherResult({ playerAnswers }: WhoWouldRatherPr
               {entry.playerName}
             </span>
             <span className="text-center" style={{ width: "33%" }}>
-              {String(entry.answer)}
+              {entry.answer ?? "–"}
             </span>
             <span className="text-end" style={{ width: "33%" }}>
               {entry.points} P

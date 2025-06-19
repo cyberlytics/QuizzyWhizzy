@@ -16,7 +16,13 @@ export default function InterimResultsPage() {
   const location = useLocation();
   const state = location.state as
     | {
-        results: ResultEntry[];
+        results: {
+          playerId: string;
+          playerName: string;
+          answer: string;
+          points: number;
+          isCorrect?: boolean;
+        }[];
         question: QuestionData;
       }
     | undefined;
@@ -78,7 +84,7 @@ export default function InterimResultsPage() {
             <>
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
-              <MultipleChoiceResult results={results} />
+              <MultipleChoiceResult playerAnswers={results} />
               {role === "host" && (
               <ForwardButton onNext={handleNext} />
               )}
@@ -112,12 +118,16 @@ export default function InterimResultsPage() {
               <h3>Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <EstimationResult
-                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
-                  playerId,
-                  playerName,
-                  answer: Number(answer), // number erwartet
-                }))}
                 correct={Number(question["Correct Answer"])}
+                playerAnswers={results.map(
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    playerId,
+                    playerName,
+                    answer: Number(answer),
+                    isCorrect: isCorrect ?? false,
+                    points,
+                  })
+                )}
               />
               {role === "host" && (
               <ForwardButton onNext={handleNext} />
@@ -131,11 +141,15 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
-                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
-                  playerId,
-                  playerName,
-                  answer: String(answer), // string erwartet
-                }))}
+                playerAnswers={results.map(
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    playerId,
+                    playerName,
+                    answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points,
+                  })
+                )}
               />
               {role === "host" && (
               <ForwardButton onNext={handleNext} />
@@ -149,11 +163,15 @@ export default function InterimResultsPage() {
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
-                playerAnswers={results.map(({ playerId, playerName, answer }) => ({
-                  playerId,
-                  playerName,
-                  answer: String(answer), 
-                }))}
+                playerAnswers={results.map(
+                  ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    playerId,
+                    playerName,
+                    answer,
+                    isCorrect: isCorrect ?? false,
+                    points: points ?? 0,
+                  })
+                )}
               />
               {role === "host" && (
               <ForwardButton onNext={handleNext} />

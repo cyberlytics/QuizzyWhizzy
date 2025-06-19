@@ -22,6 +22,11 @@ export default function QuestionPage() {
   const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
 
+  type PlayerResult = {
+    name: string;
+    points: number;
+  };
+
   useEffect(() => {
     const storedPlayers = localStorage.getItem("players");
     if (storedPlayers) {
@@ -46,15 +51,23 @@ export default function QuestionPage() {
     
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
-      navigate("/lobby/interimResult", { state: { results, question } });
+      navigate("/interimResult", { state: { results, question } });
+    });
+    socket.on("finalresults", (data: { players: PlayerResult[] }) => {
+      // Spieler nach Punkten absteigend sortieren
+      const sortedResults = data.players.sort(
+        (a: PlayerResult, b: PlayerResult) => b.points - a.points
+      );
+      navigate("/resultPage", { state: { sessionId, results: sortedResults } });
     });
 
     // Cleanup, wenn Komponente entladen wird
     return () => {
       socket.off("results");
       socket.off("question");
+      socket.off("finalresults");
     };
-  }, [navigate, question]);
+  }, [navigate, question, sessionId]);
 
   return (
     <div className="App">
