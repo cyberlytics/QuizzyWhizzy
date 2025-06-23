@@ -85,7 +85,7 @@ export default function JoinGame() {
                   isInvalid={
                     !!formik.errors.gameCode && formik.touched.gameCode
                   }
-                  placeholder="Enter Game Code"
+                  placeholder="Beitrittscode"
                 />
                 <Form.Control.Feedback type="invalid">
                   {formik.errors.gameCode}
@@ -107,7 +107,7 @@ export default function JoinGame() {
                   isInvalid={
                     !!formik.errors.nickname && formik.touched.nickname
                   }
-                  placeholder="Enter Nickname"
+                  placeholder="Dein Nickname"
                 />
                 <Form.Control.Feedback type="invalid">
                   {formik.errors.nickname}

@@ -1,6 +1,9 @@
 import React from "react";
 import Button from "react-bootstrap/Button";
-import { NextButtonProps, SubmitAnswerButtonProps } from "../interfaces/IButton";
+import {
+  NextButtonProps,
+  SubmitAnswerButtonProps,
+} from "../interfaces/IButton";
 
 export function ForwardButton({ onNext }: NextButtonProps) {
   return (
@@ -12,7 +15,10 @@ export function ForwardButton({ onNext }: NextButtonProps) {
     </Button>
   );
 }
-export function SubmitAnswerButton({ answer, onSubmit }: SubmitAnswerButtonProps) {
+export function SubmitAnswerButton({
+  answer,
+  onSubmit,
+}: SubmitAnswerButtonProps) {
   const isDisabled = !answer || answer.trim() === "";
 
   return (

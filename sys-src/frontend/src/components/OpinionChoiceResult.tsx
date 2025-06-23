@@ -1,4 +1,3 @@
-import React from "react";
 import { ListGroup } from "react-bootstrap";
 import { OpinionChoiceProps } from "../interfaces/EstimationResultProps";
 import { OpinionChoiceAnswer } from "../interfaces/Answer";
@@ -30,7 +29,7 @@ export default function OpinionChoiceResult({
           className="d-flex justify-content-between align-items-center"
         >
           <span className="text-start" style={{ width: "33%" }}>
-            {entry.playerId}
+            {entry.playerName ?? "Unbekannt"}
           </span>
           <span className="text-center" style={{ width: "33%" }}>
             {entry.answer ?? "–"}
