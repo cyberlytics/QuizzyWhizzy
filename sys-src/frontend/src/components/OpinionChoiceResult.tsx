@@ -45,7 +45,7 @@ export default function OpinionChoiceResult({
 
   return (
     <div
-      className="scrollable-listgroup"
+      className="scrollable-listgroup mt-4"
       style={{ maxHeight: "50vh", overflowY: "auto" }}
     >
       <h5>{options[0]}</h5>

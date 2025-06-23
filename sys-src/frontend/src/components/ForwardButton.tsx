@@ -5,7 +5,7 @@ import { NextButtonProps, SubmitAnswerButtonProps } from "../interfaces/IButton"
 export function ForwardButton({ onNext }: NextButtonProps) {
   return (
     <Button
-      className="submit-button mb-1"
+      className="submit-button button-class mb-1"
       onClick={onNext}
     >
       ⏭️ Weiter

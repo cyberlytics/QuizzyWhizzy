@@ -4,13 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import socket from "../socket";
 import { QuestionData, getTypeString } from "../types/question";
-import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
-
-/*interface LobbyPageProps {
-  players: string[];
-  isHost: boolean;
-  onStartGame: () => void;
-}*/
+import { useLocation } from "react-router-dom";
 
 export default function LobbyPage() {
   const navigate = useNavigate();
