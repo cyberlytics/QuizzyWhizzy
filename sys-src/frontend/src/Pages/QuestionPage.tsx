@@ -5,7 +5,7 @@ import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row, Spinner } from "react-bootstrap";
 import { QuestionData, getTypeString } from "../types/question";
 import TimerBar from "../components/TimerBar";
 import socket from "../socket";
@@ -17,14 +17,19 @@ export default function QuestionPage() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
-  
+  const [isWaiting, setIsWaiting] = useState(false);
+
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
   console.log("PlayerId: " + playerId);
   // Frage von vorheriger Seite laden
-  const questionFromState = location.state?.question as QuestionData | undefined;
-  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
+  const questionFromState = location.state?.question as
+    | QuestionData
+    | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(
+    questionFromState || null
+  );
   type PlayerResult = {
     name: string;
     points: number;
@@ -55,6 +60,7 @@ export default function QuestionPage() {
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
       navigate("/lobby/interimResult", { state: { results, question } });
+      setIsWaiting(false);
     });
     socket.on("finalresults", (data: { players: PlayerResult[] }) => {
       // Spieler nach Punkten absteigend sortieren
@@ -78,6 +84,7 @@ export default function QuestionPage() {
     socket.emit("answer", {
       answer: playerAnswer,
     });
+    setIsWaiting(true);
   }
 
   return (
@@ -232,6 +239,21 @@ export default function QuestionPage() {
                   answer={userInput}
                   onSubmit={handleSocketEmit}
                 />
+              </div>
+            )}
+            {/* Spinner */}
+            {isWaiting && (
+              <div className="waiting-overlay">
+                <div className="waiting-box text-center">
+                  <Spinner
+                    style={{ width: "5rem", height: "5rem" }}
+                    animation="border"
+                    role="status"
+                    variant="info"
+                    className="mb-3"
+                  />
+                  <p className="fw-bold fs-5">Warte auf alle Antworten…</p>
+                </div>
               </div>
             )}
           </div>
