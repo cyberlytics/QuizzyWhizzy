@@ -4,12 +4,12 @@ import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import socket from "../socket";
 import { QuestionData, getTypeString } from "../types/question";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom"; //so that the state from JoinPage can be received here
 
 export default function LobbyPage() {
   const navigate = useNavigate();
   const [players, setPlayers] = useState<string[]>([]);
-  const [question, setQuestion] = useState<QuestionData | null>(null);
+  const [, setQuestion] = useState<QuestionData | null>(null);
   const location = useLocation();
   const sessionId =
     location.state?.sessionId || localStorage.getItem("sessionId");
@@ -38,7 +38,7 @@ export default function LobbyPage() {
         state: {
           sessionId,
           playerName,
-          question: mappedQuestion
+          question: mappedQuestion,
         },
       });
     });
@@ -116,6 +116,7 @@ export default function LobbyPage() {
                     },
                   });
                 }}
+                disabled={players.length < 2}
               >
                 ▶️ Spiel starten
               </Button>
