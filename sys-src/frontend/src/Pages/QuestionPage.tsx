@@ -22,13 +22,8 @@ export default function QuestionPage() {
   const sessionId = localStorage.getItem("sessionId");
   const playerId = location.state?.playerId;
   console.log("PlayerId: " + playerId);
-  // Frage von vorheriger Seite laden
-  const questionFromState = location.state?.question as
-    | QuestionData
-    | undefined;
-  const [question, setQuestion] = useState<QuestionData | null>(
-    questionFromState || null
-  );
+  const questionFromState = location.state?.question as QuestionData | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
   type PlayerResult = {
     name: string;
     points: number;

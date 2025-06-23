@@ -1,5 +1,3 @@
-// MultipleChoiceResult.tsx
-import React from "react";
 import { ListGroup } from "react-bootstrap";
 
 export interface ResultEntry {
@@ -10,9 +8,7 @@ export interface ResultEntry {
   isCorrect?: boolean;
 }
 
-interface MultipleChoiceResultProps {
-  results: ResultEntry[];
-}
+
 
 export default function MultipleChoiceResult({
   playerAnswers,
@@ -45,7 +41,7 @@ export default function MultipleChoiceResult({
 
   return (
     <div
-      className="scrollable-listgroup"
+      className="scrollable-listgroup mt-4"
       style={{ maxHeight: "50vh", overflowY: "auto" }}
     >
       <h5>✅ Richtige Antworten</h5>

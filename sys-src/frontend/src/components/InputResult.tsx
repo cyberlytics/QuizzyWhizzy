@@ -53,7 +53,7 @@ export default function InputResult({correct, playerAnswers}: FreeInputProps) {
 
   return (
     <div
-      className="scrollable-listgroup"
+      className="scrollable-listgroup mt-4"
       style={{ maxHeight: "50vh", overflowY: "auto" }}
     >
       <h5>✅ Richtige Antworten</h5>

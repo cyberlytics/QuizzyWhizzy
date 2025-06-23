@@ -1,7 +1,5 @@
-// InterimResultsPage.tsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Button from "react-bootstrap/Button";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
 import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
 import OpinionChoiceResult from "../components/OpinionChoiceResult";
@@ -64,7 +62,8 @@ export default function InterimResultsPage() {
     location.state?.playerName || localStorage.getItem("playerName");
   const { results, question } = state;
   const sessionId = localStorage.getItem("sessionId");
-  const role = localStorage.getItem("role");
+  const role = location.state?.role || localStorage.getItem("role");
+
   function handleNext() {
     requestQuestion();
     navigate("/lobby/question");
@@ -113,40 +112,40 @@ export default function InterimResultsPage() {
         <div className="app-wrapper text-center">
           {question?.Type === "multiple-choice" && (
             <>
-              <h3>Richtige Antwort:</h3>
+              <h3 className="mt-2">Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <MultipleChoiceResult playerAnswers={results} />
               {role === "host" && (
-              <ForwardButton onNext={handleNext} />
+                <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
 
           {question?.Type === "who-would-rather" && (
             <>
-              <h3>Am meisten gewählt:</h3>
+              <h3 className="mt-2">Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <WhoWouldRatherResult playerAnswers={results} />
               {role === "host" && (
               <ForwardButton onNext={handleNext} />
-              )}
+            )}
             </>
           )}
 
           {question?.Type === "opinion-choice" && (
             <>
-              <h3>Am meisten gewählt:</h3>
+              <h3 className="mt-2">Am meisten gewählt:</h3>
               <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
               <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
               {role === "host" && (
-              <ForwardButton onNext={handleNext} />
+                <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
 
           {question?.Type === "estimation" && (
             <>
-              <h3>Richtige Antwort:</h3>
+              <h3 className="mt-2">Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <EstimationResult
                 correct={Number(question["Correct Answer"])}
@@ -161,14 +160,14 @@ export default function InterimResultsPage() {
                 )}
               />
               {role === "host" && (
-              <ForwardButton onNext={handleNext} />
+                <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
 
           {question?.Type === "freetext" && (
             <>
-              <h3>Richtige Antwort:</h3>
+              <h3 className="mt-2">Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
@@ -183,14 +182,14 @@ export default function InterimResultsPage() {
                 )}
               />
               {role === "host" && (
-              <ForwardButton onNext={handleNext} />
+                <ForwardButton onNext={handleNext} />
               )}
             </>
           )}
 
           {question?.Type === "emoji-guess" && (
             <>
-              <h3>Richtige Antwort:</h3>
+              <h3 className="mt-2">Richtige Antwort:</h3>
               <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
               <InputResult
                 correct={question["Correct Answer"]}
@@ -205,7 +204,7 @@ export default function InterimResultsPage() {
                 )}
               />
               {role === "host" && (
-              <ForwardButton onNext={handleNext} />
+                <ForwardButton onNext={handleNext} />
               )}
             </>
           )}

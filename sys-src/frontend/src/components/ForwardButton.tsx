@@ -7,7 +7,10 @@ import {
 
 export function ForwardButton({ onNext }: NextButtonProps) {
   return (
-    <Button className="submit-button button-class mb-1" onClick={onNext}>
+    <Button
+      className="submit-button button-class mb-1"
+      onClick={onNext}
+    >
       ⏭️ Weiter
     </Button>
   );
