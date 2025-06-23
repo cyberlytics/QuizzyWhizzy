@@ -12,8 +12,8 @@ import { ForwardButton } from "../components/ForwardButton";
 export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [currentQuestion, setCurrentQuestion] = useState<QuestionData | null>(null);
-  
+  const [, setCurrentQuestion] = useState<QuestionData | null>(null);
+
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
       const mappedQuestion: QuestionData = {
@@ -34,7 +34,7 @@ export default function InterimResultsPage() {
         state: {
           sessionId,
           playerName,
-          question: mappedQuestion
+          question: mappedQuestion,
         },
       });
     });
@@ -68,7 +68,6 @@ export default function InterimResultsPage() {
     requestQuestion();
     navigate("/lobby/question");
   }
-
 
   function getMostVotedAnswer(
     question: QuestionData | null,
@@ -111,15 +110,14 @@ export default function InterimResultsPage() {
       <header className="App-header">
         <div className="app-wrapper text-center">
           <div className="app-wrapper-center">
-
             {question?.Type === "multiple-choice" && (
               <>
                 <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+                <h3 className="text-success fw-bold">
+                  {question["Correct Answer"]}
+                </h3>
                 <MultipleChoiceResult playerAnswers={results} />
-                {role === "host" && (
-                  <ForwardButton onNext={handleNext} />
-                )}
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
 
@@ -128,9 +126,7 @@ export default function InterimResultsPage() {
                 <h3 className="mt-2">Am meisten gewählt:</h3>
                 <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
                 <WhoWouldRatherResult playerAnswers={results} />
-                {role === "host" && (
-                <ForwardButton onNext={handleNext} />
-              )}
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
 
@@ -138,17 +134,20 @@ export default function InterimResultsPage() {
               <>
                 <h3 className="mt-2">Am meisten gewählt:</h3>
                 <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
-                <OpinionChoiceResult optionsstring={question.Options} playerAnswers={results} />
-                {role === "host" && (
-                  <ForwardButton onNext={handleNext} />
-                )}
+                <OpinionChoiceResult
+                  optionsstring={question.Options}
+                  playerAnswers={results}
+                />
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
 
             {question?.Type === "estimation" && (
               <>
                 <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+                <h3 className="text-success fw-bold">
+                  {question["Correct Answer"]}
+                </h3>
                 <EstimationResult
                   correct={Number(question["Correct Answer"])}
                   playerAnswers={results.map(
@@ -161,16 +160,16 @@ export default function InterimResultsPage() {
                     })
                   )}
                 />
-                {role === "host" && (
-                  <ForwardButton onNext={handleNext} />
-                )}
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
 
             {question?.Type === "freetext" && (
               <>
                 <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+                <h3 className="text-success fw-bold">
+                  {question["Correct Answer"]}
+                </h3>
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(
@@ -183,16 +182,16 @@ export default function InterimResultsPage() {
                     })
                   )}
                 />
-                {role === "host" && (
-                  <ForwardButton onNext={handleNext} />
-                )}
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
 
             {question?.Type === "emoji-guess" && (
               <>
                 <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">{question["Correct Answer"]}</h3>
+                <h3 className="text-success fw-bold">
+                  {question["Correct Answer"]}
+                </h3>
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(
@@ -205,9 +204,7 @@ export default function InterimResultsPage() {
                     })
                   )}
                 />
-                {role === "host" && (
-                  <ForwardButton onNext={handleNext} />
-                )}
+                {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
             )}
           </div>

@@ -631,6 +631,27 @@ h4 {
 .free-input::placeholder {
   font-size: clamp(0.9rem, 0.9vw, 1.25rem) !important;
 }
+/*---------------------- Spinner ----------------------*/
+.waiting-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Hintergrund abdunkeln */
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waiting-box {
+  background: linear-gradient(145deg, rgba(92, 23, 219, 0.64), rgba(159, 90, 255, 0.7));
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
 /*---------------------- Interim result page ----------------------*/
 .results-column {
   display: flex;
