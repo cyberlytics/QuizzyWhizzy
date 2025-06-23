@@ -2,25 +2,4 @@
 $primary: #5c17db;
 $secondary: #7842de;
 
-/*---------------------- Spinner ----------------------*/
-.waiting-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6); // Hintergrund abdunkeln
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.waiting-box {
-  background: linear-gradient(145deg, #5c17dba4, #9f5affb3);
-  padding: 2rem;
-  border-radius: 1rem;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-
 @import "../node_modules/bootstrap/scss/bootstrap";

@@ -1,7 +1,5 @@
-import React from "react";
-import logo from "../logo.svg";
 import "../App.css";
-import { Button, Container } from "react-bootstrap";
+import { Button} from "react-bootstrap";
 import "../mixins.scss";
 import { useNavigate } from "react-router-dom";
 import "bootstrap-icons/font/bootstrap-icons.css";
