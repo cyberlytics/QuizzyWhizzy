@@ -15,7 +15,7 @@ export default function WhoWouldRatherResult({
   playerAnswers,
 }: WhoWouldRatherProps) {
   return (
-    <div className="scrollable-listgroup" style={{ maxHeight: "50vh", overflowY: "auto" }}>
+    <div className="scrollable-listgroup mt-4" style={{ maxHeight: "50vh", overflowY: "auto" }}>
       <ListGroup className="custom-listgroup mb-4">
         {playerAnswers.map((entry, index) => (
           <ListGroup.Item
