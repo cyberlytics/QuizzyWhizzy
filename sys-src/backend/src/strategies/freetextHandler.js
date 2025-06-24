@@ -32,7 +32,7 @@ module.exports = {
 
         console.log("BestSimilarity: " + bestSimilarity);
 
-        const correctAnswerThreshold = 0.6;
+        const correctAnswerThreshold = 0.5;
 
         const answerScore = 100;
         let points = 0;
