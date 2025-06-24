@@ -1,4 +1,3 @@
-import React from "react";
 import { ListGroup } from "react-bootstrap";
 import { FreeInputProps } from "../interfaces/EstimationResultProps";
 import { Answer } from "../interfaces/Answer";

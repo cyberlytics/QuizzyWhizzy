@@ -1,6 +1,6 @@
 import { ListGroup } from "react-bootstrap";
 import { OpinionChoiceProps } from "../interfaces/EstimationResultProps";
-import { OpinionChoiceAnswer, Answer } from "../interfaces/Answer";
+import { Answer } from "../interfaces/Answer";
 
 
 export default function OpinionChoiceResult({optionsstring, playerAnswers}: OpinionChoiceProps) {

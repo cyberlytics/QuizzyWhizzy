@@ -1,9 +1,4 @@
 import {
-  EstimationAnswer,
-  MultipleChoiceAnswer,
-  WhoWouldRatherAnswer,
-  OpinionChoiceAnswer,
-  FreeInputAnswer,
   Answer,
 } from "./Answer";
 

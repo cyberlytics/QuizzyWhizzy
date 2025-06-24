@@ -17,7 +17,6 @@ export default function InterimResultsPage() {
   const playerName = location.state?.playerName || localStorage.getItem("playerName");
   const sessionId = localStorage.getItem("sessionId");
   const role = location.state?.role || localStorage.getItem("role");
-  console.log("locationstate",location.state?.role);
 
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
@@ -34,7 +33,6 @@ export default function InterimResultsPage() {
       };
 
       setCurrentQuestion(mappedQuestion);
-      console.log("navigate question", role);
       navigate("/lobby/question", {
         state: {
           sessionId,
@@ -43,7 +41,6 @@ export default function InterimResultsPage() {
           role,
         },
       });
-      console.log("navigate question", role);
     });
     return () => {
       socket.off("question");
