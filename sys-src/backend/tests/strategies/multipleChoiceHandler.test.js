@@ -42,4 +42,3 @@ test('test for multiple answers possibilities with more wrong answers than right
     console.log("ausgabe: ", result);
     expect(result).toEqual({ isCorrect: false, points: 0 });
 });
-// npm test -- tests/strategies/multipleChoiceHandler.test.js
