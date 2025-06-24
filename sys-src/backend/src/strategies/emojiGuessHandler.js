@@ -12,7 +12,7 @@ module.exports = {
     },
     // evaluation
     evaluate: (question, answer) => {
-        answer = answer.toLowerCase().trim()
+        answer = answer.answer.toString().toLowerCase().trim()
 
         const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase().trim()));
         const acceptedAnswers = new Set(question.acceptedAnswers.map(an => an.toLowerCase().trim()));

@@ -11,11 +11,17 @@ const testQuestion = {
 
 test('Evaluate question with the correct answer', (done) => {
 
-    const testAnswer = "Among Us";
+    const testAnswer = {
+        playerId: 'test1',
+        answer: "Among Us",
+        isCorrect: false,
+        points: 0
+    }
+
     const evaluateAnswer = emojiGuessHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
-        answer: testAnswer.toLowerCase().trim(),
+        answer: testAnswer.answer.toLowerCase().trim(),
         isCorrect: true,
         points: 100
     }
@@ -28,11 +34,17 @@ test('Evaluate question with the correct answer', (done) => {
 
 test('Evaluate question with an typo', (done) => {
 
-    const testAnswer = "Amnog Us";
+    const testAnswer = {
+        playerId: 'test1',
+        answer: "Amnog Us",
+        isCorrect: false,
+        points: 0
+    }
+
     const evaluateAnswer = emojiGuessHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
-        answer: testAnswer.toLowerCase().trim(),
+        answer: testAnswer.answer.toLowerCase().trim(),
         isCorrect: true,
         points: 100
     }
