@@ -17,6 +17,7 @@ export default function LobbyPage() {
     location.state?.playerName || localStorage.getItem("playerName");
   const playerId = location.state?.playerId || localStorage.getItem("playerId");
   const role = location.state?.role || localStorage.getItem("role");
+  console.log("locationstate",location.state?.role);
 
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
@@ -39,6 +40,7 @@ export default function LobbyPage() {
           sessionId,
           playerName,
           question: mappedQuestion,
+          role: role,
         },
       });
     });
@@ -113,6 +115,7 @@ export default function LobbyPage() {
                     state: {
                       sessionId: sessionId,
                       playerName: playerName,
+                      role: role,
                     },
                   });
                 }}

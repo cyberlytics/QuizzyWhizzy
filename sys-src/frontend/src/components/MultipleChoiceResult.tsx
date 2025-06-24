@@ -1,32 +1,22 @@
 import { ListGroup } from "react-bootstrap";
-
-export interface ResultEntry {
-  playerId: string;
-  playerName: string;
-  answer: string | number ;
-  points?: number;
-  isCorrect?: boolean;
-}
+import { Answer } from "../interfaces/Answer";
 
 
 
-export default function MultipleChoiceResult({
-  playerAnswers,
-}: {
-  playerAnswers: ResultEntry[];
-}) {
+
+export default function MultipleChoiceResult({playerAnswers}: {playerAnswers: Answer[]}) {
   const correctResults = playerAnswers.filter((r) => r.isCorrect);
   const wrongResults = playerAnswers.filter((r) => !r.isCorrect);
 
-  const renderList = (entries: ResultEntry[]) => (
+  const renderList = (entries: Answer[]) => (
     <ListGroup className="custom-listgroup mb-4">
       {entries.map((entry, index) => (
         <ListGroup.Item
-          key={index}
-          className="d-flex justify-content-between align-items-center"
+        key={index}
+        className="d-flex justify-content-between align-items-center"
         >
           <span className="text-start" style={{ width: "33%" }}>
-            {entry.playerName}
+            {entry.name ?? "Unbekannt"}
           </span>
           <span className="text-center" style={{ width: "33%" }}>
             {entry.answer}
@@ -38,7 +28,6 @@ export default function MultipleChoiceResult({
       ))}
     </ListGroup>
   );
-
   return (
     <div
       className="scrollable-listgroup mt-4"

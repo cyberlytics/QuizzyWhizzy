@@ -8,11 +8,16 @@ import InputResult from "../components/InputResult";
 import socket from "../socket";
 import { QuestionData, getTypeString } from "../types/question";
 import { ForwardButton } from "../components/ForwardButton";
+import { Answer } from "../interfaces/Answer";
 
 export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [, setCurrentQuestion] = useState<QuestionData | null>(null);
+  const playerName = location.state?.playerName || localStorage.getItem("playerName");
+  const sessionId = localStorage.getItem("sessionId");
+  const role = location.state?.role || localStorage.getItem("role");
+  console.log("locationstate",location.state?.role);
 
   useEffect(() => {
     socket.on("question", (dataFromBackend) => {
@@ -29,14 +34,16 @@ export default function InterimResultsPage() {
       };
 
       setCurrentQuestion(mappedQuestion);
-
+      console.log("navigate question", role);
       navigate("/lobby/question", {
         state: {
           sessionId,
           playerName,
           question: mappedQuestion,
+          role,
         },
       });
+      console.log("navigate question", role);
     });
     return () => {
       socket.off("question");
@@ -44,34 +51,32 @@ export default function InterimResultsPage() {
   });
   const state = location.state as
     | {
-        results: {
-          playerId: string;
-          playerName: string;
-          answer: string;
-          points: number;
-          isCorrect?: boolean;
-        }[];
+        results: Answer[];
         question: QuestionData;
+        role: string;
       }
     | undefined;
 
   if (!state) {
     return <div>Keine Daten übergeben.</div>;
   }
-  const playerName =
-    location.state?.playerName || localStorage.getItem("playerName");
-  const { results, question } = state;
-  const sessionId = localStorage.getItem("sessionId");
-  const role = location.state?.role || localStorage.getItem("role");
+  const { results, question} = state;
+  
 
   function handleNext() {
     requestQuestion();
-    navigate("/lobby/question");
+    navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+          role,
+        },
+      });
   }
 
   function getMostVotedAnswer(
     question: QuestionData | null,
-    results: { answer: string | number }[]
+    results: { answer: string | null }[]
   ): string | null {
     if (
       question?.Type === "who-would-rather" ||
@@ -151,10 +156,10 @@ export default function InterimResultsPage() {
                 <EstimationResult
                   correct={Number(question["Correct Answer"])}
                   playerAnswers={results.map(
-                    ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    ({ playerId, name, answer, isCorrect, points }) => ({
                       playerId,
-                      playerName,
-                      answer: Number(answer),
+                      name,
+                      answer: answer ?? null,
                       isCorrect: isCorrect ?? false,
                       points,
                     })
@@ -173,9 +178,9 @@ export default function InterimResultsPage() {
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(
-                    ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    ({ playerId, name, answer, isCorrect, points }) => ({
                       playerId,
-                      playerName,
+                      name,
                       answer,
                       isCorrect: isCorrect ?? false,
                       points: points,
@@ -195,9 +200,9 @@ export default function InterimResultsPage() {
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(
-                    ({ playerId, playerName, answer, isCorrect, points }) => ({
+                    ({ playerId, name, answer, isCorrect, points }) => ({
                       playerId,
-                      playerName,
+                      name,
                       answer,
                       isCorrect: isCorrect ?? false,
                       points: points ?? 0,

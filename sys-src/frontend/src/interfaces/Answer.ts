@@ -11,7 +11,14 @@ export interface MultipleChoiceAnswer {
   playerName: string;
   answer: string | null;
 }
-
+export interface Answer {
+  playerId: string;
+  answer: string | null;
+  isCorrect?: boolean;
+  points: number;
+  _id?: string;
+  name: string;
+}
 export interface WhoWouldRatherAnswer {
   playerId: string;
   playerName: string;

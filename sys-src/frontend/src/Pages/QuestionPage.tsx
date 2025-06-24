@@ -20,8 +20,8 @@ export default function QuestionPage() {
 
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
-  const playerId = location.state?.playerId;
-  console.log("PlayerId: " + playerId);
+  const role = location.state?.role || localStorage.getItem("role");
+   console.log("locationstate",location.state?.role);
   const questionFromState = location.state?.question as QuestionData | undefined;
   const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
   type PlayerResult = {
@@ -53,7 +53,7 @@ export default function QuestionPage() {
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
     socket.on("results", (results) => {
-      navigate("/lobby/interimResult", { state: { results, question } });
+      navigate("/lobby/interimResult", { state: { results, question, role } });
       setIsWaiting(false);
     });
     socket.on("finalresults", (data: { players: PlayerResult[] }) => {
@@ -62,7 +62,7 @@ export default function QuestionPage() {
         (a: PlayerResult, b: PlayerResult) => b.points - a.points
       );
       navigate("/lobby/resultPage", {
-        state: { sessionId, results: sortedResults },
+        state: { sessionId, results: sortedResults, role },
       });
     });
 
