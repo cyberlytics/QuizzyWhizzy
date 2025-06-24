@@ -5,9 +5,28 @@ class SessionService {
     constructor(data) {
         this.mongoose_session = data;
     }
+    
+    static async generate_code() {
+        const generateSixDigitCode = () => {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        };
+        
+        var code;
+        var exists = true;
+        
+        while (exists) {
+            code = generateSixDigitCode();
+            exists = await Session.exists({
+            code,
+            status: { $in: ['active', 'waiting'] }
+            });
+        }
+        
+        return code;
+    }
 
     static async createNew() {
-        const code = uuidv4();
+        const code = await this.generate_code();
         const session = new Session({
             code,
             players: [],
@@ -17,6 +36,7 @@ class SessionService {
         await session.save();
         return new SessionService(session);
     }
+
 
     static async getByCode(code) {
         const session = await Session.findOne({ code });
