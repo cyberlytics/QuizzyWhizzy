@@ -10,17 +10,11 @@ const testQuestion = {
 
 test('Evaluate question with the correct answer', (done) => {
 
-    const testAnswer = {
-        playerId: 'test1',
-        answer: "Super Mario Bros",
-        isCorrect: false,
-        points: 0
-    }
-
+    const testAnswer = "Super Mario Bros";
     const evaluateAnswer = freetextHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
-        answer: testAnswer.answer.toLowerCase().trim(),
+        answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
         points: 100
     }
@@ -33,17 +27,11 @@ test('Evaluate question with the correct answer', (done) => {
 
 test('Evaluate question with an accepted answer', (done) => {
 
-    const testAnswer = {
-        playerId: 'test2',
-        answer: "Super Mario",
-        isCorrect: false,
-        points: 0
-    }
-
+    const testAnswer = "Super Mario";
     const evaluateAnswer = freetextHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
-        answer: testAnswer.answer.toLowerCase().trim(),
+        answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
         points: 100
     }
@@ -56,17 +44,11 @@ test('Evaluate question with an accepted answer', (done) => {
 
 test('Evaluate question with an typo', (done) => {
 
-    const testAnswer = {
-        playerId: 'test1',
-        answer: "Super Maroi",
-        isCorrect: false,
-        points: 0
-    }
-
+    const testAnswer = "Super Maroi";
     const evaluateAnswer = freetextHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
-        answer: testAnswer.answer.toLowerCase().trim(),
+        answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
         points: 100
     }
