@@ -15,15 +15,24 @@ module.exports = {
         answer = answer.toLowerCase().trim()
 
         const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase().trim()));
+        const acceptedAnswers = new Set(question.acceptedAnswers.map(an => an.toLowerCase().trim()));
+        const allAcceptedAnswers = new Set(correctAnswers);
+
+        acceptedAnswers.forEach(acceptedAnswer => {
+            allAcceptedAnswers.add(acceptedAnswer);
+        })
+
         let bestSimilarity = 0;
-        for(let correctAnswerElement of correctAnswers) {
+        for(let correctAnswerElement of allAcceptedAnswers) {
             let tempSimilarity = stringSimilarity.compareTwoStrings(answer, correctAnswerElement);
             if(tempSimilarity > bestSimilarity) {
                 bestSimilarity = tempSimilarity;
             }
         }
 
-        const correctAnswerThreshold = 0.8;
+        console.log("BestSimilarity: " + bestSimilarity);
+
+        const correctAnswerThreshold = 0.6;
 
         const answerScore = 100;
         let points = 0;
