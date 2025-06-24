@@ -12,7 +12,8 @@ module.exports = {
     // evaluation
     evaluate: (question, answer) => {
         if (!Array.isArray(answer)) {
-            return { isCorrect: false, points: 0 };
+            // handling for single answer
+            answer = [answer]
         }
     
         const correctAnswers = new Set(question.correctAnswers);
@@ -23,16 +24,9 @@ module.exports = {
         const correctlyCheckedAnswers = answerArray.filter(ans => correctAnswers.has(ans));
         const correctGiven = correctlyCheckedAnswers.length;
         const incorrectGiven = answerArray.filter(ans => !correctAnswers.has(ans)).length;
-    
-        const answerScore = 100 / totalCorrect;
-    
-        const rawScore = correctGiven * answerScore;
-        const points = Math.max(0, Math.round(rawScore));
-    
         return {
-            isCorrect: correctGiven === totalCorrect && incorrectGiven === 0,
-            correctlyCheckedAnswers,
-            points
+            isCorrect: correctGiven >= 1 && incorrectGiven === 0,
+            points: Math.max(0, correctGiven - incorrectGiven)
         };
     }
 };
