@@ -8,24 +8,37 @@ module.exports = {
     needsAllAnswers: false,
     // validation
     validate: (question, answer) => {
-        return true;
+        return answer !== undefined && answer.answer !== null;
     },
     // evaluation
     evaluate: (question, answer) => {
-        answer = answer.toLowerCase().trim()
+        // ignore case, trim (remove spaces at the end)
+        answer = answer.toString().toLowerCase().trim();
 
+        // get correct and accepted answers
         const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase().trim()));
+        const acceptedAnswers = new Set(question.acceptedAnswers.map(an => an.toLowerCase().trim()));
+        const allAcceptedAnswers = new Set(correctAnswers);
+
+        acceptedAnswers.forEach(acceptedAnswer => {
+            allAcceptedAnswers.add(acceptedAnswer);
+        })
+
+        // String Similarity: an answer can even be correct with a typo
         let bestSimilarity = 0;
-        for(let correctAnswerElement of correctAnswers) {
+        for(let correctAnswerElement of allAcceptedAnswers) {
             let tempSimilarity = stringSimilarity.compareTwoStrings(answer, correctAnswerElement);
             if(tempSimilarity > bestSimilarity) {
                 bestSimilarity = tempSimilarity;
             }
         }
 
-        const correctAnswerThreshold = 0.8;
+        console.log("BestSimilarity: " + bestSimilarity);
 
-        const answerScore = 100;
+        // which similarity is needed to rate an answer as correct?
+        const correctAnswerThreshold = 0.5;
+
+        const answerScore = 100; // Points for correct answer
         let points = 0;
 
         const isCorrect = bestSimilarity >= correctAnswerThreshold;
