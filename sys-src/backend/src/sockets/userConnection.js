@@ -168,7 +168,7 @@ function userConnectionWebSocket(io) {
                 console.log(`Socket.IO: Player removed!`);
 
                 // if session map empty: remove session from map
-                if(getPlayerCount(room) == 0) {
+                if(getPlayerCount(room) === 0) {
                     removeSession(room);
                     console.log(`Socket.IO: Session removed!`);
                 }

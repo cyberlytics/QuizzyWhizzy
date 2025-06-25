@@ -8,10 +8,7 @@ module.exports = {
     needsAllAnswers: false,
     // validation
     validate: (question, answer) => {
-        if(answer !== undefined && answer.answer !== null) {
-            return true;
-        }
-        return false;
+        return answer !== undefined && answer.answer !== null;
     },
     // evaluation
     evaluate: (question, answer) => {
