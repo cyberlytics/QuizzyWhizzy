@@ -3,16 +3,12 @@
 // https://socket.io/get-started/chat
 // https://socket.io/docs/v3/rooms/
 
-
-// Libraries (Express.js and WebSocket)
-const express = require('express');
 // GameService
 const GameService = require('../services/gameService');
 const gameSvc = new GameService();
 
 const questionAmount = 25;
 
-// Maybe obsolete
 let sessions = new Map(); // saving sessions
 let playerNames = new Map(); // saving player names
 
@@ -63,8 +59,6 @@ function removePlayerFromSession(sessionId, socket) {
 
 // WebSocket
 function userConnectionWebSocket(io) {
-    
-    
 
     // on connect
     io.on('connection', (socket) => {
@@ -73,34 +67,38 @@ function userConnectionWebSocket(io) {
 
         // on join
         socket.on('join', ({sessionId, playerId, playerName}) => {
+            // add player to room and initialize meta data
             socket.join(sessionId)
             socket.playerId = playerId;
             socket.sessionId = sessionId;
             room = sessionId;
             console.log(`Socket.IO: User joined Session ` + sessionId + `!`);
 
+            // add session to map if not added yet
             if(!sessions.has(sessionId)) {
                 addSession(sessionId);
                 console.log(`Socket.IO: Session ` + sessionId + ` was added!`)
                 console.log(`Socket.IO: ` + sessions + `!`);
             }
+
+            // add player to corresponding session map and save his name
             addPlayerToSession(sessionId, playerId, socket);
             playerNames.set(socket, playerName);
             console.log(`Socket.IO: Player ` + playerId + ` was added!`)
             console.log(`Socket.IO: ` + sessions + `!`);
             console.log(`Socket.IO: Name of player is ` + playerNames.get(socket) + `!`);
 
+            // send updated player list
             let players = getPlayerList(room);
             io.to(room).emit('updatePlayerList', players);
             console.log(`Socket.IO: List updated - Room ` + room + `!`);
         });
 
         socket.on('startGame', async () => {
-            // GAME STARTS
-            // SEND FIRST QUESTION: gameService Session erstellen / startGame aufrufen. Dann getNextQuestion oder so
-            // Spieler mappen
+            // Game starts
             const sessionId = socket.sessionId;
             if (!sessionId) return;
+            // Get first question and send it to the room
             let firstQuestion = await gameSvc.startGame(sessionId);
             console.log("firstQuestion: " + Object.keys(firstQuestion));
 
@@ -109,18 +107,19 @@ function userConnectionWebSocket(io) {
 
         // players answer the question
         socket.on('answer', async (answer) => {
-            // PLAYER SENDS ANSWER TO SERVER
-            // RESPONSE: IS ANSWER CORRECT?
+            // PLayer sends answer to server
+            // Response: Is answer correct?
             const sessionId = socket.sessionId;
             const playerId = socket.playerId;
             if (!playerId) return;
             if (!sessionId) return;
             console.log("Answer sent to server!" , answer);
             let allPlayersAnswered = await gameSvc.receiveAnswer(sessionId, playerId, answer.answer);
-            // wenn true: getResults aufrufen
+            // if true: getResults
             if(allPlayersAnswered) {
                 let results;
                 let levelCount = await gameSvc.getLevelCount(sessionId);
+                // when last question: sending final game results
                 if(levelCount % questionAmount === 0) {
                     results = await gameSvc.getGameResults(sessionId);
                     io.to(sessionId).emit('finalResults', results);
@@ -133,7 +132,6 @@ function userConnectionWebSocket(io) {
 
         // sends next question to players
         socket.on('nextQuestion', async () => {
-            // Check allPlayersAnswered erstmal weggelassen, wird ja schon bei answer ueberprueft?
             const sessionId = socket.sessionId;
             if (!sessionId) return;
 
@@ -162,13 +160,14 @@ function userConnectionWebSocket(io) {
             console.log(`User disconnecting...`);
 
             if(room && sessions.has(room)) {
+                // remove player from session map
                 removePlayerFromSession(room, socket);
                 let players = getPlayerList(room);
                 io.to(room).emit('updatePlayerList', players);
                 playerNames.delete(socket);
                 console.log(`Socket.IO: Player removed!`);
 
-                // maybe obsolete
+                // if session map empty: remove session from map
                 if(getPlayerCount(room) == 0) {
                     removeSession(room);
                     console.log(`Socket.IO: Session removed!`);

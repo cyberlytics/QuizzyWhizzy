@@ -27,12 +27,13 @@ module.exports = {
         let maxDist = 0;
 
         for (const pa of playerAnswers) {
+            // Leere / nicht abgegebene Antworten nicht zaehlen
             if(pa.answer === "") {
                 continue;
             }
             const dist = Math.abs(Number(pa.answer) - Number(question.correctAnswers));
             distMap.set(pa, dist);
-            // groesste Abweichung erfassen, damit diese am wenigsten Punkte bekommt
+            // groesste Abweichung erfassen, damit diese keine Punkte bekommt
             if(dist > maxDist) {
                 maxDist = dist;
                 console.log("maxDist", maxDist);
@@ -43,11 +44,12 @@ module.exports = {
         for (const pa of playerAnswers) {
             let points;
             if(maxDist === 0 && pa.answer !== "") {
-                points = answerScore; // wenn alle richtig: jeder kriegt volle Punktzahl
+                points = answerScore; // wenn alle richtig: jeder (der geantwortet hat) kriegt volle Punktzahl
             } else {
                 if(pa.answer === "") {
-                    points = 0;
+                    points = 0; // keine Punkte fuer leere Antworten
                 } else {
+                    // Punkteberechnung
                     const dist = distMap.get(pa);
                     const playerPointRatio = 1 - (dist / maxDist);
                     points = Math.round(playerPointRatio * answerScore);
