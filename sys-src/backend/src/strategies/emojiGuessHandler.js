@@ -1,0 +1,43 @@
+// handling for emoji-guess questions
+// source: https://www.npmjs.com/package/string-similarity
+
+const stringSimilarity = require('string-similarity');
+
+module.exports = {
+    type: 'emoji-guess',
+    needsAllAnswers: false,
+    // validation
+    validate: (question, answer) => {
+        return true;
+    },
+    // evaluation
+    evaluate: (question, answer) => {
+        answer = answer.toLowerCase().trim()
+
+        const correctAnswers = new Set(question.correctAnswers.map(an => an.toLowerCase().trim()));
+        let bestSimilarity = 0;
+        for(let correctAnswerElement of correctAnswers) {
+            let tempSimilarity = stringSimilarity.compareTwoStrings(answer, correctAnswerElement);
+            if(tempSimilarity > bestSimilarity) {
+                bestSimilarity = tempSimilarity;
+            }
+        }
+
+        const correctAnswerThreshold = 0.8;
+
+        const answerScore = 100;
+        let points = 0;
+
+        const isCorrect = bestSimilarity >= correctAnswerThreshold;
+
+        if(isCorrect) {
+            points = answerScore;
+        }
+
+        return {
+            isCorrect: isCorrect,
+            answer,
+            points
+        };
+    }
+};

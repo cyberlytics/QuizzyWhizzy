@@ -1,12 +1,14 @@
-import type { Config } from 'jest';
+import type { JestConfigWithTsJest } from 'ts-jest';
 
-const config: Config = {
+const config: JestConfigWithTsJest = {
   preset: 'ts-jest',
   testEnvironment: 'jsdom',
   moduleNameMapper: {
     '\\.(css|scss|sass)$': 'identity-obj-proxy',
   },
-  setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
+  //setupFiles: ['<rootDir>/test/setupFiles.js'],
+  setupFilesAfterEnv: ['<rootDir>/tests/setupTests.ts'],
+  
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',
   },

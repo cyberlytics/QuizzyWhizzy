@@ -1,44 +1,89 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import { useFormik } from "formik";
-import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
-import { Col, Container, Row } from "react-bootstrap";
-import Papa from "papaparse";
-import { QuestionData } from "../types/question";
+import { Col, Row, Spinner } from "react-bootstrap";
+import { QuestionData, getTypeString } from "../types/question";
 import TimerBar from "../components/TimerBar";
+import socket from "../socket";
+import { useLocation } from "react-router-dom";
+import { SubmitAnswerButton } from "../components/ForwardButton";
 
 export default function QuestionPage() {
   const navigate = useNavigate();
-  const [question, setQuestion] = useState<QuestionData | null>(null); //save random question for testing
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [userInput, setUserInput] = useState("");
+  const [players, setPlayers] = useState<string[]>([]);
+  const [isWaiting, setIsWaiting] = useState(false);
 
-  const players = ["Anna", "Peter", "Lisa", "Jonas", "Lena", "Tim", "Annalena"];
+  const location = useLocation();
+  const sessionId = localStorage.getItem("sessionId");
+  const role = location.state?.role || localStorage.getItem("role");
+  const questionFromState = location.state?.question as QuestionData | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
+  type PlayerResult = {
+    name: string;
+    points: number;
+  };
 
-  //randomize questions for testing
   useEffect(() => {
-    fetch("/data/questions.csv")
-      .then((response) => response.text())
-      .then((csvText) => {
-        const parsed = Papa.parse<QuestionData>(csvText, {
-          header: true,
-          skipEmptyLines: true,
-        });
-        const questions = parsed.data;
-        const randomIndex = Math.floor(Math.random() * questions.length);
-        setQuestion(questions[randomIndex]);
+    const storedPlayers = localStorage.getItem("players");
+    if (storedPlayers) {
+      setPlayers(JSON.parse(storedPlayers));
+    }
+    if (!question) {
+      socket.on("question", (dataFromBackend) => {
+        const mappedQuestion: QuestionData = {
+          ID: dataFromBackend._id,
+          Question: dataFromBackend.questionText,
+          Type: dataFromBackend.type,
+          TypeString: getTypeString(dataFromBackend.type),
+          Options:
+            dataFromBackend.options
+              ?.map((opt: { text: any }) => opt.text)
+              .join(";") || "",
+          "Correct Answer": dataFromBackend.correctAnswers?.[0] || "",
+        };
+        setQuestion(mappedQuestion);
       });
-  }, []);
+    }
+
+    // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
+    socket.on("results", (results) => {
+      navigate("/lobby/interimResult", { state: { results, question, role } });
+      setIsWaiting(false);
+    });
+    socket.on("finalresults", (data: { players: PlayerResult[] }) => {
+      // Spieler nach Punkten absteigend sortieren
+      const sortedResults = data.players.sort(
+        (a: PlayerResult, b: PlayerResult) => b.points - a.points
+      );
+      navigate("/lobby/resultPage", {
+        state: { sessionId, results: sortedResults, role },
+      });
+    });
+
+    // Cleanup, wenn Komponente entladen wird
+    return () => {
+      socket.off("results");
+      socket.off("question");
+      socket.off("finalresults");
+    };
+  }, [navigate, question, sessionId]);
+
+  function handleSocketEmit(playerAnswer: string | null) {
+    socket.emit("answer", {
+      answer: playerAnswer,
+    });
+    setIsWaiting(true);
+  }
 
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-header">
             <div className="question-block">
               <Row className="custom-grid-row align-items-center align-items-stretch w-100">
@@ -57,7 +102,9 @@ export default function QuestionPage() {
           <TimerBar
             duration={15}
             onComplete={() => {
-              console.log("move forward to next question");
+              socket.emit("answer", {
+                answer: selectedOption || userInput,
+              });
             }}
           />
           <div className="app-wrapper-center">
@@ -81,18 +128,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
 
@@ -113,18 +152,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* Opinion Choice */}
@@ -147,18 +178,10 @@ export default function QuestionPage() {
                     );
                   })}
                 </div>
-
-                <Button
-                  className="button-class submit-button"
-                  disabled={!selectedOption}
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${selectedOption}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={selectedOption}
+                  onSubmit={handleSocketEmit}
+                />
               </>
             )}
             {/* estimation */}
@@ -166,62 +189,33 @@ export default function QuestionPage() {
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="estimation-input w-50 mb-4 d-block mx-auto text-center"
+                  className="input-field estimation-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
                   inputMode="decimal" //only allow numbers , .
                   value={userInput}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
 
             {/* free-input */}
-            {question?.Type === "free-input" && (
+            {question?.Type === "freetext" && (
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  className="input-field free-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Antwort"
                   value={userInput}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
               </div>
             )}
             {/* emoji-guess */}
@@ -229,30 +223,30 @@ export default function QuestionPage() {
               <div className="estimation-wrapper">
                 <Form.Control
                   type="text"
-                  className="free-input w-100 mb-4 d-block mx-auto text-center"
+                  className="input-field free-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Antwort"
                   value={userInput}
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
                   onChange={(e) => setUserInput(e.target.value)}
                 />
-
-                <Button
-                  className="submit-button button-class mt-4"
-                  disabled={!userInput}
-                  onClick={() => {
-                    navigate("/interimResult");
-                    const confirmed = window.confirm(
-                      `Antwort "${userInput}" absenden`
-                    );
-                  }}
-                >
-                  ✅ Absenden
-                </Button>
+                <SubmitAnswerButton
+                  answer={userInput}
+                  onSubmit={handleSocketEmit}
+                />
+              </div>
+            )}
+            {/* Spinner */}
+            {isWaiting && (
+              <div className="waiting-overlay">
+                <div className="waiting-box text-center">
+                  <Spinner
+                    style={{ width: "5rem", height: "5rem" }}
+                    animation="border"
+                    role="status"
+                    variant="info"
+                    className="mb-3"
+                  />
+                  <p className="fw-bold fs-5">Warte auf alle Antworten…</p>
+                </div>
               </div>
             )}
           </div>

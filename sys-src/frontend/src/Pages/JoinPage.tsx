@@ -1,9 +1,7 @@
-import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
@@ -15,26 +13,52 @@ export default function JoinGame() {
       gameCode: "",
       nickname: "",
     },
-    onSubmit: (values) => {
-      alert(
-        `Joining game with code: ${values.gameCode} and nickname: ${values.nickname}`
-      );
+    onSubmit: async (values) => {
+      try {
+        const response = await fetch("http://localhost:5000/session/join", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            sessionId: values.gameCode,
+            name: values.nickname,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Beitritt zur Session fehlgeschlagen");
+        }
+
+        const data = await response.json();
+
+        localStorage.setItem("sessionId", data.sessionId);
+        localStorage.setItem("playerId", data.playerId);
+        localStorage.setItem("playerName", data.playerName);
+        localStorage.setItem("role", data.role);
+
+        navigate("/lobby", {
+          state: {
+            sessionId: data.sessionId,
+            playerId: data.playerId,
+            playerName: data.playerName,
+            role: data.role,
+          },
+        });
+      } catch (error) {
+        console.error("Fehler beim Beitreten:", error);
+        alert("Beitritt nicht möglich. Bitte überprüfe den Code.");
+      }
     },
   });
 
   return (
     <div className="App">
       <header className="App-header">
-        <div className="app-wrapper mb-5 text-center">
+        <div className="app-wrapper text-center">
           <div className="app-wrapper-header">
             <Button
               className="button-class rounded-circle d-flex align-items-center justify-content-center"
-              style={{
-                width: "60px",
-                height: "60px",
-                WebkitTextStroke: "1px white",
-                fontSize: "2rem",
-              }}
               variant="primary"
               size="lg"
               onClick={() => navigate("/")}
@@ -48,25 +72,20 @@ export default function JoinGame() {
               <div>
                 <Form.Label htmlFor="gameCode"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="gameCode"
                   name="gameCode"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                    gap: "0.5rem",
-                  }}
                   value={formik.values.gameCode}
-                  onChange={(e) => {formik.setFieldValue("gameCode", e.target.value);}}
+                  onChange={(e) => {
+                      formik.setFieldValue("gameCode", e.target.value);
+                    }}
                   onBlur={formik.handleBlur}
                   isInvalid={
                     !!formik.errors.gameCode && formik.touched.gameCode
                   }
-                  placeholder="Enter Game Code"
+                  placeholder="Beitrittscode"
                 />
                 <Form.Control.Feedback type="invalid">
                   {formik.errors.gameCode}
@@ -76,24 +95,19 @@ export default function JoinGame() {
               <div>
                 <Form.Label htmlFor="nickname"></Form.Label>
                 <Form.Control
-                  className="nickname-input"
+                  className="input-field autofill-input"
                   type="text"
                   id="nickname"
                   name="nickname"
                   size="lg"
-                  style={{
-                    paddingTop: "1.2rem",
-                    paddingBottom: "1.2rem",
-                    fontSize: "20px",
-                    fontWeight: "600",
-                  }}
+                  
                   value={formik.values.nickname}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   isInvalid={
                     !!formik.errors.nickname && formik.touched.nickname
                   }
-                  placeholder="Enter Nickname"
+                  placeholder="Dein Nickname"
                 />
                 <Form.Control.Feedback type="invalid">
                   {formik.errors.nickname}
@@ -105,8 +119,8 @@ export default function JoinGame() {
                 className="button-class btn btn-primary w-100 fw-semibold mt-4"
                 size="lg"
                 style={{
-                  paddingTop: "1.2rem",
-                  paddingBottom: "1.2rem",
+                  paddingTop: "1vw",
+                  paddingBottom: "1vw",
                 }}
                 disabled={
                   !formik.values.nickname.trim() ||
