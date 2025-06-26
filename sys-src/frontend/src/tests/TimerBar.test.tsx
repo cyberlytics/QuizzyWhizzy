@@ -1,6 +1,6 @@
 import React from "react";
 import { render, waitFor, act } from "@testing-library/react";
-import TimerBar from "../src/components/TimerBar";
+import TimerBar from "../components/TimerBar";
 import "@testing-library/jest-dom";
 
 jest.useFakeTimers();
@@ -19,12 +19,11 @@ describe("TimerBar", () => {
     expect(progressBar).toHaveStyle("width: 100%");
 
     act(() => {
-        jest.advanceTimersByTime(1000); // 1 Sekunde vorwärts
+        jest.advanceTimersByTime(1000);
     });
 
     
 
-    // Nach 1s sollten 90% übrig sein (9/10)
     expect(progressBar).toHaveStyle("width: 90%");
     act(() => {
         jest.advanceTimersByTime(9000);

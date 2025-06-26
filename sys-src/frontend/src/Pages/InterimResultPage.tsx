@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import MultipleChoiceResult from "../components/MultipleChoiceResult";
 import WhoWouldRatherResult from "../components/WhoWouldRatherResult";
 import OpinionChoiceResult from "../components/OpinionChoiceResult";
