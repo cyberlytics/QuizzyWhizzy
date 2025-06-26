@@ -5,7 +5,7 @@ class SessionService {
     constructor(data) {
         this.mongoose_session = data;
     }
-    
+    // generate a new session code that is not yet used by an active session
     static async generate_code() {
         const generateSixDigitCode = () => {
             return Math.floor(100000 + Math.random() * 900000).toString();
@@ -25,6 +25,7 @@ class SessionService {
         return code;
     }
 
+    // create new session object
     static async createNew() {
         const code = await this.generate_code();
         console.log("New code generated: ", code);
@@ -38,7 +39,7 @@ class SessionService {
         return new SessionService(session);
     }
 
-
+    // load session by code
     static async getByCode(code) {
         const session = await Session.findOne({ code });
         if (!session) {
@@ -46,7 +47,8 @@ class SessionService {
         }
         return new SessionService(session);
     }
-
+    
+    // join new player to session and create new id
     async join(playerName, playerStatus = 'player') {
         const VALID_STATES = Session.schema.path('players.status').enumValues;
         if (!VALID_STATES.includes(playerStatus)){
@@ -68,7 +70,8 @@ class SessionService {
         await this.save();
         return {"sessionId": this.mongoose_session.code, "playerId": playerId, "playerName": playerName, role: playerStatus};
     }
-
+    
+    // change state of session
     async updateState(state) {
         if (this.mongoose_session.players.length === 0 && state == 'active') {
             throw new Error('Empty session cannot be started')
@@ -88,48 +91,46 @@ class SessionService {
         this.mongoose_session.status = state;
     }
 
-    get status() {
-        return this.mongoose_session.status;
-    }
-
+    
     async addQuestionToHistory(questionId) {
         this.mongoose_session.askedQuestions.push({ questionId, answers: [] });
-
+        
         await this.save();
         return true;
     }
-
+    
+    // add answer of player to question
     async addAnswerToQuestion(playerId, answer) {
         const questionIndex = this.mongoose_session.askedQuestions.length - 1;
-    const lastQuestion = this.mongoose_session.askedQuestions[questionIndex];
-
-    const alreadyAnswered = lastQuestion.answers.some(a => a.playerId === playerId);
-    if (alreadyAnswered) {
-        console.log(`Player ${playerId} has already answered.`);
-        return false;
-    }
+        const lastQuestion = this.mongoose_session.askedQuestions[questionIndex];
+        
+        const alreadyAnswered = lastQuestion.answers.some(a => a.playerId === playerId);
+        if (alreadyAnswered) {
+            console.log(`Player ${playerId} has already answered.`);
+            return false;
+        }
         console.log("Adding answer:", { playerId, answer });
         await Session.findByIdAndUpdate(this.mongoose_session._id, {
-        $push: {
-            [`askedQuestions.${questionIndex}.answers`]: {
-            playerId,
-            answer,
-            isCorrect: false,
-            points: 0
+            $push: {
+                [`askedQuestions.${questionIndex}.answers`]: {
+                    playerId,
+                    answer,
+                    isCorrect: false,
+                    points: 0
+                }
             }
-        }
         });
         this.mongoose_session = await Session.findById(this.mongoose_session._id);
         return true;
     }
-
+    
     static async deleteFinishedSessions() {
         const thirtyMinutes = new Date(Date.now() - 30 * 60 * 1000);
         const result = await Session.deleteMany({
             status: 'ended',
             updatedAt: { $lt: thirtyMinutes }
         });
-    
+        
         return result.deletedCount;
     }
 
@@ -142,15 +143,12 @@ class SessionService {
         const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
         
         const player = this.mongoose_session.players.find(p => p.playerId === playerId);
-
+        
         if (!playerAnswer) {
-            console.error("ERROR: Answer from player not found. playerId:", playerId);
-            console.error("ERROR: Answer from player not found.");
             throw new Error('Answer from player not found.');
         }
-
+        
         if (!player) {
-            console.error("ERROR: Player not found in session.");
             throw new Error('Player not found.');
         }
 
@@ -161,20 +159,21 @@ class SessionService {
         
         await this.save()
     }
-
+    
+    // extract answers of active question
     async get_answers() {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
         const answers = lastAsked.answers.map(a => a.toObject());
-    
+        
         const playerMap = new Map(
             this.mongoose_session.players.map(p => [p.playerId, p.name])
         );
-    
+        
         const answersWithPlayername = answers.map(a => ({
             ...a,
             name: playerMap.get(a.playerId)
         }));
-    
+        
         console.log("answer:" + JSON.stringify(answersWithPlayername, null, 2));
         return answersWithPlayername;
     }
@@ -192,9 +191,13 @@ class SessionService {
     get length() {
         return this.mongoose_session.askedQuestions.length;
     }
-
+    
     async save() {
         await this.mongoose_session.save();
+    }
+    
+    get status() {
+        return this.mongoose_session.status;
     }
 
     async delete() {
@@ -221,10 +224,12 @@ class SessionService {
         return this.mongoose_session.askedQuestions;
     }
 
+    // check if all players have answered
     get allAnswered() {
         return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1]?.answers.length === this.mongoose_session.players.length;
     }
 
+    // get the active question
     get activeQuestion() {
         return this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
     }

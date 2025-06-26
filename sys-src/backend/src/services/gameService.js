@@ -10,6 +10,7 @@ class GameService {
             throw new Error("Session Id is required")
         }
     }
+    // set session to active and return first question
     async startGame(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
@@ -23,17 +24,16 @@ class GameService {
         console.log("Question: "+Object.keys(question));
         return question;
     }
-
+    // get next question for session
     async getNextQuestion(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         const question = await QuestionService.getNextQuestion(session.askedQuestions);
         await session.addQuestionToHistory(question._id);
-        console.log("Question: "+Object.keys(question));
         return question;
     }
 
-
+    // handle incoming answers
     async receiveAnswer(sessionId, playerId, answer) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
@@ -45,7 +45,7 @@ class GameService {
             throw new Error(`Invalid answer returned`);
         }*/
         await session.addAnswerToQuestion(playerId, answer);
-        
+        // handling for questions where all answers are required for comparative evaluation
         if (question.strategy.needsAllAnswers) {
             if (session.allAnswered) {
                 var answers = await session.get_answers();
@@ -54,6 +54,7 @@ class GameService {
                     await session.updatePoints(result.playerId, result.points, result.isCorrect);
                 }
             }
+        // handling for questions that can be evaluated seperately
         } else {
             const evaluation = await question.evaluateAnswer(answer);
             console.log("Evaluation: ", evaluation);
@@ -63,12 +64,14 @@ class GameService {
         else return false;
     }
 
+    // check in the session object if all answers were received
     async allPlayersAnswered(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         return session.allAnswered;
     }
 
+    // get results of last question
     async getResults(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
@@ -84,18 +87,21 @@ class GameService {
         return session;
     }
 
+    // delete game from database
     async deleteGame(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         await session.delete();
     }
 
+    // get number of iteration the game is currently in
     async getLevelCount(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         return session.length;
     }
-
+    
+    // get the results for each player
     async getGameResults(sessionId) {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);

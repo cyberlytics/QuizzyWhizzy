@@ -8,11 +8,11 @@ const opinionChoice = require('../strategies/opinionChoiceHandler');
 const emojiGuess = require('../strategies/emojiGuessHandler');
 
 
-
+// available strategys (must match available question types to properly function)
 const strategies = [multipleChoice, freetext, estimation, whoWouldRather, opinionChoice, emojiGuess];
 
 class QuestionService {
-
+    // set the appropriate strategy
     constructor(data){
         this.mongoose_question = data;
         this.strategy = strategies.find(s => s.type === data.type);
@@ -21,6 +21,7 @@ class QuestionService {
         }
     }
 
+    // load question
     static async getQuestionById(questionId) {
         if (!questionId) {
             throw new Error('Question Id is required');
@@ -32,6 +33,7 @@ class QuestionService {
         return new QuestionService(question);
     }
 
+    // get next question for session depending on what questions have been asked
     static async getNextQuestion(askedQuestions) {
         const usedQuestionIds = Array.isArray(askedQuestions) ? askedQuestions.map(q => q.questionId) : [];
 
@@ -41,9 +43,14 @@ class QuestionService {
         ]);
 
         if (!nextQuestion) {
-            throw new Error('No question found');
+            const [nextQuestion] = await Question.aggregate([
+                { $sample: { size: 1 } }
+            ]);
+        
+            if (!nextQuestion) {
+                throw new Error('No fallback question found');
+            }
         }
-
         return nextQuestion;
     }
 
@@ -59,7 +66,8 @@ class QuestionService {
     async validateAnswer(answer) {
         return this.strategy.validate(this.mongoose_question, answer);
     }
-
+    
+    // evaluate answer using the appropriate strategy
     async evaluateAnswer(answer) {
         console.log("answer put into function:" + JSON.stringify(answer, null, 2));
         return this.strategy.evaluate(this.mongoose_question, answer);
