@@ -17,10 +17,10 @@ module.exports = {
     
         const ret = [];
     
-        for (const eval of answers) {
-            const factor = counts[eval.answer.toString()];
+        for (const evaluation of answers) {
+            const factor = counts[evaluation.answer.toString()];
             const points = factor > 1 ? factor - 1 : 0;
-            ret.push({ playerId: eval.playerId, points });
+            ret.push({ playerId: evaluation.playerId, points });
         }
         console.log("ret: "+ret);
         return ret;

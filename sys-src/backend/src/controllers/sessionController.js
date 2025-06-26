@@ -4,6 +4,7 @@ exports.createSession = async (request, response) => {
     try {
         const { name } = request.body;
         const session = await SessionService.createNew();
+        console.log("Created new session!")
         const playerData = await session.join(name, 'host');
         await session.save();
         response.json(playerData);
