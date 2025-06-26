@@ -49,8 +49,7 @@ export default function LobbyPage() {
   });
 
   useEffect(() => {
-    socket.emit("join", { sessionId, playerId, playerName });
-
+    console.log("sessionid:", sessionId);
     socket.on("updatePlayerList", (players: string[]) => {
       setPlayers(players);
       localStorage.setItem("players", JSON.stringify(players));

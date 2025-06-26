@@ -101,6 +101,19 @@ class GameService {
         const session = await SessionService.getByCode(sessionId);
         return session.players;
     }
+
+
+    async getPlayerNames(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.player_names;
+    }
+
+    async removePlayer(sessionId, playerId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        session.removePlayer(playerId);
+    }
 }
 
 module.exports = GameService;
