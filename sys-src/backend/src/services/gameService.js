@@ -50,16 +50,15 @@ class GameService {
             if (session.allAnswered) {
                 var answers = await session.get_answers();
                 const evaluation = await question.evaluateAnswer(answers);
-                console.log('evaluation:' + Object.keys(evaluation));
                 for (const result of evaluation) {
                     await session.updatePoints(result.playerId, result.points);
                 }
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
+            console.log("Evaluation: ", evaluation);
             await session.updatePoints(playerId, evaluation.points);
         }
-        console.log("All answered is " + session.allAnswered);
         if (session.allAnswered) return true;
         else return false;
     }

@@ -55,21 +55,27 @@ export default function QuestionPage() {
       navigate("/lobby/interimResult", { state: { results, question, role } });
       setIsWaiting(false);
     });
-    socket.on("finalresults", (data: { players: PlayerResult[] }) => {
-      // Spieler nach Punkten absteigend sortieren
-      const sortedResults = data.players.sort(
-        (a: PlayerResult, b: PlayerResult) => b.points - a.points
-      );
-      navigate("/lobby/resultPage", {
+    socket.on("finalResults", (data: any[]) => {
+      console.log("Data: ", data);
+    
+      const players: PlayerResult[] = data.map(p => ({
+        name: p.name,
+        points: p.points,
+      }));
+    
+      const sortedResults = players.sort((a, b) => b.points - a.points);
+    
+      navigate("/lobby/result", {
         state: { sessionId, results: sortedResults, role },
       });
     });
+    
 
     // Cleanup, wenn Komponente entladen wird
     return () => {
       socket.off("results");
       socket.off("question");
-      socket.off("finalresults");
+      socket.off("finalResults");
     };
   }, [navigate, question, sessionId]);
 
