@@ -11,6 +11,7 @@ export default function ResultPage() {
   const location = useLocation();
   const sessionId = location.state?.sessionId;
   const results = location.state?.results;
+  const role = location.state?.role;
 
   type PlayerResult = {
     name: string;
@@ -42,25 +43,29 @@ export default function ResultPage() {
                 </ListGroup>
               </div>
             </div>
-            <Button
-              className="submit-button button-class mt-4"
-              onClick={() => {
-                navigate("/lobby/question");
-              }}
-            >
-              ⏭️ Noch eine Runde
-            </Button>
-            <Button
-              className="end-button button-class"
-              onClick={() => {
-                if (sessionId) {
-                  socket.emit("deleteGame", { sessionId });
-                }
-                navigate("/");
-              }}
-            >
-              🛑 Spiel beenden
-            </Button>
+            {role === "host" && (
+              <>
+                <Button
+                  className="submit-button button-class mt-4"
+                  onClick={() => {
+                    navigate("/lobby/question");
+                  }}
+                >
+                  ⏭️ Noch eine Runde
+                </Button>
+                <Button
+                  className="end-button button-class"
+                  onClick={() => {
+                    if (sessionId) {
+                      socket.emit("deleteGame", { sessionId });
+                    }
+                    navigate("/");
+                  }}
+                >
+                  🛑 Spiel beenden
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </header>

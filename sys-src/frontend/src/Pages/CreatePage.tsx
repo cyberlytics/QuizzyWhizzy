@@ -26,12 +26,11 @@ export default function CreateGame() {
         const data = await response.json();
 
         if (response.ok) {
-
           localStorage.setItem("sessionId", data.sessionId);
           localStorage.setItem("playerId", data.playerId);
           localStorage.setItem("playerName", data.playerName);
           localStorage.setItem("role", data.role);
-
+          console.log("role", data.role);
 
           navigate("/lobby", {
             state: {
@@ -89,7 +88,6 @@ export default function CreateGame() {
                   type="submit"
                   size="lg"
                   className="button-class btn btn-primary w-100 fw-semibold my-2"
-                  
                   disabled={!formik.values.nickname.trim()}
                   onClick={() => navigate("/lobby")}
                 >
