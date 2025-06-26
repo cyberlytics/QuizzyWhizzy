@@ -29,7 +29,7 @@ describe("EstimationResult Component", () => {
 
   const correctAnswer = 15;
 
-  test("renders heading and list entries correct", () => {
+  test("render heading and list entries correct", () => {
     const props: EstimationResultProps = {
       playerAnswers: mockAnswers,
       correct: correctAnswer,
@@ -40,7 +40,7 @@ describe("EstimationResult Component", () => {
     expect(screen.getByText("Spielerantworten")).toBeInTheDocument();
 
     mockAnswers.forEach(({ name, answer, isCorrect, points }) => {
-      const row = screen.getAllByText(name).find((el) => el.tagName.toLowerCase() === "span")?.closest(".list-group-item");
+      const row = screen.getAllByText(name).find((e) => e.tagName.toLowerCase() === "span")?.closest(".list-group-item");
       expect(row).toBeTruthy();
       const utils = within(row as HTMLElement);
 

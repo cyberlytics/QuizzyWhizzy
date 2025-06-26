@@ -13,7 +13,7 @@ describe("CreatePage Component", () => {
     localStorage.clear();
   });
 
-  test("renders input and disabled submit button initially", () => {
+  test("render input and disabled submit button", () => {
     render(<CreatePage />);
 
     const input = screen.getByPlaceholderText(/dein nickname/i);
@@ -23,7 +23,7 @@ describe("CreatePage Component", () => {
     expect(button).toBeDisabled();
   });
 
-  test("enables submit button when nickname is entered", async() => {
+  test("enable submit button when nickname is entered", async() => {
     render(<CreatePage />);
 
     const input = screen.getByPlaceholderText(/dein nickname/i);

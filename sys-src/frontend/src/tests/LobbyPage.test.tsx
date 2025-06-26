@@ -20,7 +20,7 @@ describe("LobbyPage Component", () => {
     localStorage.clear();
   });
 
-  test("renders LobbyPage with sessionId", () => {
+  test("render LobbyPage with sessionId", () => {
     render(<LobbyPage />);
     expect(screen.getByText(/lobby/i)).toBeInTheDocument();
     expect(screen.getByDisplayValue("session123")).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("LobbyPage Component", () => {
     expect(mockNavigate).toHaveBeenCalledWith("/");
   });
 
-  test("renders start game button", () => {
+  test("render start game button", () => {
     render(<LobbyPage />);
     const startButton = screen.getByRole("button", { name: /spiel starten/i });
     expect(startButton).toBeInTheDocument();

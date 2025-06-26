@@ -1,4 +1,3 @@
-import React from "react";
 import { render, waitFor, act } from "@testing-library/react";
 import TimerBar from "../components/TimerBar";
 import "@testing-library/jest-dom";
@@ -42,7 +41,7 @@ describe("TimerBar", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  test("clears timer on unmount", () => {
+  test("clear timer", () => {
     const { unmount } = render(<TimerBar duration={15} />);
     unmount();
 

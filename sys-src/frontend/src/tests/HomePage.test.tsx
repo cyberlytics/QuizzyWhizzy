@@ -12,14 +12,22 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import HomePage from "../Pages/HomePage";
 
-
+beforeAll(() => {
+  jest.spyOn(console, "warn").mockImplementation((msg, ...args) => {
+    if (
+      typeof msg === "string" &&
+      msg.includes("React Router Future Flag Warning")
+    ) return;
+    console.warn(msg, ...args);
+  });
+});
 
 afterAll(() => {
   jest.restoreAllMocks();
 });
 
 describe("HomePage Component", () => {
-  test("renders title and buttons correctly", () => {
+  test("render title and buttons correct", () => {
     render(
       <BrowserRouter>
         <HomePage />
@@ -31,7 +39,7 @@ describe("HomePage Component", () => {
     expect(screen.getByRole("button", { name: /spiel beitreten/i })).toBeInTheDocument();
   });
 
-  test("navigates to CreatePage on Spiel erstellen click", () => {
+  test("navigate to CreatePage on Spiel erstellen click", () => {
     render(
       <BrowserRouter>
         <HomePage />
@@ -45,7 +53,7 @@ describe("HomePage Component", () => {
     expect(mockNavigate).toHaveBeenCalledWith("/create");
   });
 
-  test("navigates to JoinPage on Spiel beitreten click", () => {
+  test("navigate to JoinPage on Spiel beitreten click", () => {
     render(
       <BrowserRouter>
         <HomePage />

@@ -39,7 +39,7 @@ describe("JoinGame Component", () => {
     expect(button).toBeEnabled();
   });
 
-  test("navigates to lobby after successful form submission", async () => {
+  test("navigate to lobby after successful form submission", async () => {
     global.fetch = jest.fn(() =>
       Promise.resolve({
         ok: true,
