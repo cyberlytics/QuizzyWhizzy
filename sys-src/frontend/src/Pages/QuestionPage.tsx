@@ -21,8 +21,12 @@ export default function QuestionPage() {
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
   const role = location.state?.role || localStorage.getItem("role");
-  const questionFromState = location.state?.question as QuestionData | undefined;
-  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
+  const questionFromState = location.state?.question as
+    | QuestionData
+    | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(
+    questionFromState || null
+  );
   type PlayerResult = {
     name: string;
     points: number;
@@ -57,19 +61,18 @@ export default function QuestionPage() {
     });
     socket.on("finalResults", (data: any[]) => {
       console.log("Data: ", data);
-    
-      const players: PlayerResult[] = data.map(p => ({
+
+      const results: PlayerResult[] = data.map((p) => ({
         name: p.name,
         points: p.points,
       }));
-    
-      const sortedResults = players.sort((a, b) => b.points - a.points);
-    
-      navigate("/lobby/result", {
+
+      const sortedResults = results.sort((a, b) => b.points - a.points);
+
+      navigate("/lobby/results", {
         state: { sessionId, results: sortedResults, role },
       });
     });
-    
 
     // Cleanup, wenn Komponente entladen wird
     return () => {
@@ -77,7 +80,7 @@ export default function QuestionPage() {
       socket.off("question");
       socket.off("finalResults");
     };
-  }, [navigate, question, sessionId]);
+  }, [navigate, question, sessionId, role]);
 
   function handleSocketEmit(playerAnswer: string | null) {
     socket.emit("answer", {

@@ -1,4 +1,4 @@
-import {ListGroup } from "react-bootstrap";
+import { ListGroup } from "react-bootstrap";
 import "../mixins.scss";
 import "../App.css";
 import Button from "react-bootstrap/Button";
@@ -54,9 +54,9 @@ export default function ResultPage() {
               className="end-button button-class"
               onClick={() => {
                 if (sessionId) {
-                    socket.emit("deleteGame", { sessionId });
-                  }
-                  navigate("");
+                  socket.emit("deleteGame", { sessionId });
+                }
+                navigate("/");
               }}
             >
               🛑 Spiel beenden
