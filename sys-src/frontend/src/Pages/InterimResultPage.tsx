@@ -14,15 +14,29 @@ export default function InterimResultsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [, setCurrentQuestion] = useState<QuestionData | null>(null);
-  const playerName = location.state?.playerName || localStorage.getItem("playerName");
+  const playerName =
+    location.state?.playerName || localStorage.getItem("playerName");
   const sessionId = localStorage.getItem("sessionId");
   const role = location.state?.role || localStorage.getItem("role");
+  const finalResults = location.state?.finalResults;
 
   useEffect(() => {
+    socket.on("resultPage", () => {
+      if (finalResults) {
+        navigate("/lobby/results", {
+          state: {
+            sessionId,
+            results: finalResults,
+            role,
+          },
+        });
+      }
+    });
     socket.on("question", (dataFromBackend) => {
       const mappedQuestion: QuestionData = {
         ID: dataFromBackend._id,
         Question: dataFromBackend.questionText,
+        QuestionMedia: dataFromBackend.questionMedia,
         Type: dataFromBackend.type,
         TypeString: getTypeString(dataFromBackend.type),
         Options:
@@ -44,6 +58,7 @@ export default function InterimResultsPage() {
     });
     return () => {
       socket.off("question");
+      socket.off("resultPage");
     };
   });
   const state = location.state as
@@ -57,18 +72,21 @@ export default function InterimResultsPage() {
   if (!state) {
     return <div>Keine Daten übergeben.</div>;
   }
-  const { results, question} = state;
-  
+  const { results, question } = state;
 
   function handleNext() {
-    requestQuestion();
-    navigate("/lobby/question", {
+    if (finalResults) {
+      socket.emit("resultPage");
+    } else {
+      requestQuestion();
+      navigate("/lobby/question", {
         state: {
           sessionId,
           playerName,
           role,
         },
       });
+    }
   }
 
   function getMostVotedAnswer(
@@ -91,11 +109,19 @@ export default function InterimResultsPage() {
 
       if (Object.keys(voteCounts).length === 0) return null;
 
-      const [mostVoted] = Object.entries(voteCounts).reduce((a, b) =>
-        b[1] > a[1] ? b : a
+      const maxVotes = Math.max(...Object.values(voteCounts));
+
+      const topAnswers = Object.entries(voteCounts).filter(
+        ([_, count]) => count === maxVotes
       );
 
-      return mostVoted;
+      // Wenn es mehr als eine Antwort mit den meisten Stimmen gibt → Unentschieden
+      if (topAnswers.length > 1) {
+        return "Unentschieden";
+      }
+
+      // Ansonsten Antwort mit den meisten Stimmen zurückgeben
+      return topAnswers[0][0];
     }
 
     return null;
@@ -114,10 +140,13 @@ export default function InterimResultsPage() {
           <div className="app-wrapper-center">
             {question?.Type === "multiple-choice" && (
               <>
-                <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">
-                  {question["Correct Answer"]}
-                </h3>
+                <div className="answer-container">
+                  <h3 className="answer-label mt-2">Richtige Antwort:</h3>
+                  <h3 className="answer-value fw-bold">
+                    {question["Correct Answer"]}
+                  </h3>
+                </div>
+
                 <MultipleChoiceResult playerAnswers={results} />
                 {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
@@ -125,8 +154,11 @@ export default function InterimResultsPage() {
 
             {question?.Type === "who-would-rather" && (
               <>
-                <h3 className="mt-2">Am meisten gewählt:</h3>
-                <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
+                <div className="answer-container">
+                  <h3 className="answer-label mt-2">Am meisten gewählt:</h3>
+                  <h3 className="answer-value fw-bold">{mostVotedAnswer}</h3>
+                </div>
+
                 <WhoWouldRatherResult playerAnswers={results} />
                 {role === "host" && <ForwardButton onNext={handleNext} />}
               </>
@@ -134,8 +166,11 @@ export default function InterimResultsPage() {
 
             {question?.Type === "opinion-choice" && (
               <>
-                <h3 className="mt-2">Am meisten gewählt:</h3>
-                <h3 className="text-success fw-bold">{mostVotedAnswer}</h3>
+                <div className="answer-container">
+                  <h3 className="answer-label mt-2">Am meisten gewählt:</h3>
+                  <h3 className="answer-value fw-bold">{mostVotedAnswer}</h3>
+                </div>
+
                 <OpinionChoiceResult
                   optionsstring={question.Options}
                   playerAnswers={results}
@@ -146,10 +181,10 @@ export default function InterimResultsPage() {
 
             {question?.Type === "estimation" && (
               <>
-                <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">
-                  {question["Correct Answer"]}
-                </h3>
+                <div className="answer-container">
+                  <h3 className="answer-label">Richtige Antwort:</h3>
+                  <h3 className="answer-value">{question["Correct Answer"]}</h3>
+                </div>
                 <EstimationResult
                   correct={Number(question["Correct Answer"])}
                   playerAnswers={results.map(
@@ -168,10 +203,13 @@ export default function InterimResultsPage() {
 
             {question?.Type === "freetext" && (
               <>
-                <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">
-                  {question["Correct Answer"]}
-                </h3>
+                <div className="answer-container">
+                  <h3 className="answer-label mt-2">Richtige Antwort:</h3>
+                  <h3 className="answer-value fw-bold">
+                    {question["Correct Answer"]}
+                  </h3>
+                </div>
+
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(
@@ -190,10 +228,13 @@ export default function InterimResultsPage() {
 
             {question?.Type === "emoji-guess" && (
               <>
-                <h3 className="mt-2">Richtige Antwort:</h3>
-                <h3 className="text-success fw-bold">
-                  {question["Correct Answer"]}
-                </h3>
+                <div className="answer-container">
+                  <h3 className="answer-label mt-2">Richtige Antwort:</h3>
+                  <h3 className="answer-value fw-bold">
+                    {question["Correct Answer"]}
+                  </h3>
+                </div>
+
                 <InputResult
                   correct={question["Correct Answer"]}
                   playerAnswers={results.map(

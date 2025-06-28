@@ -33,12 +33,12 @@ export default function MultipleChoiceResult({playerAnswers}: {playerAnswers: An
       className="scrollable-listgroup mt-4"
       style={{ maxHeight: "50vh", overflowY: "auto" }}
     >
-      <h5>✅ Richtige Antworten</h5>
+      <h5 className="mb-3">✅ Richtige Antworten</h5>
       {correctResults.length > 0
         ? renderList(correctResults)
         : <p>Keine richtige Antwort.</p>}
 
-      <h5>❌ Falsche Antworten</h5>
+      <h5 className="mb-3">❌ Falsche Antworten</h5>
       {wrongResults.length > 0
         ? renderList(wrongResults)
         : <p>Keine falsche Antwort.</p>}

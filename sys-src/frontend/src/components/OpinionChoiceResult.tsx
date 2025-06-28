@@ -2,8 +2,10 @@ import { ListGroup } from "react-bootstrap";
 import { OpinionChoiceProps } from "../interfaces/EstimationResultProps";
 import { Answer } from "../interfaces/Answer";
 
-
-export default function OpinionChoiceResult({optionsstring, playerAnswers}: OpinionChoiceProps) {
+export default function OpinionChoiceResult({
+  optionsstring,
+  playerAnswers,
+}: OpinionChoiceProps) {
   const options = optionsstring
     .split(";")
     .map((s) => s.trim())
@@ -43,14 +45,12 @@ export default function OpinionChoiceResult({optionsstring, playerAnswers}: Opin
       className="scrollable-listgroup mt-4"
       style={{ maxHeight: "50vh", overflowY: "auto" }}
     >
-      <h5>{options[0]}</h5>
       {groupedResults[options[0]].length > 0 ? (
         renderList(groupedResults[options[0]])
       ) : (
         <p>Keine Antworten für {options[0]}.</p>
       )}
 
-      <h5>{options[1]}</h5>
       {groupedResults[options[1]].length > 0 ? (
         renderList(groupedResults[options[1]])
       ) : (

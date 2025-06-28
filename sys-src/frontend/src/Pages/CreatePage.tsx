@@ -32,11 +32,11 @@ export default function CreateGame() {
           localStorage.setItem("playerName", data.playerName);
           localStorage.setItem("role", data.role);
           console.log("role", data.role);
-          
+
           socket.emit("join", {
             sessionId: data.sessionId,
             playerId: data.playerId,
-            playerName: data.playerName
+            playerName: data.playerName,
           });
 
           navigate("/lobby", {
@@ -48,11 +48,15 @@ export default function CreateGame() {
             },
           });
         } else {
-          alert("Fehler beim Erstellen der Session.");
+          <div className="alert alert-primary" role="alert">
+            Fehler beim Erstellen der Session.
+          </div>;
         }
       } catch (error) {
         console.error("Fehler:", error);
-        alert("Server nicht erreichbar.");
+        <div className="alert alert-primary" role="alert">
+          Server nicht erreichbar.
+        </div>;
       }
     },
   });

@@ -1,8 +1,6 @@
 import { ListGroup } from "react-bootstrap";
 import { WhoWouldRatherProps } from "../interfaces/EstimationResultProps";
 
-
-
 export default function WhoWouldRatherResult({playerAnswers}: WhoWouldRatherProps) {
   return (
     <div className="scrollable-listgroup mt-4" style={{ maxHeight: "50vh", overflowY: "auto" }}>
