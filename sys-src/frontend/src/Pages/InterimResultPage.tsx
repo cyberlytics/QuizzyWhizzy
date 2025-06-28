@@ -18,8 +18,20 @@ export default function InterimResultsPage() {
     location.state?.playerName || localStorage.getItem("playerName");
   const sessionId = localStorage.getItem("sessionId");
   const role = location.state?.role || localStorage.getItem("role");
+  const finalResults = location.state?.finalResults;
 
   useEffect(() => {
+    socket.on("resultPage", () => {
+      if (finalResults) {
+        navigate("/lobby/results", {
+          state: {
+            sessionId,
+            results: finalResults,
+            role,
+          },
+        });
+      }
+    });
     socket.on("question", (dataFromBackend) => {
       const mappedQuestion: QuestionData = {
         ID: dataFromBackend._id,
@@ -46,6 +58,7 @@ export default function InterimResultsPage() {
     });
     return () => {
       socket.off("question");
+      socket.off("resultPage");
     };
   });
   const state = location.state as
@@ -62,14 +75,18 @@ export default function InterimResultsPage() {
   const { results, question } = state;
 
   function handleNext() {
-    requestQuestion();
-    navigate("/lobby/question", {
-      state: {
-        sessionId,
-        playerName,
-        role,
-      },
-    });
+    if (finalResults) {
+      socket.emit("resultPage");
+    } else {
+      requestQuestion();
+      navigate("/lobby/question", {
+        state: {
+          sessionId,
+          playerName,
+          role,
+        },
+      });
+    }
   }
 
   function getMostVotedAnswer(

@@ -82,7 +82,7 @@ export default function ResultPage() {
             {role === "host" && (
               <>
                 <Button
-                  className="submit-button button-class mt-4"
+                  className="submit-button button-class mt-4 mb-2"
                   onClick={() => {
                     if (sessionId) {
                       socket.emit("nextQuestion");

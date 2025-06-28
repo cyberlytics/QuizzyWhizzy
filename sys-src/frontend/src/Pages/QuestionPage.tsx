@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +17,7 @@ export default function QuestionPage() {
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
   const [isWaiting, setIsWaiting] = useState(false);
+  const finalResultsRef = useRef<PlayerResult[] | null>(null);
 
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
@@ -56,10 +57,20 @@ export default function QuestionPage() {
     }
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
+
     socket.on("results", (results) => {
-      navigate("/lobby/interimResult", { state: { results, question, role } });
+      navigate("/lobby/interimResult", {
+        state: {
+          results,
+          question,
+          role,
+          finalResults: finalResultsRef.current,
+        },
+      });
+
       setIsWaiting(false);
     });
+
     socket.on("finalResults", (data: any[]) => {
       console.log("Data: ", data);
 
@@ -70,12 +81,10 @@ export default function QuestionPage() {
 
       const sortedResults = results.sort((a, b) => b.points - a.points);
 
-      navigate("/lobby/results", {
-        state: { sessionId, results: sortedResults, role },
-      });
+      // Speichern, aber noch NICHT zur ResultPage navigieren
+      finalResultsRef.current = sortedResults;
     });
 
-    // Cleanup, wenn Komponente entladen wird
     return () => {
       socket.off("results");
       socket.off("question");

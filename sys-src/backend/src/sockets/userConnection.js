@@ -62,7 +62,9 @@ function userConnectionWebSocket(io) {
                 if(levelCount % questionAmount === 0) {
                     results = await gameSvc.getGameResults(sessionId);
                     console.log("25 questions reached");
+                    question_results = await gameSvc.getResults(sessionId);
                     io.to(sessionId).emit('finalResults', results);
+                    io.to(sessionId).emit('results', question_results);
                 } else {
                     results = await gameSvc.getResults(sessionId);
                     io.to(sessionId).emit('results', results);
@@ -80,19 +82,16 @@ function userConnectionWebSocket(io) {
             io.to(sessionId).emit('question', nxtQuestion);
         });
 
-        // end of the game, results are shown
-        socket.on('endGame', () => {
+        // navigate all player to result page
+        socket.on('resultPage', () => {
             const sessionId = socket.sessionId;
-            if (!sessionId) return;
-            let sess = gameSvc.endGame(sessionId);
-            io.to(sessionId).emit('endedSession', sess);
+            io.to(sessionId).emit('resultPage'); 
         });
 
         // host deletes game
         socket.on('deleteGame', () => {
             const sessionId = socket.sessionId;
             if (!sessionId) return;
-
         });
 
         // on disconnect
