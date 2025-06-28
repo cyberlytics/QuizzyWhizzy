@@ -33,6 +33,7 @@ export interface FreeInputQuestion extends BaseQuestion {
 
 export interface EmojiGuessQuestion extends BaseQuestion {
   Type: "emoji-guess";
+  QuestionMedia: string, 
   "Correct Answer": string;
 }
 

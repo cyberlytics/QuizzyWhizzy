@@ -42,6 +42,7 @@ export default function QuestionPage() {
         const mappedQuestion: QuestionData = {
           ID: dataFromBackend._id,
           Question: dataFromBackend.questionText,
+          QuestionMedia: dataFromBackend.questionMedia,
           Type: dataFromBackend.type,
           TypeString: getTypeString(dataFromBackend.type),
           Options:
@@ -103,7 +104,17 @@ export default function QuestionPage() {
                   <p>{question?.TypeString}</p>
                 </Col>
                 <Col xs={9} className="custom-grid-cell">
-                  <p>{question?.Question || "Frage wird geladen..."}</p>
+                  <p>
+                    {question?.Question}
+                    {question?.Type === "emoji-guess" &&
+                      question.QuestionMedia && (
+                        <span
+                          style={{ fontSize: "2rem", marginLeft: "0.5rem" }}
+                        >
+                          {question.QuestionMedia}
+                        </span>
+                      )}
+                  </p>
                 </Col>
               </Row>
             </div>

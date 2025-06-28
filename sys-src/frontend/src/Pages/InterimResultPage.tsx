@@ -23,6 +23,7 @@ export default function InterimResultsPage() {
       const mappedQuestion: QuestionData = {
         ID: dataFromBackend._id,
         Question: dataFromBackend.questionText,
+        QuestionMedia: dataFromBackend.questionMedia,
         Type: dataFromBackend.type,
         TypeString: getTypeString(dataFromBackend.type),
         Options:

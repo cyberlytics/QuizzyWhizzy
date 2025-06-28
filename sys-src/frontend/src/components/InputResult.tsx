@@ -8,6 +8,7 @@ export default function InputResult({playerAnswers}: FreeInputProps) {
 
   const correctResults = playerAnswers.filter((r) => r.isCorrect);
   const wrongResults = playerAnswers.filter((r) => !r.isCorrect);
+  console.log("correctResults: ", correctResults, "playerAnswers: ", playerAnswers);
 
   const renderList = (entries: Answer[]) => (
     <ListGroup className="custom-listgroup mb-4">
