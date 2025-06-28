@@ -89,7 +89,7 @@ export default function ResultPage() {
                     } else console.log("keine Session Id vorhanden");
                   }}
                 >
-                  ⏭️ Noch eine Runde
+                  ⏭️ Nächste Runde
                 </Button>
                 <Button
                   className="end-button button-class"
