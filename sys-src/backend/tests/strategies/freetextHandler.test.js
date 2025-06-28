@@ -16,7 +16,7 @@ test('Evaluate question with the correct answer', (done) => {
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
-        points: 100
+        points: 5
     }
 
     expect(evaluateAnswer).toEqual(expectedAnswer);
@@ -33,7 +33,7 @@ test('Evaluate question with an accepted answer', (done) => {
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
-        points: 100
+        points: 5
     }
 
     expect(evaluateAnswer).toEqual(expectedAnswer);
@@ -50,7 +50,7 @@ test('Evaluate question with an typo', (done) => {
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
         isCorrect: true,
-        points: 100
+        points: 5
     }
 
     expect(evaluateAnswer).toEqual(expectedAnswer);

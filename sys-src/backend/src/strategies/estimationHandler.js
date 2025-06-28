@@ -17,7 +17,7 @@ module.exports = {
     evaluate: (question, playerAnswers) => {
 
         // Maximal moegliche Punktzahl
-        const answerScore = 100;
+        const answerScore = 5;
 
         // Punktzahlen berechnen
 

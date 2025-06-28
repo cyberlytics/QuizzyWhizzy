@@ -63,12 +63,12 @@ test('Evaluate question with 2 players both having the correct answer', (done) =
 
     const expectedAnswer1 = {
         playerId: "testPlayer1",
-        points: 100
+        points: 5
     }
 
     const expectedAnswer2 = {
         playerId: "testPlayer2",
-        points: 100
+        points: 5
     }
 
     const fullExpectedAnswer = [expectedAnswer1, expectedAnswer2];
@@ -99,7 +99,7 @@ test('Evaluate question with 2 players both having a completely wrong answer', (
     const evaluateAnswer = estimationHandler.evaluate(testQuestion, allTestAnswers);
 
     // calculating points of better player
-    const maxGettablePoints = 100;
+    const maxGettablePoints = 5;
     const maxDistanceFromSolution = 82; // solution of 88 - 6
     const pointRatioOfBetterPlayer = 1 - (75 / maxDistanceFromSolution); // 75 = 88 - 13
     const pointsOfBetterPlayer = Math.round(pointRatioOfBetterPlayer * maxGettablePoints);
@@ -148,7 +148,7 @@ test('Evaluate question with 2 players, one correct, the other incorrect', (done
 
     const expectedAnswer2 = {
         playerId: "testPlayer2",
-        points: 100
+        points: 5
     }
 
     const fullExpectedAnswer = [expectedAnswer1, expectedAnswer2];
@@ -185,7 +185,7 @@ test('Evaluate question with 3 players, 2 having a completely wrong answer, 1 ha
     const evaluateAnswer = estimationHandler.evaluate(testQuestion, allTestAnswers);
 
     // calculating points of better player
-    const maxGettablePoints = 100;
+    const maxGettablePoints = 5;
     const maxDistanceFromSolution = 82; // solution of 88 - 6
     const pointRatioOfBetterPlayer = 1 - (75 / maxDistanceFromSolution); // 75 = 88 - 13
     const pointsOfBetterPlayer = Math.round(pointRatioOfBetterPlayer * maxGettablePoints);

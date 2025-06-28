@@ -36,7 +36,7 @@ module.exports = {
         // which similarity is needed to rate an answer as correct?
         const correctAnswerThreshold = 0.5;
 
-        const answerScore = 100; // Points for correct answer
+        const answerScore = 5; // Points for correct answer
         let points = 0;
 
         const isCorrect = bestSimilarity >= correctAnswerThreshold;
