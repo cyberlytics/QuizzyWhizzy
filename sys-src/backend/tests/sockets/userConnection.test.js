@@ -88,6 +88,7 @@ test('One player joins, PlayerList gets updated', async () => {
             sessionIdTest = newSession.sessionId;
             playerIdTest = newSession.playerId;
         } catch (err) {
+            console.log(err.toString());
             clientSocket1.disconnect();
         }
 
@@ -103,9 +104,9 @@ test('One player joins, PlayerList gets updated', async () => {
         try {
             expect(playerList).toEqual([playerNameTest]);
             clientSocket1.disconnect();
-            done();
         } catch (err) {
             clientSocket1.disconnect();
+            console.log(err.toString());
         }
     });
 });
@@ -154,6 +155,7 @@ test('Two players join, PlayerList gets updated', async () => {
                 clientSocket2.disconnect();
             }
         } catch (err) {
+            console.log(err.toString());
             clientSocket1.disconnect();
             clientSocket2.disconnect();
         }
@@ -169,6 +171,7 @@ test('Two players join, PlayerList gets updated', async () => {
             sessionIdTest = newSession.sessionId;
             playerId1Test = newSession.playerId;
         } catch (err) {
+            console.log(err.toString());
             clientSocket1.disconnect();
         }
 
@@ -188,6 +191,7 @@ test('Two players join, PlayerList gets updated', async () => {
             newSession = await joinSession(sessionIdTest, playerName2Test);
             playerId2Test = newSession.playerId;
         } catch (err) {
+            console.log(err.toString());
             clientSocket1.disconnect();
             clientSocket2.disconnect();
         }
