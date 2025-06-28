@@ -25,6 +25,9 @@ export default function ResultPage() {
     points: number;
   };
   useEffect(() => {
+    socket.on("homePage", () => {
+      navigate("/");
+    });
     socket.on("question", (dataFromBackend) => {
       const mappedQuestion: QuestionData = {
         ID: dataFromBackend._id,
@@ -95,6 +98,7 @@ export default function ResultPage() {
                   className="end-button button-class"
                   onClick={() => {
                     if (sessionId) {
+                      socket.emit("homePage");
                       socket.emit("deleteGame", { sessionId });
                     }
                     navigate("/");
