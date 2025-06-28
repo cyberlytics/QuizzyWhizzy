@@ -98,7 +98,7 @@ function userConnectionWebSocket(io) {
         });
 
         // on disconnect
-        socket.on('disconnect', async () => {
+        socket.on('disconnecting', async () => {
             const sessionId = socket.sessionId;
             const playerId = socket.playerId;
             if (!sessionId || !playerId) return;
@@ -114,7 +114,7 @@ function userConnectionWebSocket(io) {
                     const players = await gameSvc.getPlayerNames(sessionId);
                     io.to(sessionId).emit('updatePlayerList', players);
                 }
-            }, 10000); // wait 10 seconds
+            }, 2000); // wait 2 seconds
         });
     });
 }
