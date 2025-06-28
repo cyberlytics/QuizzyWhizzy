@@ -90,6 +90,12 @@ function userConnectionWebSocket(io) {
             io.to(sessionId).emit('resultPage'); 
         });
 
+        // navigate all player to result page
+        socket.on('homePage', () => {
+            const sessionId = socket.sessionId;
+            io.to(sessionId).emit('homePage'); 
+        });
+
         // host deletes game
         socket.on('deleteGame', () => {
             const sessionId = socket.sessionId;
