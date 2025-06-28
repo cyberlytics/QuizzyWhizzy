@@ -211,9 +211,15 @@ export default function QuestionPage() {
                   type="text"
                   className="input-field estimation-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
-                  inputMode="decimal" //only allow numbers , .
+                  inputMode="decimal" //Zahlentastatur anzeigen
                   value={userInput}
-                  onChange={(e) => setUserInput(e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    // Erlaube nur Ziffern und genau ein Komma
+                    if (/^\d*(,\d*)?$/.test(value) || value === "") {
+                      setUserInput(value);
+                    }
+                  }}
                 />
                 <SubmitAnswerButton
                   answer={userInput}
