@@ -18,7 +18,7 @@ function userConnectionWebSocket(io) {
         console.log(`Socket.IO: User connected!`);
 
         // on join
-        socket.on('join', async ({sessionId, playerId, playerName}) => {
+        socket.on('join', async ({sessionId, playerId}) => {
             // add player to room and initialize meta data
             socket.join(sessionId)
             socket.playerId = playerId;
@@ -113,7 +113,7 @@ function userConnectionWebSocket(io) {
                     const players = await gameSvc.getPlayerNames(sessionId);
                     io.to(sessionId).emit('updatePlayerList', players);
                 }
-            }, 10000); // z. B. 10 Sekunden warten
+            }, 10000); // wait 10 seconds
         });
     });
 }

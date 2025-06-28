@@ -8,6 +8,21 @@ const testQuestion = {
     acceptedAnswers: ["Super Mario", "Mario Bros"]
 }
 
+test('Validating answers', (done) => {
+
+    let invalidAnswer; // not initialized
+    let validAnswer = "Testantwort";
+
+    const validationOfInvalidAnswer = freetextHandler.validate(testQuestion, invalidAnswer);
+    const validationOfValidAnswer = freetextHandler.validate(testQuestion, validAnswer);
+
+    expect(validationOfInvalidAnswer).toBe(false);
+    expect(validationOfValidAnswer).toBe(true);
+
+    done();
+
+});
+
 test('Evaluate question with the correct answer', (done) => {
 
     const testAnswer = "Super Mario Bros";

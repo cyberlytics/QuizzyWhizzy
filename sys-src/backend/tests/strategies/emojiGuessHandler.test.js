@@ -1,4 +1,5 @@
 const emojiGuessHandler = require('../../src/strategies/emojiGuessHandler');
+const freetextHandler = require("../../src/strategies/freetextHandler");
 
 const testQuestion = {
     questionText: "Videospiele",
@@ -8,6 +9,21 @@ const testQuestion = {
     correctAnswers: ["Among Us"],
     acceptedAnswers: []
 }
+
+test('Validating answers', (done) => {
+
+    let invalidAnswer; // not initialized
+    let validAnswer = "Testantwort";
+
+    const validationOfInvalidAnswer = freetextHandler.validate(testQuestion, invalidAnswer);
+    const validationOfValidAnswer = freetextHandler.validate(testQuestion, validAnswer);
+
+    expect(validationOfInvalidAnswer).toBe(false);
+    expect(validationOfValidAnswer).toBe(true);
+
+    done();
+
+});
 
 test('Evaluate question with the correct answer', (done) => {
 
