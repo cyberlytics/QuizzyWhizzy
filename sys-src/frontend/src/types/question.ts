@@ -50,7 +50,7 @@ export function getTypeString(type: string): string {
     "multiple-choice": "Multiple Choice",
     "emoji-guess": "Emoji-Raten",
     "opinion-choice": "Meinung",
-    "estimation": "Schätzfrage",
+    "estimation": "Schätz-Frage",
     "who-would-rather": "Wer würde eher",
     "freetext": "Freitext"
   };
