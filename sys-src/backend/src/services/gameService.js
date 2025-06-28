@@ -50,16 +50,15 @@ class GameService {
             if (session.allAnswered) {
                 var answers = await session.get_answers();
                 const evaluation = await question.evaluateAnswer(answers);
-                console.log('evaluation:' + Object.keys(evaluation));
                 for (const result of evaluation) {
-                    await session.updatePoints(result.playerId, result.points);
+                    await session.updatePoints(result.playerId, result.points, result.isCorrect);
                 }
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
-            await session.updatePoints(playerId, evaluation.points);
+            console.log("Evaluation: ", evaluation);
+            await session.updatePoints(playerId, evaluation.points, evaluation.isCorrect);
         }
-        console.log("All answered is " + session.allAnswered);
         if (session.allAnswered) return true;
         else return false;
     }
@@ -101,6 +100,19 @@ class GameService {
         this._checkSessionId(sessionId);
         const session = await SessionService.getByCode(sessionId);
         return session.players;
+    }
+
+
+    async getPlayerNames(sessionId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        return session.player_names;
+    }
+
+    async removePlayer(sessionId, playerId) {
+        this._checkSessionId(sessionId);
+        const session = await SessionService.getByCode(sessionId);
+        session.removePlayer(playerId);
     }
 }
 

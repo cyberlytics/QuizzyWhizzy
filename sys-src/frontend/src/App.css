@@ -211,9 +211,10 @@ html, body {
   }
 }
 /*Laptop oder Tablet*/
-@media (min-width: 900px) {
+@media (min-width: 500px) {
   .app-wrapper {
     max-width: 550px;
+    min-width: 450px;
   }
 }
 /*Smartphones */
@@ -343,14 +344,6 @@ h4 {
   padding: 0.5rem;
 }
 
-/*---------------------- estimation ----------------------*/
-.estimation-input {
-  font-size: clamp(1rem, 0.95vw, 1.3rem);
-  border-radius: 30px !important;
-  /*font-weight: 600;*/
-
-  
-}
 .estimation-input::placeholder {
   font-size: clamp(0.9rem, 0.9vw, 1.25rem) !important;
 }
@@ -526,22 +519,17 @@ h4 {
 .estimation-input {
   background-color: #1c1920 !important;
   color: white !important;
-  border: 1px solid white !important;
-  font-size: 20px;
-  font-weight: 600;
-  font-size: clamp(1.5rem, 1.6vw, 2.5rem) !important;
-  padding: 1rem;
-  border-radius: 30px !important;
-  padding: 0.75rem 1.5rem;
-  width: 30% !important;
-  height: 60%;
-  text-align: center;
-  justify-content: center;
   border: 2px solid #5c17db;
+  font-size: clamp(1.5rem, 1.6vw, 2.5rem);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  width: 180px !important;
   border-radius: 12px;
+  text-align: center;
   box-shadow: 0 0 12px #5c17db55;
   overflow: hidden;
 }
+
 .custom-grid-cell {
   display: flex;
   align-items: center;
@@ -608,21 +596,6 @@ h4 {
   padding: 0.5rem;
 }
 
-/*---------------------- estimation ----------------------*/
-.estimation-input {
-  background-color: #1c1920 !important;
-  color: white !important;
-  border: 1px solid white !important;
-  font-size: 20px;
-  font-weight: 600;
-  border-radius: 30px !important;
-  /*font-weight: 600;*/
-
-  
-}
-.estimation-input::placeholder {
-  font-size: clamp(0.9rem, 0.9vw, 1.25rem) !important;
-}
 /*---------------------- free-input ----------------------*/
 .free-input {
   font-size: clamp(1rem, 0.95vw, 1.3rem);
@@ -743,6 +716,36 @@ h4 {
   width: 50%;
   margin: 0 auto;
 }
+/*-------------------- "Richtige Antwort" Anzeige -----------------------*/
+.answer-container {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 128, 0, 0.1),
+    rgba(50, 205, 50, 0.15)
+  );
+  border: 2px solid rgba(50, 205, 50, 0.4); /* limegreen border */
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1rem auto;
+  max-width: 400px;
+  box-shadow: 0 0 12px rgba(0, 255, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.answer-label {
+  color: #5cb85c; /* Bootstrap grün */
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.answer-value {
+  color: #a2e2bd;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
 
 
 

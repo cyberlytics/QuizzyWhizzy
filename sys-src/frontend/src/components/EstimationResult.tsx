@@ -116,7 +116,7 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
 
       {/* Tabelle der Spielerantworten */}
       <div>
-        <h5 className="mt-5">Spielerantworten</h5>
+        <h5 className="mt-5 mb-3">Spielerantworten</h5>
         <ListGroup className="custom-listgroup mb-4">
           {answers.map(({ name, answer, isCorrect, points }, index) => (
             <ListGroup.Item

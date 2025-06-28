@@ -23,6 +23,7 @@ export default function LobbyPage() {
       const mappedQuestion: QuestionData = {
         ID: dataFromBackend._id,
         Question: dataFromBackend.questionText,
+        QuestionMedia: dataFromBackend.questionMedia,
         Type: dataFromBackend.type,
         TypeString: getTypeString(dataFromBackend.type),
         Options:
@@ -49,8 +50,7 @@ export default function LobbyPage() {
   });
 
   useEffect(() => {
-    socket.emit("join", { sessionId, playerId, playerName });
-
+    console.log("sessionid:", sessionId);
     socket.on("updatePlayerList", (players: string[]) => {
       setPlayers(players);
       localStorage.setItem("players", JSON.stringify(players));

@@ -15,13 +15,11 @@ module.exports = {
     },
     // evaluation
     evaluate: (question, playerAnswers) => {
-        // playerAnswers = Session Model, askedQuestions/answers
 
         // Maximal moegliche Punktzahl
-        const answerScore = 100;
+        const answerScore = 5;
 
         // Punktzahlen berechnen
-        // TODO: Nicht abgegebene Antworten rausnehmen?
 
         // alle Antworten erfassen und mit richtiger Loesung vergleichen
         const ret = [];
@@ -29,24 +27,33 @@ module.exports = {
         let maxDist = 0;
 
         for (const pa of playerAnswers) {
-            const dist = Math.abs(pa.answer - Number(question.correctAnswer));
+            // Leere / nicht abgegebene Antworten nicht zaehlen
+            if(pa.answer === "") {
+                continue;
+            }
+            const dist = Math.abs(Number(pa.answer) - Number(question.correctAnswers));
             distMap.set(pa, dist);
-            // groesste Abweichung erfassen, damit diese am wenigsten Punkte bekommt
+            // groesste Abweichung erfassen, damit diese keine Punkte bekommt
             if(dist > maxDist) {
                 maxDist = dist;
+                console.log("maxDist", maxDist);
             }
         }
 
         // Punkteberechnung - Verhaeltnis, Abstand von der richtigen Loesung
-        // TODO evtl.: Optimieren
         for (const pa of playerAnswers) {
             let points;
-            if(maxDist === 0) {
-                points = answerScore; // wenn alle richtig: jeder kriegt volle Punktzahl
+            if(maxDist === 0 && pa.answer !== "") {
+                points = answerScore; // wenn alle richtig: jeder (der geantwortet hat) kriegt volle Punktzahl
             } else {
-                const dist = distMap.get(pa);
-                const playerPointRatio = 1 - (dist / maxDist);
-                points = Math.round(playerPointRatio * answerScore);
+                if(pa.answer === "") {
+                    points = 0; // keine Punkte fuer leere Antworten
+                } else {
+                    // Punkteberechnung
+                    const dist = distMap.get(pa);
+                    const playerPointRatio = 1 - (dist / maxDist);
+                    points = Math.round(playerPointRatio * answerScore);
+                }
             }
             // passendes Format
             ret.push({ playerId: pa.playerId, points });

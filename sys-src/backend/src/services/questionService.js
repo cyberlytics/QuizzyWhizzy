@@ -1,11 +1,11 @@
 const Question = require('../models/Question');
 const Session = require('../models/Session')
 const multipleChoice = require('../strategies/multipleChoiceHandler');
-const freetext = require('../strategies/freeTextHandler');
+const freetext = require('../strategies/freetextHandler');
 const estimation = require('../strategies/estimationHandler');
 const whoWouldRather = require('../strategies/whoWouldRatherHandler');
 const opinionChoice = require('../strategies/opinionChoiceHandler');
-const emojiGuess = require('../strategies/emojiGuess');
+const emojiGuess = require('../strategies/emojiGuessHandler');
 
 
 

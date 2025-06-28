@@ -9,22 +9,22 @@ import ResultPage from "../Pages/ResultPage";
 import InterimResultPage from "../Pages/InterimResultPage";
 
 export const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <App />,
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { path: "", element: <HomePage /> },
+      { path: "join", element: <JoinPage /> },
+      { path: "create", element: <CreatePage /> },
+      {
+        path: "lobby",
         children: [
-            {path: "", element: <HomePage />},
-            {path: "join", element: <JoinPage />},
-            {path: "create", element: <CreatePage />},
-            {
-                path: "lobby",
-                children: [
-                    { path: "", element: <LobbyPage /> },
-                    { path: "question", element: <QuestionPage /> },
-                    { path: "interimResult", element: <InterimResultPage /> },
-                    { path: "result", element: <ResultPage />}
-                ]
-            }
-        ]
-    }
-])
+          { path: "", element: <LobbyPage /> },
+          { path: "question", element: <QuestionPage /> },
+          { path: "interimResult", element: <InterimResultPage /> },
+          { path: "results", element: <ResultPage /> },
+        ],
+      },
+    ],
+  },
+]);
