@@ -110,7 +110,7 @@ function userConnectionWebSocket(io) {
                 const isStillConnected = Array.from(socketsInRoom).some((id) => id === socket.id);
                 // if player is disconnected over longer period of time, assume he left the game
                 if (!isStillConnected) {
-                    await gameSvc.removePlayer(playerId);
+                    await gameSvc.removePlayer(sessionId, playerId);
                     const players = await gameSvc.getPlayerNames(sessionId);
                     io.to(sessionId).emit('updatePlayerList', players);
                 }
