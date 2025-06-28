@@ -1,5 +1,6 @@
 const freetextHandler = require('../../src/strategies/freetextHandler');
 
+// a test question
 const testQuestion = {
     questionText: "In welchem Spiel rettet man Prinzessin Peach?",
     type: 'freetext',
@@ -30,7 +31,7 @@ test('Evaluate question with the correct answer', (done) => {
 
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
-        isCorrect: true,
+        isCorrect: true, // answer is correct
         points: 5
     }
 
@@ -47,7 +48,7 @@ test('Evaluate question with an accepted answer', (done) => {
 
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
-        isCorrect: true,
+        isCorrect: true, // answer is correct as well
         points: 5
     }
 
@@ -57,15 +58,32 @@ test('Evaluate question with an accepted answer', (done) => {
 
 });
 
-test('Evaluate question with an typo', (done) => {
+test('Evaluate question with a typo', (done) => {
 
     const testAnswer = "Super Maroi";
     const evaluateAnswer = freetextHandler.evaluate(testQuestion, testAnswer);
 
     const expectedAnswer = {
         answer: testAnswer.toLowerCase().trim(),
-        isCorrect: true,
+        isCorrect: true, // answer does count
         points: 5
+    }
+
+    expect(evaluateAnswer).toEqual(expectedAnswer);
+
+    done();
+
+});
+
+test('Evaluate question with a wrong answer', (done) => {
+
+    const testAnswer = "Rocket League";
+    const evaluateAnswer = freetextHandler.evaluate(testQuestion, testAnswer);
+
+    const expectedAnswer = {
+        answer: testAnswer.toLowerCase().trim(),
+        isCorrect: false, // answer does not count
+        points: 0
     }
 
     expect(evaluateAnswer).toEqual(expectedAnswer);

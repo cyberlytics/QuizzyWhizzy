@@ -4,7 +4,7 @@ module.exports = {
     needsAllAnswers: true,
     // validation
     validate: (question, playerAnswers) => {
-        // in jeder Antwort ueberpruefen, ob es eine Zahl ist
+        // check in every answer if it is a number
         for (const ans of playerAnswers) {
             const playerAnswer = ans.answer.toString();
             if(isNaN(playerAnswer)) {
@@ -16,46 +16,46 @@ module.exports = {
     // evaluation
     evaluate: (question, playerAnswers) => {
 
-        // Maximal moegliche Punktzahl
+        // maximum possible points
         const answerScore = 5;
 
-        // Punktzahlen berechnen
+        // Calculate points
 
-        // alle Antworten erfassen und mit richtiger Loesung vergleichen
+        // take all answers and compare with correct answer
         const ret = [];
         const distMap = new Map();
         let maxDist = 0;
 
         for (const pa of playerAnswers) {
-            // Leere / nicht abgegebene Antworten nicht zaehlen
+            // do not count empty answers
             if(pa.answer === "") {
                 continue;
             }
             const dist = Math.abs(Number(pa.answer) - Number(question.correctAnswers));
             distMap.set(pa, dist);
-            // groesste Abweichung erfassen, damit diese keine Punkte bekommt
+            // biggest distance should not get points
             if(dist > maxDist) {
                 maxDist = dist;
                 console.log("maxDist", maxDist);
             }
         }
 
-        // Punkteberechnung - Verhaeltnis, Abstand von der richtigen Loesung
+        // Point calculation - distance from the correct solution
         for (const pa of playerAnswers) {
             let points;
             if(maxDist === 0 && pa.answer !== "") {
-                points = answerScore; // wenn alle richtig: jeder (der geantwortet hat) kriegt volle Punktzahl
+                points = answerScore; // if all correct: full points for everybody who answered
             } else {
                 if(pa.answer === "") {
-                    points = 0; // keine Punkte fuer leere Antworten
+                    points = 0; // no points for empty answers
                 } else {
-                    // Punkteberechnung
+                    // point calculation
                     const dist = distMap.get(pa);
                     const playerPointRatio = 1 - (dist / maxDist);
                     points = Math.round(playerPointRatio * answerScore);
                 }
             }
-            // passendes Format
+
             ret.push({ playerId: pa.playerId, points });
         }
 
