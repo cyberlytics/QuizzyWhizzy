@@ -133,12 +133,12 @@ class SessionService {
         return result.deletedCount;
     }
 
-    async updatePoints(playerId, points) {
+    async updatePoints(playerId, points, isCorrect) {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
     
         console.log("DEBUG: playerId to find:", playerId);
         console.log("DEBUG: all answers in lastAsked:", JSON.stringify(lastAsked.answers, null, 2));
-    
+        console.log("Data: ", points, isCorrect);
         const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
         
         const player = this.mongoose_session.players.find(p => p.playerId === playerId);
@@ -154,8 +154,10 @@ class SessionService {
             throw new Error('Player not found.');
         }
 
+        playerAnswer.isCorrect = isCorrect;
         playerAnswer.points = points;
         player.points = (player.points || 0) + points;
+
         
         await this.save()
     }

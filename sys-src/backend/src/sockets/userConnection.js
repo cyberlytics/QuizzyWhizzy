@@ -77,6 +77,7 @@ function userConnectionWebSocket(io) {
 
             console.log("sessionid: " + sessionId);
             let nxtQuestion = await gameSvc.getNextQuestion(sessionId);
+            console.log("Next Question:", nxtQuestion);
             io.to(sessionId).emit('question', nxtQuestion);
         });
 

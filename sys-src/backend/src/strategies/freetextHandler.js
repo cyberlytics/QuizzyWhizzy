@@ -2,7 +2,7 @@
 // source: https://www.npmjs.com/package/string-similarity
 
 const stringSimilarity = require('string-similarity');
-
+const max_score = 5;
 module.exports = {
     type: 'freetext',
     needsAllAnswers: false,
@@ -38,7 +38,7 @@ module.exports = {
         // which similarity is needed to rate an answer as correct?
         const correctAnswerThreshold = 0.5;
 
-        const answerScore = 100; // Points for correct answer
+        const answerScore = max_score; // Points for correct answer
         let points = 0;
 
         const isCorrect = bestSimilarity >= correctAnswerThreshold;

@@ -51,13 +51,13 @@ class GameService {
                 var answers = await session.get_answers();
                 const evaluation = await question.evaluateAnswer(answers);
                 for (const result of evaluation) {
-                    await session.updatePoints(result.playerId, result.points);
+                    await session.updatePoints(result.playerId, result.points, result.isCorrect);
                 }
             }
         } else {
             const evaluation = await question.evaluateAnswer(answer);
             console.log("Evaluation: ", evaluation);
-            await session.updatePoints(playerId, evaluation.points);
+            await session.updatePoints(playerId, evaluation.points, evaluation.isCorrect);
         }
         if (session.allAnswered) return true;
         else return false;
