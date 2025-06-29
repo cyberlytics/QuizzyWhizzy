@@ -34,23 +34,34 @@ class QuestionService {
     }
 
     // get next question for session depending on what questions have been asked
-    static async getNextQuestion(askedQuestions) {
-        const usedQuestionIds = Array.isArray(askedQuestions) ? askedQuestions.map(q => q.questionId) : [];
-
-        const [nextQuestion] = await Question.aggregate([
-            { $match: { _id: { $nin: usedQuestionIds } } },
-            { $sample: { size: 1 } }
-        ]);
-
-        if (!nextQuestion) {
-            const [nextQuestion] = await Question.aggregate([
-                { $sample: { size: 1 } }
-            ]);
+    static async getNextQuestion(askedQuestionIds = []) {
+        const allTypes = ['multiple-choice', 'freetext', 'emoji-guess', 'opinion-choice', 'estimation', 'who-would-rather'];
+    
+        const questionIds = askedQuestionIds.map(q => q.questionId);
+        const askedQuestions = await Question.find({ _id: { $in: questionIds } }, 'type');
         
-            if (!nextQuestion) {
-                throw new Error('No fallback question found');
+        const typeCounts = {};
+        for (const type of allTypes) typeCounts[type] = 0;
+        for (const q of askedQuestions) {
+            if (typeCounts[q.type] !== undefined) {
+                typeCounts[q.type]++;
             }
         }
+
+    
+        const minCount = Math.min(...Object.values(typeCounts));
+        const leastUsedTypes = allTypes.filter(t => typeCounts[t] === minCount);
+    
+        const [nextQuestion] = await Question.aggregate([
+            { $match: { 
+                _id: { $nin: askedQuestionIds },
+                type: { $in: leastUsedTypes }
+            }},
+            { $sample: { size: 1 } }
+        ]);
+    
+        if (!nextQuestion) throw new Error('No question found for the selected type(s)');
+    
         return nextQuestion;
     }
 
