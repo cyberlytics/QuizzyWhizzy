@@ -26,8 +26,8 @@ beforeAll(async () => {
     httpServer = createServer(app);
     io = new Server(httpServer);
     userConnectionWebSocket(io);
-    httpServer.listen(5000, () => {
-        serverURL = 'http://localhost:5000';
+    httpServer.listen(5001, () => {
+        serverURL = 'http://localhost:5001';
     });
 
     // Establish MongoDB connection
