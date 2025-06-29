@@ -35,7 +35,8 @@ class QuestionService {
 
     // get next question for session depending on what questions have been asked
     static async getNextQuestion(askedQuestionIds = []) {
-        const allTypes = ['multiple-choice', 'freetext', 'emoji-guess', 'opinion-choice', 'estimation', 'who-would-rather'];
+        const threshold = 1;
+        const allTypes = Question.schema.path('type').enumValues;
     
         const questionIds = askedQuestionIds.map(q => q.questionId);
         const askedQuestions = await Question.find({ _id: { $in: questionIds } }, 'type');
@@ -48,10 +49,16 @@ class QuestionService {
             }
         }
 
-    
-        const minCount = Math.min(...Object.values(typeCounts));
-        const leastUsedTypes = allTypes.filter(t => typeCounts[t] === minCount);
-    
+        console.log("Types: ", typeCounts);
+
+        // get types that have been asked less than max - threshold times
+        const maxCount = Math.max(...Object.values(typeCounts));
+        const validTypes = allTypes.filter(type => (maxCount - typeCounts[type]) >= threshold);
+        
+        // check if there are underrepresented types
+        const leastUsedTypes = validTypes.length > 0 ? validTypes : allTypes;
+        
+        // get next question from database
         const [nextQuestion] = await Question.aggregate([
             { $match: { 
                 _id: { $nin: askedQuestionIds },
