@@ -15,7 +15,7 @@ export default function ResultPage() {
   const location = useLocation();
   const [, setCurrentQuestion] = useState<QuestionData | null>(null);
   const sessionId = location.state?.sessionId;
-  const results = location.state?.results;
+  const results: PlayerResult[] = location.state?.results;
   const playerName =
     location.state?.playerName || localStorage.getItem("playerName");
   const role = location.state?.role;
@@ -56,7 +56,6 @@ export default function ResultPage() {
       socket.off("question");
     };
   });
-
   return (
     <div className="App">
       <header className="App-header">

@@ -14,8 +14,8 @@ beforeAll(() => {
 
 function renderWithState(question: any, role = "player") {
   const mockResults = [
-    { playerId: "1", name: "Alice", answer: "4", isCorrect: true, points: 100 },
-    { playerId: "2", name: "Bob", answer: "5", isCorrect: false, points: 0 },
+    { playerId: "1", name: "Clara", answer: "4", isCorrect: true, points: 100 },
+    { playerId: "2", name: "Leo", answer: "5", isCorrect: false, points: 0 },
   ];
 
   const locationState = {
@@ -39,7 +39,7 @@ test("zeigt Multiple-Choice-Ergebnisse", () => {
     Question: "Was ist 9 + 10?",
     Type: "multiple-choice",
     TypeString: "Rechnen",
-    Options: "19;20;21",
+    Options: "19;20;21;22",
     "Correct Answer": "21",
   });
 
@@ -53,7 +53,7 @@ test("Who-Would-Rather Ergebnisse", () => {
     Question: "Wer würde eher auswandern?",
     Type: "who-would-rather",
     TypeString: "Wer würde eher",
-    Options: "Alice;Bob",
+    Options: "Clara;Leo",
     "Correct Answer": "",
   });
 
