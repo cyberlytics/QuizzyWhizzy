@@ -31,7 +31,6 @@ export default function CreateGame() {
           localStorage.setItem("playerId", data.playerId);
           localStorage.setItem("playerName", data.playerName);
           localStorage.setItem("role", data.role);
-          console.log("role", data.role);
 
           socket.emit("join", {
             sessionId: data.sessionId,

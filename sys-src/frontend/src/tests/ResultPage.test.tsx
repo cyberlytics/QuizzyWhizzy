@@ -2,6 +2,15 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import ResultPage from "../Pages/ResultPage";
 import { MemoryRouter } from "react-router-dom";
 
+beforeAll(() => {
+  jest.spyOn(console, "warn").mockImplementation((msg, ...args) => {
+    if (
+      typeof msg === "string" &&
+      msg.includes("React Router Future Flag Warning")
+    ) return;
+    console.warn(msg, ...args);
+  });
+});
 
 describe("ResultPage", () => {
   test("zeigt Spielergebnisse korrekt an", () => {
