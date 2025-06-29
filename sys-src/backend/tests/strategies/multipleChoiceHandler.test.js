@@ -2,7 +2,7 @@ const multipleChoiceHandler = require('../../src/strategies/multipleChoiceHandle
 
 
 function mock_question(correctAnswers){
-    question = {
+    var question = {
         correctAnswers: correctAnswers
     }
     return question;

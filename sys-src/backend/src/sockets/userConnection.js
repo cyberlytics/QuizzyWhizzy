@@ -60,7 +60,7 @@ function userConnectionWebSocket(io) {
                 let levelCount = await gameSvc.getLevelCount(sessionId);
                 // when last question: sending final game results
                 if(levelCount % questionAmount === 0) {
-                    question_results = await gameSvc.getResults(sessionId);
+                    var question_results = await gameSvc.getResults(sessionId);
                     results = await gameSvc.getGameResults(sessionId);
                     console.log("25 questions reached");
                     question_results = await gameSvc.getResults(sessionId);
