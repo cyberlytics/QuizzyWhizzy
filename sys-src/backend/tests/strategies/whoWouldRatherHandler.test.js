@@ -1,5 +1,6 @@
 const whoWouldRatherHandler = require('../../src/strategies/whoWouldRatherHandler');
 
+// a test question
 const testQuestion = {
     questionText: "Wer würde eher bei einem Film weinen?",
     type: 'opinion-choice'
@@ -28,11 +29,13 @@ test('Evaluate question with all players voting for the same player', (done) => 
         points: 0
     }
 
+    // create list of all answers
     const testAnswers = [testAnswer1, testAnswer2, testAnswer3];
 
 
     const evaluateAnswer = whoWouldRatherHandler.evaluate(testQuestion, testAnswers);
 
+    // expected answers
     const expectedAnswer1 = {
         playerId: 'test1',
         points: 2
@@ -79,11 +82,13 @@ test('Evaluate question with all players having exactly one vote', (done) => {
         points: 0
     }
 
+    // create list of all answers
     const testAnswers = [testAnswer1, testAnswer2, testAnswer3];
 
 
     const evaluateAnswer = whoWouldRatherHandler.evaluate(testQuestion, testAnswers);
 
+    // expected answers
     const expectedAnswer1 = {
         playerId: 'test1',
         points: 0
@@ -130,11 +135,13 @@ test('Evaluate question with 2 players voting for player 1 and 1 player voting f
         points: 0
     }
 
+    // create list of all answers
     const testAnswers = [testAnswer1, testAnswer2, testAnswer3];
 
 
     const evaluateAnswer = whoWouldRatherHandler.evaluate(testQuestion, testAnswers);
 
+    // expected answers
     const expectedAnswer1 = {
         playerId: 'test1',
         points: 0

@@ -1,5 +1,4 @@
 // scripts/import-questions.js
-require('dotenv').config()
 const mongoose = require('../backend/src/mongooseClient');
 
 const fs = require('fs');
@@ -8,6 +7,7 @@ const path = require('path');
 
 // importing the question model used in the backend
 const Question = require('../backend/src/models/Question');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 console.log('.env loaded:', process.env.DATABASE_CONNECTION_STRING);
 const MONGO_URI = process.env.DATABASE_CONNECTION_STRING;
