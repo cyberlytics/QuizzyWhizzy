@@ -1,13 +1,9 @@
 import {
-  EstimationAnswer,
-  MultipleChoiceAnswer,
-  WhoWouldRatherAnswer,
-  OpinionChoiceAnswer,
-  FreeInputAnswer,
+  Answer,
 } from "./Answer";
 
 export interface EstimationResultProps {
-  playerAnswers: EstimationAnswer[];
+  playerAnswers: Answer[];
   correct: number;
 }
 
@@ -16,15 +12,15 @@ export interface MultipleChoiceResultProps {
 }
 
 export interface WhoWouldRatherProps {
-  playerAnswers: WhoWouldRatherAnswer[];
+  playerAnswers: Answer[];
 }
 
 export interface OpinionChoiceProps {
-  playerAnswers: OpinionChoiceAnswer[];
+  playerAnswers: Answer[];
   optionsstring: string;
 }
 
 export interface FreeInputProps {
   correct: string;
-  playerAnswers: FreeInputAnswer[];
+  playerAnswers: Answer[];
 }

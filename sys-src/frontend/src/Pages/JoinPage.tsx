@@ -5,6 +5,7 @@ import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
+import socket from "../socket";
 
 export default function JoinGame() {
   const navigate = useNavigate();
@@ -37,6 +38,12 @@ export default function JoinGame() {
         localStorage.setItem("playerName", data.playerName);
         localStorage.setItem("role", data.role);
 
+        socket.emit("join", {
+          sessionId: data.sessionId,
+          playerId: data.playerId,
+          playerName: data.playerName
+        });
+        
         navigate("/lobby", {
           state: {
             sessionId: data.sessionId,

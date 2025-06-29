@@ -5,6 +5,7 @@ import { useFormik } from "formik";
 import { useNavigate } from "react-router-dom";
 import "../mixins.scss";
 import "../App.css";
+import socket from "../socket";
 
 export default function CreateGame() {
   const navigate = useNavigate();
@@ -26,12 +27,17 @@ export default function CreateGame() {
         const data = await response.json();
 
         if (response.ok) {
-
           localStorage.setItem("sessionId", data.sessionId);
           localStorage.setItem("playerId", data.playerId);
           localStorage.setItem("playerName", data.playerName);
           localStorage.setItem("role", data.role);
+          console.log("role", data.role);
 
+          socket.emit("join", {
+            sessionId: data.sessionId,
+            playerId: data.playerId,
+            playerName: data.playerName,
+          });
 
           navigate("/lobby", {
             state: {
@@ -42,11 +48,15 @@ export default function CreateGame() {
             },
           });
         } else {
-          alert("Fehler beim Erstellen der Session.");
+          <div className="alert alert-primary" role="alert">
+            Fehler beim Erstellen der Session.
+          </div>;
         }
       } catch (error) {
         console.error("Fehler:", error);
-        alert("Server nicht erreichbar.");
+        <div className="alert alert-primary" role="alert">
+          Server nicht erreichbar.
+        </div>;
       }
     },
   });
@@ -89,7 +99,6 @@ export default function CreateGame() {
                   type="submit"
                   size="lg"
                   className="button-class btn btn-primary w-100 fw-semibold my-2"
-                  
                   disabled={!formik.values.nickname.trim()}
                   onClick={() => navigate("/lobby")}
                 >

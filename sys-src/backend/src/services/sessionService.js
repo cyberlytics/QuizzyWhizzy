@@ -27,6 +27,7 @@ class SessionService {
 
     static async createNew() {
         const code = await this.generate_code();
+        console.log("New code generated: ", code);
         const session = new Session({
             code,
             players: [],
@@ -41,7 +42,7 @@ class SessionService {
     static async getByCode(code) {
         const session = await Session.findOne({ code });
         if (!session) {
-            throw new Error('Session not found');
+            throw new Error(`Session ${code} not found`);
         }
         return new SessionService(session);
     }
@@ -132,12 +133,12 @@ class SessionService {
         return result.deletedCount;
     }
 
-    async updatePoints(playerId, points) {
+    async updatePoints(playerId, points, isCorrect) {
         const lastAsked = this.mongoose_session.askedQuestions[this.mongoose_session.askedQuestions.length - 1];
     
         console.log("DEBUG: playerId to find:", playerId);
         console.log("DEBUG: all answers in lastAsked:", JSON.stringify(lastAsked.answers, null, 2));
-    
+        console.log("Data: ", points, isCorrect);
         const playerAnswer = lastAsked.answers.find(a => a.playerId === playerId);
         
         const player = this.mongoose_session.players.find(p => p.playerId === playerId);
@@ -153,8 +154,10 @@ class SessionService {
             throw new Error('Player not found.');
         }
 
+        playerAnswer.isCorrect = isCorrect;
         playerAnswer.points = points;
         player.points = (player.points || 0) + points;
+
         
         await this.save()
     }
@@ -176,6 +179,16 @@ class SessionService {
         return answersWithPlayername;
     }
 
+    async removePlayer(playerId) {
+        this.mongoose_session.players = this.mongoose_session.players.filter(p => p.playerId !== playerId);
+        
+        this.mongoose_session.askedQuestions.forEach(q => {
+            q.answers = q.answers.filter(a => a.playerId !== playerId);
+        });
+        
+        await this.save();
+    }
+
     get length() {
         return this.mongoose_session.askedQuestions.length;
     }
@@ -194,6 +207,10 @@ class SessionService {
 
     get players() {
         return this.mongoose_session.players;
+    }
+
+    get player_names() {
+        return this.mongoose_session.players.map(p => p.name);
     }
 
     get status() {

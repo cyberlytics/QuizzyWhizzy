@@ -2,16 +2,27 @@ import { EstimationResultProps } from "../interfaces/EstimationResultProps";
 import { ListGroup } from "react-bootstrap";
 
 export default function EstimationResult({ playerAnswers: answers, correct }: EstimationResultProps) {
-  const allValues = [...answers.map((a) => a.answer), correct];
+  const convertToNumber = (value: string | number | null) => {
+    if ( value === null) return NaN;
+    if (typeof value === "number") return value;
+    const normalizedValue = value.replace(",", ".");
+    return Number(normalizedValue);
+  }
+
+  const allValues = [...answers.map((a) => convertToNumber(a.answer)), convertToNumber(correct)];
   const minValue = Math.min(...allValues);
   const maxValue = Math.max(...allValues);
   const range = maxValue - minValue;
   const extendedMin = minValue - range * 0.1;
   const extendedMax = maxValue + range * 0.1;
+  
 
-  const getPercent = (value: number) =>
-    ((value - extendedMin) / (extendedMax - extendedMin)) * 100;
-
+  const getPercent = (value: string | number | null) =>{
+    if (value === null || isNaN(convertToNumber(value))){
+      return 0;
+    }
+    return ((convertToNumber(value) - extendedMin) / (extendedMax - extendedMin)) * 100;
+  }
   return (
     <div>
       <div style={{ width: "90%", margin: "30px auto", position: "relative" }}>
@@ -25,11 +36,12 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
           }}
         >
           {/* Spielerantworten Ball */}
-          {answers.map(({ playerName, answer }) => {
+          {answers.map(({ name, answer }) => {
             const leftPercent = getPercent(answer);
+
             return (
               <div
-                key={playerName}
+                key={name}
                 style={{
                   position: "absolute",
                   top: "50%",
@@ -55,7 +67,7 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
               position: "absolute",
               top: "50%",
               transform: "translate(-50%, -50%)",
-              left: `calc(${getPercent(correct)}%)`,
+              left: `calc(${getPercent(convertToNumber(correct))}%)`,
               color: "green",
             }}
           >
@@ -71,11 +83,11 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
         </div>
 
         {/* Spielerantworten Text */}
-        {answers.map(({ playerName, answer }) => {
+        {answers.map(({ name, answer }) => {
           const leftPercent = getPercent(answer);
           return (
             <div
-              key={playerName}
+              key={name}
               style={{
                 position: "absolute",
                 top: "200%",
@@ -83,7 +95,7 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
                 left: `calc(${leftPercent}%)`,
               }}
             >
-              <div style={{ fontSize: 12 }}>{playerName}</div>
+              <div style={{ fontSize: 12 }}>{name}</div>
             </div>
           );
         })}
@@ -94,24 +106,24 @@ export default function EstimationResult({ playerAnswers: answers, correct }: Es
             position: "absolute",
             top: "200%",
             transform: "translateX(-50%)",
-            left: `calc(${getPercent(correct)}%)`,
+            left: `calc(${getPercent(convertToNumber(correct))}%)`,
             color: "green",
           }}
         >
-          <div style={{ fontSize: 12 }}>{correct}</div>
+          <div style={{ fontSize: 12 }}>{convertToNumber(correct)}</div>
         </div>
       </div>
 
       {/* Tabelle der Spielerantworten */}
       <div>
-        <h5 className="mt-5">Spielerantworten</h5>
+        <h5 className="mt-5 mb-3">Spielerantworten</h5>
         <ListGroup className="custom-listgroup mb-4">
-          {answers.map(({ playerName, answer, isCorrect, points }, index) => (
+          {answers.map(({ name, answer, isCorrect, points }, index) => (
             <ListGroup.Item
               key={index}
               className="d-flex justify-content-between align-items-center"
             >
-              <span className="text-start" style={{ width: "25%" }}>{playerName}</span>
+              <span className="text-start" style={{ width: "25%" }}>{name}</span>
               <span className="text-center" style={{ width: "25%" }}>{answer}</span>
               <span className="text-center" style={{ width: "25%" }}>{points} P</span>
               <span className="text-end" style={{ width: "25%", color: isCorrect ? "green" : "red" }}>

@@ -1,19 +1,7 @@
 import { ListGroup } from "react-bootstrap";
+import { WhoWouldRatherProps } from "../interfaces/EstimationResultProps";
 
-interface WhoWouldRatherAnswer {
-  playerId: string;
-  playerName: string;
-  answer: string | null;
-  points: number;
-}
-
-interface WhoWouldRatherProps {
-  playerAnswers: WhoWouldRatherAnswer[];
-}
-
-export default function WhoWouldRatherResult({
-  playerAnswers,
-}: WhoWouldRatherProps) {
+export default function WhoWouldRatherResult({playerAnswers}: WhoWouldRatherProps) {
   return (
     <div className="scrollable-listgroup mt-4" style={{ maxHeight: "50vh", overflowY: "auto" }}>
       <ListGroup className="custom-listgroup mb-4">
@@ -23,7 +11,7 @@ export default function WhoWouldRatherResult({
             className="d-flex justify-content-between align-items-center"
           >
             <span className="text-start" style={{ width: "33%" }}>
-              {entry.playerName}
+              {entry.name ?? "Unbekannt"}
             </span>
             <span className="text-center" style={{ width: "33%" }}>
               {entry.answer ?? "–"}

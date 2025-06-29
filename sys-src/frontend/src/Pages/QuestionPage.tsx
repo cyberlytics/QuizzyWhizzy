@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
@@ -17,13 +17,17 @@ export default function QuestionPage() {
   const [userInput, setUserInput] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
   const [isWaiting, setIsWaiting] = useState(false);
+  const finalResultsRef = useRef<PlayerResult[] | null>(null);
 
   const location = useLocation();
   const sessionId = localStorage.getItem("sessionId");
-  const playerId = location.state?.playerId;
-  console.log("PlayerId: " + playerId);
-  const questionFromState = location.state?.question as QuestionData | undefined;
-  const [question, setQuestion] = useState<QuestionData | null>(questionFromState || null);
+  const role = location.state?.role || localStorage.getItem("role");
+  const questionFromState = location.state?.question as
+    | QuestionData
+    | undefined;
+  const [question, setQuestion] = useState<QuestionData | null>(
+    questionFromState || null
+  );
   type PlayerResult = {
     name: string;
     points: number;
@@ -39,6 +43,7 @@ export default function QuestionPage() {
         const mappedQuestion: QuestionData = {
           ID: dataFromBackend._id,
           Question: dataFromBackend.questionText,
+          QuestionMedia: dataFromBackend.questionMedia,
           Type: dataFromBackend.type,
           TypeString: getTypeString(dataFromBackend.type),
           Options:
@@ -52,27 +57,40 @@ export default function QuestionPage() {
     }
 
     // Wenn Ergebnisse vom Backend erhalten, dann navigiere zu den Zwischenergebnissen
+
     socket.on("results", (results) => {
-      navigate("/lobby/interimResult", { state: { results, question } });
+      navigate("/lobby/interimResult", {
+        state: {
+          results,
+          question,
+          role,
+          finalResults: finalResultsRef.current,
+        },
+      });
+
       setIsWaiting(false);
     });
-    socket.on("finalresults", (data: { players: PlayerResult[] }) => {
-      // Spieler nach Punkten absteigend sortieren
-      const sortedResults = data.players.sort(
-        (a: PlayerResult, b: PlayerResult) => b.points - a.points
-      );
-      navigate("/lobby/resultPage", {
-        state: { sessionId, results: sortedResults },
-      });
+
+    socket.on("finalResults", (data: any[]) => {
+      console.log("Data: ", data);
+
+      const results: PlayerResult[] = data.map((p) => ({
+        name: p.name,
+        points: p.points,
+      }));
+
+      const sortedResults = results.sort((a, b) => b.points - a.points);
+
+      // Speichern, aber noch NICHT zur ResultPage navigieren
+      finalResultsRef.current = sortedResults;
     });
 
-    // Cleanup, wenn Komponente entladen wird
     return () => {
       socket.off("results");
       socket.off("question");
-      socket.off("finalresults");
+      socket.off("finalResults");
     };
-  }, [navigate, question, sessionId]);
+  }, [navigate, question, sessionId, role]);
 
   function handleSocketEmit(playerAnswer: string | null) {
     socket.emit("answer", {
@@ -95,7 +113,17 @@ export default function QuestionPage() {
                   <p>{question?.TypeString}</p>
                 </Col>
                 <Col xs={9} className="custom-grid-cell">
-                  <p>{question?.Question || "Frage wird geladen..."}</p>
+                  <p>
+                    {question?.Question}
+                    {question?.Type === "emoji-guess" &&
+                      question.QuestionMedia && (
+                        <span
+                          style={{ fontSize: "2rem", marginLeft: "0.5rem" }}
+                        >
+                          {question.QuestionMedia}
+                        </span>
+                      )}
+                  </p>
                 </Col>
               </Row>
             </div>
@@ -192,9 +220,15 @@ export default function QuestionPage() {
                   type="text"
                   className="input-field estimation-input w-100 mb-4 d-block mx-auto text-center"
                   placeholder="Deine Schätzung"
-                  inputMode="decimal" //only allow numbers , .
+                  inputMode="decimal" //Zahlentastatur anzeigen
                   value={userInput}
-                  onChange={(e) => setUserInput(e.target.value)}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    // Erlaube nur Ziffern und genau ein Komma
+                    if (/^\d*(,\d*)?$/.test(value) || value === "") {
+                      setUserInput(value);
+                    }
+                  }}
                 />
                 <SubmitAnswerButton
                   answer={userInput}

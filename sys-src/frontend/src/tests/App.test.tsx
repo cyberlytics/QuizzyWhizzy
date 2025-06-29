@@ -1,9 +1,17 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import App from '../src/App';
+import App from '../App';
 import { MemoryRouter, Routes, Route } from 'react-router';
 
+beforeAll(() => {
+  jest.spyOn(console, "warn").mockImplementation((msg, ...args) => {
+    if (
+      typeof msg === "string" &&
+      msg.includes("React Router Future Flag Warning")
+    ) return;
+    console.warn(msg, ...args);
+  });
+});
 
 function DummyPage() {
   return <div>Dummy Page</div>

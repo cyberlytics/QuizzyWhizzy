@@ -6,9 +6,9 @@ const config: JestConfigWithTsJest = {
   moduleNameMapper: {
     '\\.(css|scss|sass)$': 'identity-obj-proxy',
   },
-  setupFiles: ['<rootDir>/test/setupFiles.js'],
+  //setupFiles: ['<rootDir>/test/setupFiles.js'],
   setupFilesAfterEnv: ['<rootDir>/setupTests.ts'],
-  
+  moduleDirectories: ["node_modules", "src"],
   transform: {
     '^.+\\.(ts|tsx)$': 'ts-jest',
   },
@@ -16,4 +16,3 @@ const config: JestConfigWithTsJest = {
 };
 
 export default config;
-

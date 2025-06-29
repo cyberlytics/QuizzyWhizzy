@@ -1,5 +1,5 @@
 require('dotenv').config();
-const sessionService = require('../../src/services/sessionService');
+const SessionService = require('../../src/services/sessionService');
 const Session = require('../../src/models/Session')
 const mongoose = require('../../src/mongooseClient');
 
